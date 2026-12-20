@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:per_demo_7b4132e8
+FN:Nora Winter
+KIND:individual
+N:Winter;Nora;;;
+TITLE:Lead Product Designer
+ORG:Studio Morgen
+URL:https://profiles.example/nora-winter
+EMAIL;TYPE=work:nora.winter@example.org
+TEL;VALUE=text;TYPE=work:+49 30 555 0199
+PHOTO:https://profiles.example/media/profiles/per_demo_7b4132e8/photo.webp
+URL:https://studio-morgen.example/
+URL:https://www.instagram.com/nora.winter.example/
+END:VCARD

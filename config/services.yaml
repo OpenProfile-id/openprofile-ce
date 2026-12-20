@@ -1,0 +1,30 @@
+parameters:
+    app.base_url: '%env(resolve:APP_BASE_URL)%'
+    app.instance_name: '%env(OPENPROFILE_INSTANCE_NAME)%'
+    app.public_domain: '%env(OPENPROFILE_PUBLIC_DOMAIN)%'
+    app.support_email: '%env(OPENPROFILE_SUPPORT_EMAIL)%'
+    # A real directory, not a symlink: ProfilePhotoStorage refuses a linked storage root. On a server with
+    # releases (Deployer), point it at the shared directory instead of sharing var/profile-photos.
+    env(OPENPROFILE_PROFILE_PHOTO_DIRECTORY): '%kernel.project_dir%/var/profile-photos'
+    app.profile_photo_directory: '%env(resolve:OPENPROFILE_PROFILE_PHOTO_DIRECTORY)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $baseUrl: '%app.base_url%'
+            $instanceName: '%app.instance_name%'
+            $publicDomain: '%app.public_domain%'
+            $senderEmail: '%env(default:app.support_email:MAILER_FROM)%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\Service\ProfilePhotoStorage:
+        arguments:
+            $storageDirectory: '%app.profile_photo_directory%'

@@ -1,0 +1,33 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Manage user{% endblock %}
+{% block content %}
+<a class="admin-back" href="{{ path('admin_users') }}">← All users</a>
+<header class="admin-heading"><p class="admin-kicker">Account / #{{ user.id }}</p><h1>{{ user.email }}</h1><div class="admin-status-group">{% include 'admin/_user_status.html.twig' %}</div></header>
+<div class="admin-detail-grid"><section class="admin-panel"><h2>Account details</h2><dl class="admin-detail-list"><div><dt>Account ID</dt><dd>{{ user.id }}</dd></div><div><dt>Sign-in email</dt><dd>{{ user.email }}</dd></div><div><dt>Two-factor authentication</dt><dd>{{ user.twoFactorEnabled ? 'Enabled' : 'Not enabled' }}</dd></div><div><dt>Registered</dt><dd>{{ user.createdAt|date('d M Y · H:i') }}</dd></div><div><dt>Last account change</dt><dd>{{ user.updatedAt|date('d M Y · H:i') }}</dd></div></dl><p class="admin-note">Sign-in email is separate from the contact details on the profile. Passwords and tokens are never displayed here.</p></section>
+<section class="admin-panel"><h2>Account access</h2>{% if protected %}<p class="admin-note">Administrator accounts are protected from account changes in this interface. Manage roles from the server console.</p>{% else %}<p class="admin-note">{{ user.suspended ? 'The user cannot sign in. Reactivation allows a new sign-in.' : 'Suspension prevents sign-in and invalidates existing sessions. It does not automatically unpublish profiles.' }}</p><form class="admin-form" method="post" action="{{ path('admin_user_action', {'id':user.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin_user_' ~ user.id) }}"><input type="hidden" name="action" value="{{ user.suspended ? 'reactivate' : 'suspend' }}"><label class="admin-check"><input name="confirm" type="checkbox" value="1" required> Confirm account status change</label><button class="admin-button {{ user.suspended ? '' : 'admin-danger' }}" type="submit">{{ user.suspended ? 'Reactivate account' : 'Suspend account' }}</button></form>{% endif %}</section></div>
+<section class="admin-panel admin-table-panel"><div class="admin-panel-head"><div><p class="admin-kicker">Memberships</p><h2>Associated profiles</h2></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Username</th><th>Type</th><th>Status</th><th><span class="admin-sr-only">Action</span></th></tr></thead><tbody>{% for profile in profiles %}<tr><td><a href="{{ path('admin_profile', {'publicId':profile.publicId}) }}">/{{ profile.handle }}</a></td><td>{{ profile.type.value|capitalize }}</td><td>{% include 'admin/_profile_status.html.twig' %}</td><td><a class="admin-table-link" href="{{ path('admin_profile', {'publicId':profile.publicId}) }}">Manage →</a></td></tr>{% else %}<tr><td colspan="4" class="admin-empty">No active profiles.</td></tr>{% endfor %}</tbody></table></div></section>
+{% if not protected and not user.suspended %}<div class="admin-detail-grid"><section class="admin-panel"><h2>Account emails</h2><p class="admin-note">Send a one-use password reset link to the current sign-in address. No password is set or exposed by the admin.</p><form class="admin-form" method="post" action="{{ path('admin_user_action', {'id':user.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin_user_' ~ user.id) }}"><button class="admin-button admin-secondary" name="action" value="reset_password" type="submit">Send password reset</button>{% if not user.verified %}<button class="admin-button admin-secondary" name="action" value="resend_verification" type="submit">Resend email confirmation</button>{% endif %}</form></section>
+<section class="admin-panel"><h2>Correct sign-in email</h2><p class="admin-note">Only use after checking the account owner's request. This sends a confirmation to the new address. The old address stays active until the new address confirms.</p><form class="admin-form" method="post" action="{{ path('admin_user_action', {'id':user.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin_user_' ~ user.id) }}"><input type="hidden" name="action" value="change_email"><label>New sign-in email<input name="email" type="email" required maxlength="254" placeholder="name@example.org"></label><label class="admin-check"><input name="confirm" type="checkbox" value="1" required> I have verified the owner's request.</label><button class="admin-button admin-secondary" type="submit">Send confirmation</button></form></section></div>{% endif %}
+{% if not protected %}
+<section class="admin-panel admin-moderation">
+  <p class="admin-kicker">Danger zone</p><h2>Delete account</h2>
+  <p class="admin-note">Permanently remove the sign-in account, tokens and memberships. Sole-owned profiles are erased; profiles with another owner remain intact. Deleted profile IDs and usernames stay reserved. This cannot be undone.</p>
+  {% for kind,label in {'delete':'Profiles to delete','retain':'Profiles to retain','blocked':'Profiles blocking deletion'} %}
+    {% if deletion[kind] is not empty %}
+      <div class="admin-deletion-scope"><h3>{{ label }}</h3><div class="admin-totals">
+      {% for profile in deletion[kind] %}<div><a href="{{ path('admin_profile', {'publicId':profile.publicId}) }}">/{{ profile.handle }}</a><span>{{ profile.type.value|capitalize }}</span></div>{% endfor %}
+      </div></div>
+    {% endif %}
+  {% endfor %}
+  {% if deletion.blocked is not empty %}
+    <p class="admin-note">An associated profile would be left without an owner. Resolve ownership or explicitly delete that profile before deleting this account.</p>
+  {% else %}
+    <form class="admin-form" method="post" action="{{ path('admin_user_action', {'id':user.id}) }}">
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_user_' ~ user.id) }}"><input type="hidden" name="action" value="delete_account"><input type="hidden" name="deletion_revision" value="{{ deletion.revision }}">
+      <label>Enter the exact sign-in email <strong>{{ user.email }}</strong><input name="confirm_email" type="email" required maxlength="254" autocomplete="off"></label>
+      <button class="admin-button admin-danger" type="submit">Delete account permanently</button>
+    </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

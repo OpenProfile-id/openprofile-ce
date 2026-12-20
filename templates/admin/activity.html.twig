@@ -1,0 +1,7 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Activity log{% endblock %}
+{% block content %}
+<header class="admin-heading"><p class="admin-kicker">04 / Administration history</p><h1>Activity log.</h1><p>Review administrative detail-page access, role changes and support actions. Field names are recorded, not their contents.</p></header>
+<section class="admin-panel admin-table-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>Administrator</th><th>Action</th><th>Target</th><th>Fields changed</th></tr></thead><tbody>{% for entry in list.items %}<tr><td>{{ entry.createdAt|date('d M Y · H:i:s') }}</td><td>{{ entry.actorId ? '#' ~ entry.actorId : 'Server console' }}</td><td>{{ entry.action|replace({'_':' '}) }}</td><td>{{ entry.targetType }} · {{ entry.targetId }}</td><td>{{ entry.fields|join(', ') ?: '—' }}</td></tr>{% else %}<tr><td colspan="5" class="admin-empty">No administrative activity recorded.</td></tr>{% endfor %}</tbody></table></div>{% include 'admin/_pagination.html.twig' with {'route':'admin_activity','filters':{}} %}</section>
+<p class="admin-note">The operator can purge audit entries older than 90 days using the server command.</p>
+{% endblock %}

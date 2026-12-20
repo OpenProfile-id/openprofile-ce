@@ -1,0 +1,52 @@
+/* Sharing tools keep the same quiet editor language as Open formats. */
+.sharing-tabs { display:flex; flex-wrap:wrap; gap:0 12px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+.sharing-tab { display:inline-flex; align-items:center; padding:13px 15px; border-bottom:2px solid transparent; font-size:13px; color:var(--muted); text-decoration:none; }
+.sharing-tab.active { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+.sharing-tab:hover { color:var(--ink); }
+.sharing-box { background:#fff; border:1px solid var(--line); border-radius:6px; padding:26px; min-width:0; }
+.sharing-box-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:18px; }
+.sharing-box-head > div { flex:1 1 270px; min-width:0; }
+.sharing-box h2 { font-size:18px; line-height:1.45; margin:4px 0 10px; }
+.sharing-box p, .sharing-note { color:var(--muted); font-size:12px; line-height:1.8; margin:8px 0 17px; }
+.sharing-theme { display:flex; flex:none; gap:3px; border:1px solid var(--line); padding:3px; border-radius:5px; background:#f6f6f2; }
+.sharing-theme a { text-decoration:none; padding:8px 12px; border-radius:3px; color:var(--muted); font-size:12px; }
+.sharing-theme a.active { background:#242422; color:#fff; }
+.sharing-preview { padding:30px 16px; display:grid; grid-template-columns:minmax(0,1fr); place-items:center; background:#f6f6f2; background-image:radial-gradient(#deded5 .6px, transparent .6px); background-size:16px 16px; border:1px solid var(--line); border-radius:5px; min-height:130px; }
+.sharing-preview-dark { background-color:#333330; background-image:radial-gradient(#51514a .6px, transparent .6px); }
+.sharing-preview img { display:block; max-width:100%; height:auto; }
+.sharing-preview openprofile-card { display:block; width:360px; max-width:100%; min-width:0; }
+.sharing-code-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:23px; margin-bottom:8px; }
+.sharing-code-head label { font-size:13px; font-weight:600; }
+.sharing-code { display:block; width:100%; max-width:100%; min-width:0; font-family:inherit; font-size:12px; line-height:1.7; color:#e7e7de; background:#242422; border:1px solid #45453e; border-radius:4px; padding:14px; resize:vertical; overflow:auto; overflow-wrap:anywhere; }
+.sharing-empty { max-width:720px; }
+.sharing-empty .button { margin-top:5px; }
+@media (max-width:560px) { .sharing-box { padding:18px; } .sharing-preview { padding:18px 8px; } .sharing-tab { font-size:12px; padding:12px 8px; } .sharing-tabs { gap:0 5px; } }
+
+/* Wallet passes: a compact, illustrative pass and explicitly requested issuance. */
+.wallet-pass-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:28px; align-items:start; }
+.wallet-pass-stage { margin:0; padding:24px 12px 14px; border:1px solid var(--line); border-radius:6px; background:#f6f6f2; min-width:0; display:grid; justify-items:center; }
+.wallet-pass-preview { display:flex; flex-direction:column; gap:20px; width:100%; max-width:320px; min-width:0; border-radius:14px; padding:22px; background:#242422; color:#fff; box-shadow:0 6px 16px #22222218; overflow-wrap:anywhere; }
+.wallet-pass-brand { display:flex; gap:10px; align-items:center; font-size:12px; font-weight:600; }
+.wallet-pass-brand img { display:block; flex:none; }
+.wallet-pass-name { display:grid; gap:7px; padding-top:5px; }
+.wallet-pass-name span { font-size:10px; color:#c8c8c0; letter-spacing:.6px; }
+.wallet-pass-name strong { font-size:22px; line-height:1.35; font-weight:600; }
+.wallet-pass-details { display:flex; flex-wrap:wrap; gap:14px 20px; margin:0; }
+.wallet-pass-details > div { flex:1 1 90px; min-width:0; }
+.wallet-pass-details dt { font-size:10px; color:#c8c8c0; text-transform:uppercase; }
+.wallet-pass-details dd { margin:5px 0 0; font-size:12px; line-height:1.5; }
+.wallet-pass-qr { display:grid; justify-items:center; gap:10px; margin-top:10px; }
+.wallet-pass-qr img { display:block; width:144px; height:auto; max-width:100%; padding:5px; background:#fff; border-radius:5px; }
+.wallet-pass-qr span { font-size:11px; color:#c8c8c0; }
+.wallet-pass-stage figcaption { font-size:10px; line-height:1.6; text-align:center; color:var(--muted); margin-top:15px; }
+.wallet-pass-actions { min-width:0; }
+.wallet-pass-actions h3 { font-size:15px; margin:3px 0 15px; font-weight:600; }
+.wallet-pass-option { padding:16px 0; border-top:1px solid var(--line); }
+.wallet-pass-option strong, .wallet-pass-note strong { font-size:13px; }
+.wallet-pass-option .button { white-space:normal; }
+.wallet-pass-option p.wallet-pass-disclosure { font-size:11px; margin:10px 0 0; }
+.wallet-pass-note { padding:16px; border:1px solid var(--line); background:#f8f8f5; border-radius:5px; }
+.wallet-pass-note p { margin-bottom:0; }
+.wallet-pass-result { max-width:620px; margin:50px auto; }
+@media (max-width:1000px) { .wallet-pass-layout { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:420px) { .wallet-pass-preview { padding:18px; } .wallet-pass-name strong { font-size:19px; } .wallet-pass-stage { padding:16px 8px; } }

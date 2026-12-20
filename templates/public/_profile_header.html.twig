@@ -1,0 +1,69 @@
+{% import 'public/_organization_macros.html.twig' as organizations %}
+{% set isOrganization = payload.profileType|default('person') == 'organization' %}
+{% set displayName = payload.displayName|default(payload.name|default(profile.publicDisplayName)) %}
+{% set nameParts = displayName|split(' ') %}
+{% set initials = (nameParts[0]|default('O')|slice(0, 1) ~ (nameParts|length > 1 ? nameParts[nameParts|length - 1]|slice(0, 1) : ''))|upper %}
+{% set suffix = pathSuffix|default('') %}
+
+<link href="{{ path('public_profile', {handle: profile.handle}) }}" itemprop="url">
+<meta content="{{ profile.publicId }}" itemprop="identifier">
+{% if isOrganization and payload.industry.isicV4|default(null) %}<meta content="{{ payload.industry.isicV4 }}" itemprop="isicV4">{% endif %}
+{% if not isOrganization %}
+  {% if payload.firstName|default('') %}<meta content="{{ payload.firstName }}" itemprop="givenName">{% endif %}
+  {% if payload.lastName|default('') %}<meta content="{{ payload.lastName }}" itemprop="familyName">{% endif %}
+{% endif %}
+
+<div class="card-header">
+<div class="card-identity">
+  {% if suffix %}
+    <a class="card-avatar-link" href="{{ path('public_profile', {handle: profile.handle}) }}" aria-label="View profile for {{ displayName }}">
+  {% endif %}
+  {% if payload.photo|default('') %}
+    {% set localPhoto = payload.photo starts with (openprofile_base_url|trim('/') ~ '/media/profiles/' ~ profile.publicId ~ '/') or payload.photo starts with 'data:image/' %}
+    {% set avatar = localPhoto ? path('public_profile_embed_photo', {publicId: profile.publicId}) : payload.photo %}
+    <img class="avatar avatar-card" src="{{ avatar }}"{% if localPhoto %} srcset="{{ avatar }} 2x, {{ avatar }}?size=320 3x"{% endif %} width="70" height="70" alt="{{ displayName }}" itemprop="image">
+  {% else %}
+    <div class="avatar avatar-card" aria-hidden="true">{{ initials }}</div>
+  {% endif %}
+  {% if suffix %}</a>{% endif %}
+  <span class="card-identifier">{% if suffix %}<a class="card-identifier-link" href="{{ path('public_profile', {handle: profile.handle}) }}">/{{ profile.handle }}</a>{{ suffix }}{% else %}/{{ profile.handle }}{% endif %}</span>
+</div>
+
+<div class="card-heading-details">
+{% if isOrganization %}<p class="card-profile-type">Organization</p>{% endif %}
+<h1 class="card-name" itemprop="name">{{ displayName }}</h1>
+
+
+{% if not isOrganization and payload.nickname|default('') %}
+  <p class="card-nickname"><span class="nickname-label">aka </span><span itemprop="alternateName">{{ payload.nickname }}</span></p>
+{% endif %}
+
+{% if isOrganization %}
+  {% set tagline = payload.tagline|default('') %}
+  {% set industryName = payload.industry.name|default(payload.industry|default('')) %}
+  {% if tagline or industryName %}
+    <p class="card-role-company">
+      <span>
+        {% if tagline %}<span itemprop="slogan">{{ tagline }}</span>{% endif %}
+        {% if tagline and industryName %}<br>{% endif %}
+        {% if industryName %}{{ industryName }}{% endif %}
+      </span>
+    </p>
+  {% endif %}
+  {% if payload.legalName|default('') %}<p class="card-organization-legal" itemprop="legalName">{{ payload.legalName }}</p>{% endif %}
+{% else %}
+  {% set role = payload.jobTitle|default('') %}
+  {% set organization = payload.organization|default('') %}
+  {% if role or organization %}
+    <p class="card-role-company">
+      {% if role %}<span class="card-role" itemprop="jobTitle">{{ role }}</span>{% endif %}
+      {% if role and organization %}<span aria-hidden="true" class="card-role-company-separator">, </span>{% endif %}
+      {% if organization %}<span class="card-company-inline" itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">{{ organizations.name(organization, payload.organizationProfile|default(null), true) }}</span>{% endif %}
+    </p>
+  {% endif %}
+{% endif %}
+
+</div>
+{% include 'public/_proofs.html.twig' with {payload: payload} only %}
+</div>
+{% include 'public/_profile_tabs.html.twig' with {activeExtension: activeExtension|default('profile'), payload: payload, profile: profile} only %}

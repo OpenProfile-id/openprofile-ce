@@ -1,0 +1,89 @@
+{% extends 'public/base.html.twig' %}
+{% import 'public/_date_macros.html.twig' as dates %}
+{% import 'public/_organization_macros.html.twig' as organizations %}
+{% set activeExtension = 'career' %}
+{% set pathSuffix = '/career' %}
+
+{% set titlePrefix = 'Career' %}
+{% block canonical %}{{ absolute_url(path('public_profile_career', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Public Career for' %}
+
+{% block card_content %}
+<div class="career-public-sections">
+  {% if extension.experience|default([])|length %}
+  <section class="career-public-section">
+    <div class="career-public-section-heading"><span>01</span><h2>Experience</h2></div>
+    <div>
+      {% for entry in extension.experience %}
+      <article class="career-public-entry">
+        <div class="career-public-entry-top">
+          <div><h3>{% if entry.role|default('') %}{{ entry.role }}{% else %}{{ organizations.name(entry.organization|default('Experience'), entry.organizationProfile|default(null)) }}{% endif %}</h3>{% if entry.role|default('') and entry.organization|default('') %}<p class="career-public-org">{{ organizations.name(entry.organization, entry.organizationProfile|default(null)) }}</p>{% endif %}</div>
+          {% set range %}{{ dates.range(entry.startDate|default(''), entry.endDate|default(''), entry.current|default(false)) }}{% endset %}
+          {% if range|trim %}<p class="career-public-date">{{ range|trim }}</p>{% endif %}
+        </div>
+        {% if entry.location|default('') %}<p class="career-public-location">{{ entry.location }}</p>{% endif %}
+        {% if entry.description|default('') %}<p class="career-public-description">{{ entry.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if extension.education|default([])|length %}
+  <section class="career-public-section">
+    <div class="career-public-section-heading"><span>02</span><h2>Education</h2></div>
+    <div>
+      {% for entry in extension.education %}
+      <article class="career-public-entry">
+        <div class="career-public-entry-top">
+          <div><h3>{{ entry.degree|default(entry.field|default(entry.institution|default('Education'))) }}</h3>{% if entry.institution|default('') %}<p>{{ entry.institution }}</p>{% endif %}</div>
+          {% set range %}{{ dates.range(entry.startDate|default(''), entry.endDate|default(''), false) }}{% endset %}
+          {% if range|trim %}<p class="career-public-date">{{ range|trim }}</p>{% endif %}
+        </div>
+        {% if entry.field|default('') and entry.field != entry.degree|default('') %}<p class="career-public-location">{{ entry.field }}</p>{% endif %}
+        {% if entry.location|default('') %}<p class="career-public-location">{{ entry.location }}</p>{% endif %}
+        {% if entry.description|default('') %}<p class="career-public-description">{{ entry.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if extension.skills|default([])|length %}
+  <section class="career-public-section">
+    <div class="career-public-section-heading"><span>03</span><h2>Skills</h2></div>
+    <div class="career-public-skills">{% for entry in extension.skills %}<span>{{ entry.name|default(entry) }}</span>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if extension.certifications|default([])|length %}
+  <section class="career-public-section">
+    <div class="career-public-section-heading"><span>04</span><h2>Certifications</h2></div>
+    <div>
+      {% for entry in extension.certifications %}
+      <article class="career-public-entry">
+        <h3>{{ entry.name|default('Certification') }}</h3>
+        <p>{% if entry.issuer|default('') %}{{ entry.issuer }}{% endif %}{% if entry.issuer|default('') and entry.date|default('') %} · {% endif %}{{ dates.label(entry.date|default('')) }}</p>
+        {% if entry.url|default('') %}<a class="structured-public-link" href="{{ entry.url }}" rel="ugc nofollow noopener noreferrer" target="_blank">Source ↗</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if extension.awards|default([])|length %}
+  <section class="career-public-section">
+    <div class="career-public-section-heading"><span>05</span><h2>Awards</h2></div>
+    <div>
+      {% for entry in extension.awards %}
+      <article class="career-public-entry">
+        <h3>{{ entry.name|default('Award') }}</h3>
+        <p>{% if entry.issuer|default('') %}{{ entry.issuer }}{% endif %}{% if entry.issuer|default('') and entry.date|default('') %} · {% endif %}{{ dates.label(entry.date|default('')) }}</p>
+        {% if entry.description|default('') %}<p class="career-public-description">{{ entry.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

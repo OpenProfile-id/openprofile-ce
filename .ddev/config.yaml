@@ -1,0 +1,11 @@
+name: openprofile-ce
+type: symfony
+docroot: public
+php_version: "8.4"
+webserver_type: nginx-fpm
+database:
+  type: mysql
+  version: "8.4"
+composer_version: "2"
+upload_dirs:
+  - ../var/profile-photos

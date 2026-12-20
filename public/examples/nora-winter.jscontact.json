@@ -1,0 +1,70 @@
+{
+  "@type": "Card",
+  "version": "2.0",
+  "uid": "per_demo_7b4132e8",
+  "kind": "individual",
+  "name": {
+    "full": "Nora Winter",
+    "components": [
+      {
+        "kind": "given",
+        "value": "Nora"
+      },
+      {
+        "kind": "surname",
+        "value": "Winter"
+      }
+    ],
+    "isOrdered": false
+  },
+  "organizations": {
+    "company": {
+      "name": "Studio Morgen"
+    }
+  },
+  "titles": {
+    "role": {
+      "name": "Lead Product Designer",
+      "organizationId": "company"
+    }
+  },
+  "emails": {
+    "email-work": {
+      "address": "nora.winter@example.org",
+      "label": "Work",
+      "contexts": {
+        "work": true
+      }
+    }
+  },
+  "phones": {
+    "phone-work": {
+      "number": "+49 30 555 0199",
+      "label": "Work",
+      "contexts": {
+        "work": true
+      }
+    }
+  },
+  "links": {
+    "profile": {
+      "uri": "https://profiles.example/nora-winter",
+      "label": "OpenProfile"
+    },
+    "link-work": {
+      "uri": "https://studio-morgen.example/",
+      "label": "Website"
+    },
+    "link-instagram": {
+      "uri": "https://www.instagram.com/nora.winter.example/",
+      "label": "Instagram"
+    }
+  },
+  "media": {
+    "photo": {
+      "kind": "photo",
+      "uri": "https://profiles.example/media/profiles/per_demo_7b4132e8/photo.webp",
+      "mediaType": "image/webp"
+    }
+  }
+}

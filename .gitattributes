@@ -1,0 +1,11 @@
+* text=auto
+*.php text eol=lf
+*.sh text eol=lf
+bin/console text eol=lf
+.ddev/commands/** text eol=lf
+*.png binary
+*.webp binary
+*.woff2 binary
+*.ttf binary
+*.vcf -text -diff
+/.github export-ignore

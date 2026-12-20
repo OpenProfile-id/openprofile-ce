@@ -1,0 +1,6 @@
+<label class="admin-visibility">Visibility
+  <select name="{{ name }}" aria-label="{{ label }} visibility">
+    <option value="private"{% if not public %} selected{% endif %}>Private</option>
+    <option value="public"{% if public %} selected{% endif %}>Public</option>
+  </select>
+</label>

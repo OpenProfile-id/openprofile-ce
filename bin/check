@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Run from a development checkout with Composer dependencies installed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+composer validate --strict
+find src bin config migrations tests public -type f -name '*.php' -print0 | xargs -0 php -l >/dev/null
+php -l bin/console
+APP_ENV=prod APP_DEBUG=0 php bin/console lint:container
+APP_ENV=prod APP_DEBUG=0 php bin/console lint:twig templates
+
+export APP_ENV=test DATABASE_URL=sqlite:///:memory: MAILER_DSN=null://null
+export OPENPROFILE_REDIS_DSN= OPENPROFILE_CACHE_ENABLED=1
+export OPENPROFILE_PROFILE_PHOTO_DIRECTORY="$PWD/var/test-photos"
+php vendor/bin/phpunit
+php bin/test-mcp-protocol.php
+node --test tests/JavaScript/*.test.cjs
+python3 tests/Specification/test_schema.py

@@ -1,0 +1,25 @@
+{% extends 'public/base.html.twig' %}
+{% import 'public/_date_macros.html.twig' as dates %}
+{% set activeExtension = 'publications' %}
+{% set pathSuffix = '/publications' %}
+
+{% set titlePrefix = 'Publications' %}
+{% block canonical %}{{ absolute_url(path('public_profile_publications', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Publications by' %}
+
+{% block card_content %}
+<section class="structured-public-section">
+  <div class="structured-public-list">
+    {% for entry in extension.items|default([]) %}
+    <article class="structured-public-entry">
+      <div class="structured-public-entry-top">
+        <div><h3>{{ entry.title|default('Publication') }}</h3>{% set publisher = entry.publisher|default(entry.venue|default('')) %}{% if entry.type|default('') or publisher %}<p>{% if entry.type|default('') %}{{ entry.type }}{% endif %}{% if entry.type|default('') and publisher %} · {% endif %}{% if publisher %}{{ publisher }}{% endif %}</p>{% endif %}</div>
+        {% if entry.date|default('') %}<p class="structured-public-meta">{{ dates.label(entry.date) }}</p>{% endif %}
+      </div>
+      {% if entry.description|default('') %}<p class="structured-public-description">{{ entry.description }}</p>{% endif %}
+      {% if entry.url|default('') %}<a class="structured-public-link" href="{{ entry.url }}" rel="ugc nofollow noopener noreferrer" target="_blank">Source ↗</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

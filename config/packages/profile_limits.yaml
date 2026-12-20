@@ -1,0 +1,10 @@
+framework:
+    rate_limiter:
+        profile_state_write:
+            policy: fixed_window
+            limit: 120
+            interval: '1 minute'
+        profile_handle_rename:
+            policy: fixed_window
+            limit: 10
+            interval: '1 hour'

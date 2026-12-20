@@ -1,0 +1,16 @@
+{% extends 'public/base.html.twig' %}
+{% set activeExtension = 'services' %}
+{% set pathSuffix = '/services' %}
+{% set titlePrefix = 'Services' %}
+{% block canonical %}{{ absolute_url(path('public_profile_services', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Services offered by' %}
+{% block card_content %}
+<section class="structured-public-section"><div class="structured-public-list">
+{% for entry in extension.items|default([]) %}
+<article class="structured-public-entry"><div class="structured-public-entry-top"><div><h3>{{ entry.name }}</h3>{% if entry.duration|default('') %}<p>{{ entry.duration }}</p>{% endif %}</div>
+{% if entry.priceType == 'Free' or entry.priceType == 'On request' %}<p class="structured-public-meta">{{ entry.priceType }}</p>
+{% elseif entry.price|default('') != '' %}<p class="structured-public-meta">{% if entry.priceType == 'Starting at' %}From {% endif %}{{ entry.price }}{% if entry.priceType == 'Price range' %}–{{ entry.maxPrice }}{% endif %} {{ entry.currency }}{% if entry.priceUnit|default('') %} / {{ entry.priceUnit }}{% endif %}</p>{% endif %}</div>
+{% if entry.description|default('') %}<p class="structured-public-description">{{ entry.description }}</p>{% endif %}
+{% if entry.url|default('') %}<a class="structured-public-link" href="{{ entry.url }}" rel="ugc nofollow noopener noreferrer" target="_blank">Service website ↗</a>{% endif %}</article>
+{% endfor %}</div></section>
+{% endblock %}

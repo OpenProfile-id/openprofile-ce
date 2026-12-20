@@ -1,0 +1,31 @@
+{% set displayName = payload.displayName|default(profile.publicDisplayName) %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  {% set title = 'Legal notice · ' ~ displayName ~ ' · OpenProfile' %}
+  <title>{{ title }}</title>
+  {{ profile_meta_description('Legal notice for ' ~ displayName) }}
+  {% include 'public/_social.html.twig' with {pathSuffix: '/imprint'} %}
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/profile-themes.css') }}">
+  <link rel="canonical" href="{{ absolute_url(path('public_profile_imprint', {handle: profile.handle})) }}">
+{% include '_browser_cleanup.html.twig' %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main class="full-card-view legal-page" data-profile-theme="{{ profile.publishedTheme }}" id="main" tabindex="-1">
+  <div class="full-card-stage">
+    <a class="legal-back-link" href="{{ path('public_profile', {handle: profile.handle}) }}"><span aria-hidden="true">←</span> Back to profile</a>
+    <article class="profile-card legal-notice-card">
+      <header class="legal-page-heading"><p class="eyebrow">{{ displayName }}</p><h1>Legal notice</h1></header>
+      <div class="legal-notice-body">{{ payload.legalNotice.text }}</div>
+    </article>
+    {% include 'public/_footer.html.twig' with {pathSuffix: '/imprint'} %}
+  </div>
+</main>
+</body>
+</html>

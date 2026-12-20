@@ -1,0 +1,1430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprofile.id/assets/schema/0.8/profile.schema.json",
+  "title": "OpenProfile public profile — 0.8",
+  "description": "Draft specification of the public JSON representation. Unknown properties are permitted for additive compatibility; validate structure, not authenticity, privacy or link safety.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "0.8",
+      "description": "Version of this public JSON data model, independent of the application release."
+    },
+    "profileType": {
+      "type": "string",
+      "description": "Person or organization.",
+      "enum": [
+        "person",
+        "organization"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "Permanent profile ID on the issuing instance; treat as opaque.",
+      "pattern": "^(?:per|org)_[a-z0-9_]{1,36}$"
+    },
+    "handle": {
+      "type": "string",
+      "description": "Current username, not the permanent ID.",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+    },
+    "url": {
+      "type": "string",
+      "description": "Current public human-readable profile URL.",
+      "format": "uri",
+      "pattern": "^[hH][tT][tT][pP][sS]?://"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Public display name, falling back to the handle for a person without shared name parts.",
+      "minLength": 1,
+      "maxLength": 201
+    },
+    "firstName": {
+      "type": "string",
+      "description": "Published given name; may be empty.",
+      "maxLength": 100
+    },
+    "lastName": {
+      "type": "string",
+      "description": "Published family name; may be empty.",
+      "maxLength": 100
+    },
+    "nickname": {
+      "type": "string",
+      "description": "Optional nickname.",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "jobTitle": {
+      "type": "string",
+      "description": "Current role or job title.",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "organization": {
+      "type": "string",
+      "description": "Current organization name on a personal profile.",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "organizationProfile": {
+      "$ref": "#/$defs/organizationReference",
+      "description": "Optional reference to the current organization."
+    },
+    "name": {
+      "type": "string",
+      "description": "Organization name; equals displayName in current organization output.",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "legalName": {
+      "type": "string",
+      "description": "Legal organization name.",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Organization tagline.",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "industry": {
+      "$ref": "#/$defs/industry",
+      "description": "Organization industry."
+    },
+    "expertise": {
+      "type": "array",
+      "description": "Organization expertise topics.",
+      "items": {
+        "type": "string",
+        "description": "Text value.",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "maxItems": 10
+    },
+    "bio": {
+      "type": "string",
+      "description": "Public biography or description; plain text.",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "email": {
+      "type": "string",
+      "description": "Legacy convenience alias for the first public email address. If emails is present, prefer the list.",
+      "format": "email",
+      "maxLength": 254
+    },
+    "emails": {
+      "type": "array",
+      "description": "Public email addresses in profile order.",
+      "items": {
+        "$ref": "#/$defs/email"
+      },
+      "maxItems": 5
+    },
+    "phones": {
+      "type": "array",
+      "description": "Public phone numbers in profile order.",
+      "items": {
+        "$ref": "#/$defs/phone"
+      },
+      "maxItems": 5
+    },
+    "links": {
+      "type": "array",
+      "description": "Public links in profile order.",
+      "items": {
+        "$ref": "#/$defs/link"
+      },
+      "maxItems": 10
+    },
+    "location": {
+      "$ref": "#/$defs/location",
+      "description": "Published address components."
+    },
+    "photo": {
+      "type": "string",
+      "description": "HTTP(S) URL of a published photo or logo, or legacy inline raster data URL (JPEG, PNG or WebP).",
+      "anyOf": [
+        {
+          "pattern": "^[hH][tT][tT][pP][sS]?://",
+          "format": "uri"
+        },
+        {
+          "pattern": "^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$"
+        }
+      ]
+    },
+    "wallets": {
+      "type": "array",
+      "description": "Public payment destinations.",
+      "items": {
+        "$ref": "#/$defs/wallet"
+      },
+      "maxItems": 8
+    },
+    "pgp": {
+      "$ref": "#/$defs/pgp",
+      "description": "Shared OpenPGP public key."
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions",
+      "description": "Public extension data."
+    },
+    "legalNotice": {
+      "$ref": "#/$defs/legalNotice",
+      "description": "Public legal notice."
+    },
+    "updatedAt": {
+      "type": "string",
+      "description": "Publication timestamp when supplied; not a revision counter or a live proof timestamp.",
+      "format": "date-time"
+    },
+    "proofs": {
+      "type": "array",
+      "description": "Current public verification records; can change independently of updatedAt.",
+      "items": {
+        "$ref": "#/$defs/proof"
+      },
+      "maxItems": 128
+    },
+    "visibility": false,
+    "password": false,
+    "draftData": false
+  },
+  "required": [
+    "schemaVersion",
+    "profileType",
+    "id",
+    "handle",
+    "url",
+    "displayName"
+  ],
+  "$defs": {
+    "email": {
+      "title": "Email address",
+      "description": "A publicly shared email address. Private is a contact category, not a visibility flag.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "address": {
+          "type": "string",
+          "description": "Email address.",
+          "format": "email",
+          "maxLength": 254
+        },
+        "label": {
+          "type": "string",
+          "description": "Contact category.",
+          "enum": [
+            "Work",
+            "Private",
+            "Other"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "address",
+        "label"
+      ]
+    },
+    "phone": {
+      "title": "Phone number",
+      "description": "A formatted telephone number; not necessarily E.164.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "number": {
+          "type": "string",
+          "description": "Telephone number, potentially including an extension.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "label": {
+          "type": "string",
+          "description": "Contact category.",
+          "enum": [
+            "Mobile",
+            "Work",
+            "Home",
+            "Other"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "label"
+      ]
+    },
+    "link": {
+      "title": "Link",
+      "description": "A labelled public HTTP(S) link; not necessarily verified.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "url": {
+          "type": "string",
+          "description": "Destination URL.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "url"
+      ]
+    },
+    "location": {
+      "title": "Postal address",
+      "description": "Any subset of the shared address fields. Country and region are human-readable names, not necessarily codes.",
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street and house number.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "Postal or ZIP code.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "city": {
+          "type": "string",
+          "description": "Locality.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "region": {
+          "type": "string",
+          "description": "State or region.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "country": {
+          "type": "string",
+          "description": "Country.",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "organizationReference": {
+      "title": "Organization reference",
+      "description": "Reference to an organization on the publishing instance. The displayed organization name remains separate.",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "description": "Permanent organization ID.",
+          "pattern": "^org_[a-z0-9_]{1,36}$"
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable organization URL.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "profileId",
+        "url"
+      ]
+    },
+    "industry": {
+      "title": "Industry",
+      "description": "Industry label with classification metadata as emitted by OpenProfile; the label is not a formal certification.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable industry label.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "classification": {
+          "const": "ISIC",
+          "description": "Classification system."
+        },
+        "revision": {
+          "const": "5",
+          "description": "Revision label emitted by OpenProfile."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional catalog entry identifier.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "description": "Optional classification code.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "isicV4": {
+          "type": "string",
+          "description": "Legacy mapping value, when supplied. Do not infer formal equivalence between revisions.",
+          "minLength": 1,
+          "maxLength": 16
+        }
+      },
+      "required": [
+        "name",
+        "classification",
+        "revision"
+      ]
+    },
+    "wallet": {
+      "title": "Payment destination",
+      "description": "A public receiving address or payment link. This is not a financial account verification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Payment provider.",
+          "enum": [
+            "bitcoin",
+            "paypal",
+            "revolut"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "url": {
+          "type": "string",
+          "description": "Payment link for PayPal or Revolut.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "address": {
+          "type": "string",
+          "description": "Bitcoin receiving address.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "currency": {
+          "const": "BTC",
+          "description": "Currency of the Bitcoin entry."
+        },
+        "network": {
+          "const": "bitcoin-mainnet",
+          "description": "Network of the Bitcoin entry."
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "label"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "bitcoin"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "address",
+              "currency",
+              "network"
+            ]
+          },
+          "else": {
+            "required": [
+              "url"
+            ]
+          }
+        }
+      ]
+    },
+    "pgp": {
+      "title": "OpenPGP public key",
+      "description": "Public key material; sharing a key does not prove possession of the private key.",
+      "type": "object",
+      "properties": {
+        "armored": {
+          "type": "string",
+          "description": "ASCII-armored public key block.",
+          "minLength": 1,
+          "maxLength": 131073
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "Uppercase hexadecimal fingerprint.",
+          "pattern": "^(?:[A-F0-9]{40}|[A-F0-9]{64})$"
+        },
+        "version": {
+          "type": "integer",
+          "description": "Key version if supplied."
+        },
+        "algorithm": {
+          "type": "string",
+          "description": "Algorithm label if supplied.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Key creation date string if supplied.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "userIds": {
+          "type": "array",
+          "description": "User IDs embedded in the public key.",
+          "items": {
+            "type": "string",
+            "description": "Text value.",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "armored",
+        "fingerprint"
+      ]
+    },
+    "namedItem": {
+      "title": "Named topic",
+      "description": "A named skill or interest.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Topic name.",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "interest": {
+      "title": "Interest",
+      "description": "A hobby or favourite topic.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Interest name.",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "A career entry with a role or organization.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "description": "Organization name.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "organizationProfile": {
+          "$ref": "#/$defs/organizationReference",
+          "description": "Optional employer profile reference."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location as free text.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End year or year-month; omitted for a current entry.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "current": {
+          "type": "boolean",
+          "description": "True for an ongoing entry. Absence or false does not assert an end date."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description; plain text.",
+          "minLength": 1,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "role"
+          ]
+        },
+        {
+          "required": [
+            "organization"
+          ]
+        }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "description": "An education entry with a degree or institution.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "degree": {
+          "type": "string",
+          "description": "Degree.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "field": {
+          "type": "string",
+          "description": "Field of study.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "institution": {
+          "type": "string",
+          "description": "Institution.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "location": {
+          "type": "string",
+          "description": "Location.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description; plain text.",
+          "minLength": 1,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "degree"
+          ]
+        },
+        {
+          "required": [
+            "institution"
+          ]
+        }
+      ]
+    },
+    "certification": {
+      "title": "Certification",
+      "description": "A published credential entry, not independently verified.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Credential name.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "issuer": {
+          "type": "string",
+          "description": "Issuer.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "url": {
+          "type": "string",
+          "description": "Credential link.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "award": {
+      "title": "Award",
+      "description": "A published award entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Award name.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "issuer": {
+          "type": "string",
+          "description": "Issuer.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description; plain text.",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "project": {
+      "title": "Project",
+      "description": "A public project entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "description": "Role.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "description": "Organization.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "current": {
+          "type": "boolean",
+          "description": "True for an ongoing entry. Absence or false does not assert an end date."
+        },
+        "url": {
+          "type": "string",
+          "description": "Project website.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description; plain text.",
+          "minLength": 1,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "publication": {
+      "title": "Publication",
+      "description": "A published work or media entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "type": {
+          "type": "string",
+          "description": "Publication category.",
+          "enum": [
+            "Article",
+            "Book",
+            "Paper",
+            "Report",
+            "Newsletter",
+            "Podcast",
+            "Other"
+          ]
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Year or year-month.",
+          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2]))?$"
+        },
+        "url": {
+          "type": "string",
+          "description": "Publication URL.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description; plain text.",
+          "minLength": 1,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type"
+      ]
+    },
+    "teamMember": {
+      "title": "Team member",
+      "description": "An organization’s public team entry. A linked profile is not proof of employment or consent.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Entry identifier within the profile, not a global person ID.",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Member name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "position": {
+          "type": "string",
+          "description": "Position; may be empty.",
+          "maxLength": 160
+        },
+        "profileId": {
+          "type": "string",
+          "description": "Optional linked person ID.",
+          "pattern": "^per_[a-z0-9_]{1,36}$"
+        },
+        "url": {
+          "type": "string",
+          "description": "Linked person URL on the same instance.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position"
+      ],
+      "dependentRequired": {
+        "profileId": [
+          "url"
+        ],
+        "url": [
+          "profileId"
+        ]
+      }
+    },
+    "interests": {
+      "title": "Interests extension",
+      "description": "Personal-profile interests, shown on the main profile page.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "items": {
+          "type": "array",
+          "description": "Public interests in their published order.",
+          "items": {
+            "$ref": "#/$defs/interest"
+          },
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "enabled",
+        "items"
+      ]
+    },
+    "career": {
+      "title": "Career extension",
+      "description": "Public personal career data.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable extension page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "experience": {
+          "type": "array",
+          "description": "Professional experience.",
+          "items": {
+            "$ref": "#/$defs/experience"
+          },
+          "maxItems": 20
+        },
+        "education": {
+          "type": "array",
+          "description": "Education.",
+          "items": {
+            "$ref": "#/$defs/education"
+          },
+          "maxItems": 12
+        },
+        "skills": {
+          "type": "array",
+          "description": "Skills.",
+          "items": {
+            "$ref": "#/$defs/namedItem"
+          },
+          "maxItems": 30
+        },
+        "certifications": {
+          "type": "array",
+          "description": "Certifications.",
+          "items": {
+            "$ref": "#/$defs/certification"
+          },
+          "maxItems": 20
+        },
+        "awards": {
+          "type": "array",
+          "description": "Awards.",
+          "items": {
+            "$ref": "#/$defs/award"
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "enabled",
+        "url",
+        "experience",
+        "education",
+        "skills",
+        "certifications",
+        "awards"
+      ]
+    },
+    "projects": {
+      "title": "Projects extension",
+      "description": "Public projects.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable extension page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "items": {
+          "type": "array",
+          "description": "Project entries.",
+          "items": {
+            "$ref": "#/$defs/project"
+          },
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "enabled",
+        "url",
+        "items"
+      ]
+    },
+    "publications": {
+      "title": "Publications extension",
+      "description": "Public works.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable extension page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "items": {
+          "type": "array",
+          "description": "Publication entries.",
+          "items": {
+            "$ref": "#/$defs/publication"
+          },
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "enabled",
+        "url",
+        "items"
+      ]
+    },
+    "team": {
+      "title": "Team extension",
+      "description": "Organization-only public team.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable extension page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "items": {
+          "type": "array",
+          "description": "Public team entries.",
+          "items": {
+            "$ref": "#/$defs/teamMember"
+          },
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "enabled",
+        "url",
+        "items"
+      ]
+    },
+    "walletExtension": {
+      "title": "Wallet extension",
+      "description": "Wallet page metadata; payment destinations are in top-level wallets.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "const": true,
+          "description": "This extension is enabled in the public profile."
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable extension page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "enabled",
+        "url"
+      ]
+    },
+    "extensions": {
+      "title": "Extensions",
+      "description": "Only enabled public extensions are listed. Some enabled lists may be empty.",
+      "type": "object",
+      "properties": {
+        "interests": {
+          "$ref": "#/$defs/interests",
+          "description": "Personal interests."
+        },
+        "career": {
+          "$ref": "#/$defs/career",
+          "description": "Personal career."
+        },
+        "projects": {
+          "$ref": "#/$defs/projects",
+          "description": "Projects."
+        },
+        "publications": {
+          "$ref": "#/$defs/publications",
+          "description": "Publications."
+        },
+        "team": {
+          "$ref": "#/$defs/team",
+          "description": "Organization team."
+        },
+        "wallet": {
+          "$ref": "#/$defs/walletExtension",
+          "description": "Wallet page metadata."
+        },
+        "services": {
+          "$ref": "#/$defs/services",
+          "description": "Public services offered by this person or organization."
+        }
+      }
+    },
+    "legalNotice": {
+      "title": "Legal notice",
+      "description": "Optional public legal notice.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Legal notice, plain text.",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "url": {
+          "type": "string",
+          "description": "Human-readable legal notice page.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        }
+      },
+      "required": [
+        "text",
+        "url"
+      ]
+    },
+    "proof": {
+      "title": "Verification evidence",
+      "description": "A current, public verification record issued by the profile instance. It confirms the stated connection only, not a legal identity.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Evidence record identifier.",
+          "maxLength": 64
+        },
+        "kind": {
+          "type": "string",
+          "description": "Verification provider or method.",
+          "enum": [
+            "github",
+            "linkedin",
+            "orcid",
+            "website"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable method label."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The checked connection. LinkedIn uses the literal LinkedIn account.",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "url": {
+          "type": "string",
+          "description": "Verified target URL when supplied; not present for LinkedIn.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "description": "Time the connection was checked.",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Expiry time; verify again against the current profile.",
+          "format": "date-time"
+        },
+        "profileLink": {
+          "type": "string",
+          "description": "Optional owner-supplied LinkedIn profile URL; not verified by sign-in.",
+          "format": "uri",
+          "pattern": "^[hH][tT][tT][pP][sS]?://"
+        },
+        "profileLinkSource": {
+          "const": "self_published",
+          "description": "Indicates an owner-supplied link rather than a verified URL."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "subject",
+        "verifiedAt",
+        "expiresAt"
+      ],
+      "dependentRequired": {
+        "profileLink": [
+          "profileLinkSource"
+        ],
+        "profileLinkSource": [
+          "profileLink"
+        ]
+      }
+    },
+    "service": {
+      "title": "Service",
+      "description": "An individual public service, with optional timing and pricing.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "priceType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier of the service within the profile."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "What the service includes."
+        },
+        "duration": {
+          "type": "string",
+          "description": "Time or delivery estimate as entered by the provider."
+        },
+        "priceType": {
+          "type": "string",
+          "enum": [
+            "Not specified",
+            "Fixed price",
+            "Starting at",
+            "Price range",
+            "On request",
+            "Free"
+          ],
+          "description": "How to interpret the listed price."
+        },
+        "price": {
+          "type": "string",
+          "description": "Price or lower end of the price range, expressed as text."
+        },
+        "maxPrice": {
+          "type": "string",
+          "description": "Upper end of a price range, expressed as text."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency for the listed price."
+        },
+        "priceUnit": {
+          "type": "string",
+          "description": "Unit to which the price applies."
+        },
+        "url": {
+          "type": "string",
+          "description": "Optional link for details or booking."
+        }
+      },
+      "additionalProperties": false
+    },
+    "services": {
+      "title": "Services extension",
+      "description": "Services the profile owner has chosen to publish.",
+      "type": "object",
+      "required": [
+        "enabled",
+        "url",
+        "items"
+      ],
+      "properties": {
+        "enabled": {
+          "const": true,
+          "description": "The public Services extension is enabled."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public address of the Services page."
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/service"
+          },
+          "description": "Services in display order."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profileType": {
+            "const": "person"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^per_[a-z0-9_]{1,36}$"
+          },
+          "name": false,
+          "legalName": false,
+          "tagline": false,
+          "industry": false,
+          "expertise": false,
+          "extensions": {
+            "properties": {
+              "team": false
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^org_[a-z0-9_]{1,36}$"
+          },
+          "firstName": false,
+          "lastName": false,
+          "nickname": false,
+          "jobTitle": false,
+          "organization": false,
+          "organizationProfile": false,
+          "extensions": {
+            "properties": {
+              "career": false,
+              "interests": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

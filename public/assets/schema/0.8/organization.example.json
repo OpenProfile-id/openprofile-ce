@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "0.8",
+  "updatedAt": "2026-12-01T10:00:00+00:00",
+  "profileType": "organization",
+  "id": "org_demo_7b4132e9",
+  "handle": "studio-morgen",
+  "url": "https://profiles.example/studio-morgen",
+  "displayName": "Studio Morgen",
+  "name": "Studio Morgen",
+  "tagline": "Digital products and design",
+  "industry": {
+    "name": "Software & IT",
+    "classification": "ISIC",
+    "revision": "5",
+    "id": "software-it",
+    "code": "62",
+    "isicV4": "62"
+  },
+  "expertise": [
+    "Product design",
+    "Software engineering"
+  ],
+  "bio": "An independent design studio.",
+  "emails": [
+    {
+      "id": "email-1",
+      "address": "hello@example.org",
+      "label": "Work"
+    }
+  ],
+  "email": "hello@example.org",
+  "location": {
+    "city": "Cologne",
+    "country": "Germany"
+  },
+  "links": [
+    {
+      "id": "link-1",
+      "label": "Website",
+      "url": "https://studio-morgen.example/"
+    }
+  ],
+  "extensions": {
+    "team": {
+      "enabled": true,
+      "url": "https://profiles.example/studio-morgen/team",
+      "items": [
+        {
+          "id": "team-1",
+          "name": "Nora Winter",
+          "position": "Lead Product Designer",
+          "profileId": "per_demo_7b4132e8",
+          "url": "https://profiles.example/nora-winter"
+        }
+      ]
+    },
+    "projects": {
+      "enabled": true,
+      "url": "https://profiles.example/studio-morgen/projects",
+      "items": [
+        {
+          "id": "project-1",
+          "title": "Design system",
+          "description": "Reusable components."
+        }
+      ]
+    }
+  }
+}

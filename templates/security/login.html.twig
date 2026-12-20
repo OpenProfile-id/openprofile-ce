@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{{ asset('assets/app.css') }}"><link rel="stylesheet" href="{{ asset('assets/site.css') }}">
+    <title>Sign in · OpenProfile</title>
+    <link rel="stylesheet" href="{{ asset('assets/passkeys.css') }}">
+    <script defer src="{{ asset('assets/passkeys.js') }}"></script>
+{% include '_browser_cleanup.html.twig' %}
+</head>
+<body class="site-page"><a class="skip-link" href="#main">Skip to content</a><div class="site-shell">
+<header class="site-header"><a class="brand site-brand" href="{{ path('app_home') }}"><img class="brand-logo" src="/assets/openprofile-logo.svg" alt="OpenProfile" width="279" height="80"><span class="edition-tag">CE</span></a>
+{% if registration_enabled %}<a class="site-nav-link" href="{{ path('app_register') }}">Create account ↗</a>{% endif %}</header>
+<main class="site-main register-main" id="main"><div class="register-intro"><p class="eyebrow">// WELCOME BACK</p><h1>Your profiles.<br><span>One account.</span></h1><p>Sign in to edit, publish and move your profiles.</p></div>
+<section class="register-panel"><p class="eyebrow">01 / SIGN IN</p><h2>Access OpenProfile.</h2>
+{% for type, messages in app.flashes %}{% for message in messages %}<p class="registration-response {{ type }}">{{ message }}</p>{% endfor %}{% endfor %}
+{% if error %}<p class="form-alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>{% endif %}
+<div class="passkey-login" data-passkey-ui data-passkey="login" hidden
+     data-options="{{ path('app_passkey_login', {step: 'options'}) }}" data-verify="{{ path('app_passkey_login', {step: 'verify'}) }}"
+     data-token="{{ csrf_token('passkey_login') }}">
+    <button class="button button-quiet" type="button">{% include '_passkey_icon.html.twig' %} Sign in with a passkey</button>
+    <p class="form-alert" data-passkey-error role="alert" hidden></p>
+    <p class="passkey-divider">or use your password</p>
+</div>
+<form method="post" action="{{ path('app_login') }}">
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ last_username }}" autocomplete="email" required autofocus></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+<label class="field-hint remember-me"><input type="checkbox" name="_remember_me" value="1"> Keep me signed in</label>
+<p class="field-hint">Accounts with two-factor authentication require a fresh sign-in when the session ends.</p>
+<button class="button button-blue create-account" type="submit">Sign in ↗</button>
+</form>
+<p class="field-hint"><a class="text-link" href="{{ path('app_forgot_password') }}">Forgot password?</a></p>
+</section></main>
+{% include 'community/_footer.html.twig' %}
+</div></body></html>

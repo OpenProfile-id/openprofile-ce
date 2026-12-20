@@ -1,0 +1,4 @@
+<div class="admin-pagination"><span>{{ list.total }} {{ list.total == 1 ? 'result' : 'results' }} · Page {{ list.page }} of {{ list.pages }}</span><div class="admin-actions">
+{% if list.page > 1 %}<a class="admin-button admin-secondary" href="{{ path(route, filters|merge({'page':list.page - 1})) }}">← Previous</a>{% endif %}
+{% if list.page < list.pages %}<a class="admin-button admin-secondary" href="{{ path(route, filters|merge({'page':list.page + 1})) }}">Next →</a>{% endif %}
+</div></div>

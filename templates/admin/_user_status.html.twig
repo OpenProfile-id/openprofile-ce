@@ -1,0 +1,3 @@
+{% if user.suspended %}<span class="admin-status is-warning">Suspended</span>{% else %}<span class="admin-status is-positive">Active</span>{% endif %}
+{% if user.verified %}<span class="admin-status is-positive">Email confirmed</span>{% else %}<span class="admin-status">Unconfirmed</span>{% endif %}
+{% if 'ROLE_ADMIN' in user.roles %}<span class="admin-status">Admin</span>{% endif %}

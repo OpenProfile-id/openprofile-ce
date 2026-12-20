@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{% block title %}Administration{% endblock %} · OpenProfile</title>
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('assets/admin.css') }}">
+</head>
+<body>
+  <a class="admin-skip" href="#main">Skip to content</a>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="{{ path('admin_dashboard') }}"><img src="{{ asset('assets/openprofile-logo.svg') }}" alt="OpenProfile" width="155" height="45"></a>
+      <p class="admin-kicker">// Administration</p>
+      <nav aria-label="Administration" class="admin-nav">
+        {% for key, label in {'dashboard':'Dashboard','users':'Users','profiles':'Profiles','activity':'Activity log'} %}
+          <a href="{{ path('admin_' ~ key) }}"{% if section == key %} aria-current="page"{% endif %}><span class="admin-nav-number">0{{ loop.index }}</span>{{ label }}<span aria-hidden="true">↗</span></a>
+        {% endfor %}
+      </nav>
+      <div class="admin-sidebar-footer">
+        <p class="admin-kicker">// Signed in as</p>
+        <p class="admin-identity">{{ app.user.email }}</p>
+        <a href="{{ path('app_workspace_home') }}">Your workspace ↗</a>
+        <form action="{{ path('app_logout') }}" method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}"><button class="admin-link" type="submit">Sign out ↗</button></form>
+      </div>
+    </aside>
+    <main id="main" class="admin-main">
+      <header class="admin-top"><span>OpenProfile / Admin / {{ section|capitalize }}</span><span class="admin-private">Private workspace</span></header>
+      <div class="admin-content">
+        {% for label, messages in app.flashes %}{% for message in messages %}<p role="status" class="admin-flash {{ label == 'error' ? 'is-error' : '' }}">{{ message }}</p>{% endfor %}{% endfor %}
+        {% block content %}{% endblock %}
+        <footer class="admin-footer">OpenProfile · Administration <span>One profile. Human-readable. Machine-ready.</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

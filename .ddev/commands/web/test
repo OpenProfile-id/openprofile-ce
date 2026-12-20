@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#ddev-generated
+## Description: Run the test suite
+## Usage: test [args]
+
+vendor/bin/phpunit "$@"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#ddev-generated
+## Description: Run the Symfony console
+## Usage: console [args]
+## Example: ddev console cache:clear
+
+php bin/console "$@"

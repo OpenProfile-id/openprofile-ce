@@ -1,0 +1,63 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            id: App\Security\ActiveUserProvider
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|assets|examples)/
+            security: false
+        public_webfinger:
+            pattern: '^/\.well-known/webfinger$'
+            security: false
+        public_mcp:
+            pattern: ^/mcp$
+            security: false
+        public_embed:
+            pattern: ^/id/(?:per|org)_[a-z0-9_]{1,36}/embed(?:/photo|\.json)?$
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_workspace_home
+                username_parameter: email
+                password_parameter: password
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            remember_me:
+                secret: '%kernel.secret%'
+                signature_properties: [password, authVersion]
+                lifetime: 2592000
+                path: /
+                secure: auto
+                httponly: true
+                samesite: lax
+            logout:
+                path: app_logout
+                target: app_home
+                enable_csrf: true
+                clear_site_data: ['cache', 'storage']
+
+    access_control:
+        - { path: '^/admin(?:/|$)', roles: ROLE_ADMIN }
+        - { path: '^/logout$', roles: ROLE_USER }
+        - { path: '^/account(?:/|$)', roles: ROLE_USER }
+        - { path: '^/api/', roles: ROLE_USER }
+        - { path: '^/verification/oauth/', roles: ROLE_USER }
+        - { path: '^/(editor|formats|verification|profile-id|settings|organization-new|profile-new|card|career|wallet|projects|publications|imprint)$', roles: ROLE_USER }
+        - { path: '^/app(?:/|$)', roles: ROLE_USER }
+
+when@prod:
+    security:
+        firewalls:
+            main:
+                remember_me:
+                    secure: true

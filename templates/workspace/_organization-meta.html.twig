@@ -1,0 +1,14 @@
+{# Keep the two lines in one flex item. Preview scripts hide the break when either field is missing. #}
+<p class="card-role-company" data-{{ scope }}-organization-meta hidden>
+  <span>
+    {% if scope == 'card' %}
+      <span data-card-field="tagline" itemprop="slogan"><span data-value></span></span>
+      <br data-org-meta-separator>
+      <span data-card-field="industry"><span data-value></span></span>
+    {% else %}
+      <span data-{{ scope }}-tagline></span>
+      <br data-{{ scope }}-org-meta-separator>
+      <span data-{{ scope }}-industry></span>
+    {% endif %}
+  </span>
+</p>

@@ -1,0 +1,2 @@
+{# Shared by every page using model.js; the PHP service reads the central file. #}
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.OpenProfileReservedHandles = JSON.parse('{{ openprofile_handle_policy.reservedNames|json_encode|e('js') }}');</script>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f8f6" name="theme-color"/>
+<title>Open formats · OpenProfile</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="{{ asset('assets/app.css') }}" rel="stylesheet"/>
+<link href="{{ asset('assets/qr-formats.css') }}" rel="stylesheet"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer="" src="{{ asset('assets/icons.js') }}"></script><script defer src="{{ asset('assets/sidebar.js') }}"></script><script defer="" src="{{ asset('assets/wallet.js') }}"></script><script defer="" src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer="" src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script><script defer src="{{ asset('assets/profile-switcher.js') }}"></script>
+<script defer="" src="{{ asset('assets/app.js') }}"></script>
+</head>
+<body data-page="formats">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="noscript">Enable JavaScript to edit your profile and use live previews.</p></noscript>
+<div class="app-shell" id="app-shell">
+<button aria-label="Close menu" class="nav-scrim" hidden="" id="nav-scrim"></button>
+<aside aria-label="Main navigation" class="sidebar" id="sidebar">
+<a aria-label="OpenProfile – Home" class="brand" href="/"><img alt="OpenProfile" class="brand-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/><span class="edition-tag">CE</span></a>
+
+<div class="sidebar-profile-row">
+<div class="profile-switcher" data-profile-switcher="">
+<button aria-expanded="false" aria-haspopup="menu" class="sidebar-person sidebar-profile-trigger" data-profile-switcher-trigger="" type="button">
+<span class="avatar avatar-small" id="sidebar-avatar">NW</span>
+<span class="sidebar-profile-copy"><strong id="sidebar-name">Nora Winter</strong><span>Your profile</span></span>
+<span aria-hidden="true" class="profile-switcher-caret">⌄</span>
+</button>
+<div aria-label="Profiles and account" class="profile-switcher-menu" data-profile-switcher-menu="" role="menu">
+<div class="profile-switcher-label">// PROFILES</div>
+<a class="profile-switcher-item profile-switcher-personal" href="/editor" role="menuitem">
+<span class="avatar avatar-menu" data-switcher-personal-avatar="">NW</span>
+<span class="profile-switcher-item-copy"><strong data-switcher-personal-name="">Nora Winter</strong><span>Personal profile</span></span>
+<span aria-hidden="true" class="profile-switcher-check">✓</span>
+</a>
+<div class="profile-switcher-organizations" data-organization-list=""></div>
+<a class="profile-switcher-item profile-switcher-create" href="/organization-new" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="plus"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>New organization</strong><span>Create another profile</span></span>
+</a>
+<div class="profile-switcher-divider"></div>
+<a class="profile-switcher-item profile-switcher-account" href="/account" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="sliders"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>Account settings</strong><span>Email and password</span></span>
+</a>
+</div>
+</div>
+<button aria-label="Close menu" class="icon-button close-sidebar" data-action="close-nav"><span data-icon="chevrons-left"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m7-12-6 6 6 6"/></svg></span></button>
+</div>
+
+<nav class="nav-links">
+<a class="nav-item" data-nav="editor" href="/editor"><span class="nav-index">01</span><span>Edit profile</span></a>
+<a aria-current="page" class="nav-item active" data-nav="formats" href="/formats"><span class="nav-index">02</span><span>Open formats</span><span class="nav-end">↗</span></a><a class="nav-item" data-nav="sharing" href="/app/sharing"><span class="nav-index">03</span><span>Sharing</span></a><a class="nav-item" data-nav="verification" href="/verification"><span class="nav-index">04</span><span>Verification</span></a><a class="nav-item" data-nav="profile-id" href="/profile-id"><span class="nav-index">05</span><span>Profile ID</span></a></nav>
+<div class="sidebar-divider"></div>
+<div class="sidebar-section-label">// PROFILE ADDRESS</div>
+<button class="sidebar-address" data-action="copy-address" title="Copy profile address"><span class="address-monogram" data-icon="link"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg></span><span><span>{{ openprofile_public_domain }}/</span><strong data-handle="">nora-winter</strong></span><span class="subtle" data-icon="copy"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span></button>
+<div class="sidebar-bottom">
+
+</div>
+</aside>
+<div class="workspace">
+<div class="workspace-scroll" id="workspace-scroll">
+<main id="main" tabindex="-1">
+<section aria-labelledby="formats-title" class="view" id="view-formats">
+<div class="page-heading"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" class="icon-button mobile-menu page-menu" data-action="open-nav" type="button"><span data-icon="menu"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span></button><div><div class="eyebrow">02 / OPEN FORMATS</div><h1 id="formats-title"><span class="text-highlight">Your profile. Ready to use.</span></h1><p>Download your public details in formats that work with other tools.</p></div></div>
+{% set webfingerMode = app.request.query.get('format') == 'webfinger' %}
+{% set formatContext = {
+  source: bootstrap.source == 'published' ? 'published' : null,
+  profile: bootstrap.currentRef == 'personal' ? null : bootstrap.currentRef
+} %}
+<div class="formats-layout"><div><div aria-label="Data format" class="format-list" role="group">
+  <a class="format-option{{ webfingerMode ? '' : ' active' }}"{% if not webfingerMode %} aria-current="true"{% endif %} data-code-format="json" href="{{ path('app_formats', {format: 'json'}|merge(formatContext)) }}"><span class="file-icon">{ }</span><span><strong>JSON</strong><small>Structured profile data</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option" data-code-format="jsonld" href="{{ path('app_formats', {format: 'jsonld'}|merge(formatContext)) }}"><span class="file-icon">LD</span><span><strong>JSON-LD</strong><small>Schema.org Person</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option" data-code-format="md" href="{{ path('app_formats', {format: 'md'}|merge(formatContext)) }}"><span class="file-icon">M↓</span><span><strong>Markdown</strong><small>Plain, readable text</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option" data-code-format="vcf" href="{{ path('app_formats', {format: 'vcf'}|merge(formatContext)) }}"><span class="file-icon" data-icon="card"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><circle cx="9" cy="10" r="2"></circle><path d="M6 15c.6-2 5.4-2 6 0M15 9h3M15 13h3"></path></svg></span><span><strong>vCard</strong><small>For your address book</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option" data-code-format="jscontact" href="{{ path('app_formats', {format: 'jscontact'}|merge(formatContext)) }}"><span class="file-icon">JC</span><span><strong>JSContact</strong><small>Standard contact data · v2.0</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option" data-code-format="qr" href="{{ path('app_formats', {format: 'qr'}|merge(formatContext)) }}"><span class="file-icon"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14h1v3m-7 3v1h3m3-1h1v1"></path></svg></span><span><strong>QR code</strong><small>Share your profile with a scan</small></span><span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span></a>
+  <a class="format-option{{ webfingerMode ? ' active' : '' }}"{% if webfingerMode %} aria-current="true"{% endif %} data-code-format="webfinger" href="{{ path('app_formats', {format: 'webfinger'}|merge(formatContext)) }}">
+    <span aria-hidden="true" class="file-icon">@</span>
+    <span><strong>WebFinger</strong><small>Profile lookup for apps</small></span>
+    <span data-icon="chevron-right"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span>
+  </a>
+</div></div><div class="format-output">
+{% if webfingerMode %}
+<section class="large-code-panel" id="webfinger-format-panel" aria-label="WebFinger">
+  {% if profile.published %}
+  <div class="code-bar format-code-bar" id="webfinger-row">
+    <div class="format-url-list">
+      <div class="code-bar-url">
+        <div class="format-url-value">
+          <span class="format-url-label">WebFinger address</span>
+          <code class="code-bar-url-text" id="webfinger-address">{{ webfinger_address(profile.handle) }}</code>
+        </div>
+        <button aria-label="Copy WebFinger address" class="icon-button code-bar-url-copy" data-action="copy-webfinger-address" title="Copy WebFinger address" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span><span>Copy</span></button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="webfinger-description">
+    <p id="webfinger-status" role="status"{% if profile.published %} hidden{% endif %}>Publish your profile to get a WebFinger address.</p>
+    <p>WebFinger lets apps find your public profile. This address can’t receive email.</p>
+  </div>
+</section>
+{% else %}
+<div data-standard-format-output>
+<section class="large-code-panel">
+<div class="code-bar format-code-bar">
+  <div class="format-url-list">
+    <div class="code-bar-url"><div class="format-url-value"><span class="format-url-label">Username URL</span><code class="code-bar-url-text" id="format-url-inline">Loading profile URL…</code></div><button aria-label="Copy username format URL" class="icon-button code-bar-url-copy" data-action="copy-format-url" title="Copy username format URL" type="button" disabled><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span><span>Copy URL</span></button></div>
+    <div class="code-bar-url"><div class="format-url-value"><span class="format-url-label">Profile ID URL</span><code class="code-bar-url-text" id="format-id-url-inline">Loading Profile ID URL…</code></div><button aria-label="Copy Profile ID format URL" class="icon-button code-bar-url-copy" data-action="copy-format-id-url" title="Copy Profile ID format URL" type="button" disabled><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span><span>Copy URL</span></button></div>
+  </div>
+</div>
+<p class="format-url-note" id="format-urls-note">Public URLs show published details.</p>
+<div data-text-format-content>
+<div class="format-code-toolbar" role="group" aria-label="Profile data actions">
+  <span class="format-code-label">File content</span>
+  <div class="format-code-actions"><button aria-label="Copy file content" class="icon-button" data-action="copy-format" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span><span>Copy content</span></button><button aria-label="Download file" class="icon-button" data-action="download-format" type="button"><span data-icon="download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></span><span>Download</span></button></div>
+</div>
+<pre aria-label="Profile file content" id="format-code" tabindex="0">{
+  "schemaVersion": "0.3",
+  "id": "per_demo_7b4132e8",
+  "handle": "nora-winter",
+  "url": "{{ openprofile_base_url }}/nora-winter",
+  "firstName": "Nora",
+  "lastName": "Winter",
+  "displayName": "Nora Winter",
+  "jobTitle": "Product Designer",
+  "organization": "Studio Morgen",
+  "bio": "I design digital products that feel simple. And work beautifully.",
+  "location": {
+    "city": "Cologne",
+    "country": "Germany"
+  },
+  "links": [
+    {
+      "id": "link-1",
+      "label": "Portfolio",
+      "url": "https://example.org/"
+    }
+  ]
+}</pre><div class="code-footer"><span>From your current draft</span><button class="text-button" data-action="download-format">Download file <span data-icon="download"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></span></button></div></div>
+<section class="qr-format-panel" id="qr-format-panel" hidden aria-labelledby="qr-format-title">
+  <div class="qr-format-heading"><h2 id="qr-format-title">Your profile, one scan away.</h2><p>Download a QR code for your website, business card or printed materials.</p></div>
+  <div class="qr-format-image-wrap"><img id="format-qr-image" width="256" height="256" alt="QR code for your public profile" hidden/></div>
+  <p class="qr-format-status" id="format-qr-status" role="status" aria-live="polite">Publish your profile to preview and download its QR code.</p>
+  <div class="qr-format-address" id="format-qr-profile-address" hidden><span>Opens your profile</span><code id="format-qr-profile-url"></code></div>
+  <div class="qr-format-actions"><a class="button button-blue" data-qr-download aria-disabled="true" tabindex="-1"><span data-icon="download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></span><span>Download SVG</span></a><span>Scalable image for screens and print</span></div>
+</section>
+</section></div>
+{% endif %}
+</div>
+</div></div>
+</section>
+</main>
+</div>
+</div>
+</div>
+<dialog aria-labelledby="dialog-title" class="app-dialog" id="app-dialog"><button aria-label="Close dialog" class="dialog-close icon-button" data-action="close-dialog"><span data-icon="x"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></span></button><div class="dialog-icon" id="dialog-icon"></div><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"><span data-icon="check-circle"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span id="toast-message"></span></div>
+</body>
+</html>

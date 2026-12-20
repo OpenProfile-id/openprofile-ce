@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://profiles.example/nora-winter",
+  "name": "Nora Winter",
+  "url": "https://profiles.example/nora-winter",
+  "identifier": "per_demo_7b4132e8",
+  "givenName": "Nora",
+  "familyName": "Winter",
+  "jobTitle": "Lead Product Designer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Studio Morgen"
+  },
+  "image": "https://profiles.example/media/profiles/per_demo_7b4132e8/photo.webp",
+  "email": "nora.winter@example.org",
+  "telephone": "+49 30 555 0199",
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "Website",
+      "url": "https://studio-morgen.example/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/nora.winter.example/"
+    }
+  ]
+}

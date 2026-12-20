@@ -1,0 +1,20 @@
+parameters:
+    # Older installations can upgrade without copying or overwriting .env.local.
+    env(OPENPROFILE_GITHUB_CLIENT_ID): ''
+    env(OPENPROFILE_GITHUB_CLIENT_SECRET): ''
+    env(OPENPROFILE_LINKEDIN_CLIENT_ID): ''
+    env(OPENPROFILE_LINKEDIN_CLIENT_SECRET): ''
+    env(OPENPROFILE_ORCID_CLIENT_ID): ''
+    env(OPENPROFILE_ORCID_CLIENT_SECRET): ''
+    # auto: retry a failed native lookup through fixed Cloudflare DNS over HTTPS.
+    # native disables that fallback; https uses it directly. Public names only.
+    env(OPENPROFILE_DNS_TRANSPORT): 'native'
+
+services:
+    # This client intentionally has no http_client.client tag. The development
+    # profiler must not collect OAuth credentials, codes or token responses.
+    app.verification.http_client:
+        class: Symfony\Contracts\HttpClient\HttpClientInterface
+        factory: ['Symfony\Component\HttpClient\HttpClient', 'create']
+        autowire: false
+        autoconfigure: false

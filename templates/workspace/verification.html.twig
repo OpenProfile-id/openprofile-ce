@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f8f6" name="theme-color"/>
+<title>Verification · OpenProfile</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="{{ asset('assets/app.css') }}" rel="stylesheet"/>
+<link href="{{ asset('assets/profile-verification.css') }}" rel="stylesheet"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer="" src="{{ asset('assets/icons.js') }}"></script><script defer src="{{ asset('assets/sidebar.js') }}"></script><script defer="" src="{{ asset('assets/wallet.js') }}"></script><script defer="" src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer="" src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script><script defer src="{{ asset('assets/profile-switcher.js') }}"></script>
+<script defer="" src="{{ asset('assets/app.js') }}"></script>
+<script defer="" src="{{ asset('assets/verification.js') }}"></script>
+<script defer src="{{ asset('assets/profile-verification.js') }}"></script>
+</head>
+<body data-page="verification">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="noscript">Enable JavaScript to edit your profile and use live previews.</p></noscript>
+<div class="app-shell" id="app-shell">
+<button aria-label="Close menu" class="nav-scrim" hidden="" id="nav-scrim"></button>
+<aside aria-label="Main navigation" class="sidebar" id="sidebar">
+<a aria-label="OpenProfile – Home" class="brand" href="/"><img alt="OpenProfile" class="brand-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/><span class="edition-tag">CE</span></a>
+
+<div class="sidebar-profile-row">
+<div class="profile-switcher" data-profile-switcher="">
+<button aria-expanded="false" aria-haspopup="menu" class="sidebar-person sidebar-profile-trigger" data-profile-switcher-trigger="" type="button">
+<span class="avatar avatar-small" id="sidebar-avatar">NW</span>
+<span class="sidebar-profile-copy"><strong id="sidebar-name">Nora Winter</strong><span>Your profile</span></span>
+<span aria-hidden="true" class="profile-switcher-caret">⌄</span>
+</button>
+<div aria-label="Profiles and account" class="profile-switcher-menu" data-profile-switcher-menu="" role="menu">
+<div class="profile-switcher-label">// PROFILES</div>
+<a class="profile-switcher-item profile-switcher-personal" href="/editor" role="menuitem">
+<span class="avatar avatar-menu" data-switcher-personal-avatar="">NW</span>
+<span class="profile-switcher-item-copy"><strong data-switcher-personal-name="">Nora Winter</strong><span>Personal profile</span></span>
+<span aria-hidden="true" class="profile-switcher-check">✓</span>
+</a>
+<div class="profile-switcher-organizations" data-organization-list=""></div>
+<a class="profile-switcher-item profile-switcher-create" href="/organization-new" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="plus"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>New organization</strong><span>Create another profile</span></span>
+</a>
+<div class="profile-switcher-divider"></div>
+<a class="profile-switcher-item profile-switcher-account" href="/account" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="sliders"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>Account settings</strong><span>Email and password</span></span>
+</a>
+</div>
+</div>
+<button aria-label="Close menu" class="icon-button close-sidebar" data-action="close-nav"><span data-icon="chevrons-left"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m7-12-6 6 6 6"/></svg></span></button>
+</div>
+
+<nav class="nav-links">
+<a class="nav-item" data-nav="editor" href="/editor"><span class="nav-index">01</span><span>Edit profile</span></a>
+<a class="nav-item" data-nav="formats" href="/formats"><span class="nav-index">02</span><span>Open formats</span></a><a class="nav-item" data-nav="sharing" href="/app/sharing"><span class="nav-index">03</span><span>Sharing</span></a><a aria-current="page" class="nav-item active" data-nav="verification" href="/verification"><span class="nav-index">04</span><span>Verification</span><span class="nav-end">↗</span></a><a class="nav-item" data-nav="profile-id" href="/profile-id"><span class="nav-index">05</span><span>Profile ID</span></a></nav>
+<div class="sidebar-divider"></div>
+<div class="sidebar-section-label">// PROFILE ADDRESS</div>
+<button class="sidebar-address" data-action="copy-address" title="Copy profile address"><span class="address-monogram" data-icon="link"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg></span><span><span>{{ openprofile_public_domain }}/</span><strong data-handle="">nora-winter</strong></span><span class="subtle" data-icon="copy"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span></button>
+<div class="sidebar-bottom">
+
+</div>
+</aside>
+<div class="workspace">
+<div class="workspace-scroll" id="workspace-scroll">
+<main id="main" tabindex="-1"><section aria-labelledby="verification-title" class="view" id="view-verification">
+<div class="page-heading"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" class="icon-button mobile-menu page-menu" data-action="open-nav" type="button"><span data-icon="menu"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span></button><div><div class="eyebrow">04 / VERIFICATION</div><h1 id="verification-title"><span class="text-highlight">Connections you can confirm.</span></h1><p>Confirm accounts and website links connected to your profile. Choose which confirmations to share.</p></div></div>
+<div aria-label="Verification sections" class="verification-tabs proof-tabs" role="tablist">
+<button aria-controls="verification-panel-accounts" aria-selected="true" class="verification-tab" data-verification-tab="accounts" data-proof-person-only id="verification-tab-accounts" role="tab" tabindex="0" type="button">Accounts</button>
+<button aria-controls="verification-panel-websites" aria-selected="false" class="verification-tab" data-verification-tab="websites" id="verification-tab-websites" role="tab" tabindex="-1" type="button">Websites</button>
+<button aria-controls="verification-panel-pgp" aria-selected="false" class="verification-tab" data-verification-tab="pgp" id="verification-tab-pgp" role="tab" tabindex="-1" type="button">PGP key</button>
+</div>
+<div class="profile-verification" data-profile-verification>
+<p class="proof-account-notice" id="proof-account-notice" hidden>Confirm your account email in <a href="/account">Account settings</a> to add or share confirmations. You can still hide or remove existing ones.</p>
+<div class="proof-message proof-error" id="proof-error" role="alert" hidden></div>
+<p class="proof-message proof-feedback" id="proof-feedback" role="status" aria-live="polite"></p>
+<div class="proof-toolbar"><p>New confirmations start private. Manage their visibility in each section.</p><button class="text-button" id="proof-refresh" type="button" hidden>Refresh</button></div>
+<p class="proof-load-status" id="proof-load-status" role="status">Loading your confirmations…</p>
+<div aria-labelledby="verification-tab-accounts" class="proof-tab-panel" id="verification-panel-accounts" role="tabpanel" tabindex="0">
+<section aria-labelledby="proof-connect-title" class="proof-section" data-proof-person-only>
+<div class="proof-section-heading"><div><div class="eyebrow">ACCOUNTS</div><h2 id="proof-connect-title">Connect an account you control.</h2></div></div>
+<div class="proof-grid">
+<article class="proof-card" data-proof-card="github" aria-labelledby="proof-github-title"><div class="proof-card-header"><span class="proof-provider-symbol" aria-hidden="true">GH</span><h3 id="proof-github-title">GitHub</h3></div><div class="proof-card-evidence" data-proof-evidence="github" id="proof-github-evidence" aria-label="GitHub confirmations"></div><p data-proof-intro="github">Confirm that you control a GitHub account. Your public GitHub profile can be linked with the confirmation.</p><p class="proof-provider-note" id="proof-github-note">Checking availability…</p><button class="button button-quiet" data-verification-mutator data-provider-connect="github" type="button" disabled>Connect GitHub</button></article>
+<article class="proof-card" data-proof-card="linkedin" aria-labelledby="proof-linkedin-title"><div class="proof-card-header"><span class="proof-provider-symbol" aria-hidden="true">in</span><h3 id="proof-linkedin-title">LinkedIn</h3></div><div class="proof-card-evidence" data-proof-evidence="linkedin" id="proof-linkedin-evidence" aria-label="LinkedIn confirmations"></div><p data-proof-intro="linkedin">Confirm that you control a LinkedIn account. A public LinkedIn profile link can be added under Edit profile → Links &amp; social.</p><p class="proof-provider-note" id="proof-linkedin-note">Checking availability…</p><button class="button button-quiet" data-verification-mutator data-provider-connect="linkedin" type="button" disabled>Connect LinkedIn</button></article>
+<article class="proof-card" data-proof-card="orcid" aria-labelledby="proof-orcid-title"><div class="proof-card-header"><img class="orcid-id-icon" src="/assets/orcid-id.svg" alt="ORCID iD" width="24" height="24"/><h3 id="proof-orcid-title">ORCID</h3></div><div class="proof-card-evidence" data-proof-evidence="orcid" id="proof-orcid-evidence" aria-label="ORCID confirmations"></div><p data-proof-intro="orcid">Connect your ORCID iD by signing in to ORCID. Your authenticated iD links to your ORCID record.</p><p class="proof-provider-note" id="proof-orcid-note">Checking availability…</p><button class="button button-quiet" data-verification-mutator data-provider-connect="orcid" type="button" disabled>Connect ORCID</button></article>
+</div>
+</section>
+</div>
+<div aria-labelledby="verification-tab-websites" class="proof-tab-panel" hidden id="verification-panel-websites" role="tabpanel" tabindex="0">
+<section aria-labelledby="proof-web-title" class="proof-section">
+<div class="proof-section-heading"><div><div class="eyebrow">WEBSITES</div><h2 id="proof-web-title">Confirm a website linked to your profile.</h2></div></div>
+<div class="proof-website-group" data-proof-card="website">
+<article class="proof-card proof-website-instructions" id="proof-website-instructions" aria-labelledby="proof-website-title">
+<div class="proof-card-header"><span aria-hidden="true" data-icon="link"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"/></svg></span><h3 id="proof-website-title">Your profile links</h3></div>
+<p>Add this link to your website’s HTML, then check its saved profile link below. Make the confirmation public to show a green check beside the matching link in your published profile.</p>
+<div class="proof-code-row">
+<button class="button button-quiet button-copy-html" id="proof-copy-relme" type="button" disabled><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v9"/></svg></span>Copy HTML</button>
+<code id="proof-relme-link"></code>
+</div>
+<p class="proof-field-help">The backlink needs to be in the public HTTPS page’s HTML, without running JavaScript.</p>
+</article>
+<section class="proof-website-collection" aria-labelledby="proof-saved-websites-title">
+<h3 id="proof-saved-websites-title">Your websites</h3>
+<p class="proof-website-source">Add, edit or reorder saved links in <a class="text-link" href="/editor?section=links">Edit profile → Links &amp; Social</a>. Save your changes there, then refresh this page.</p>
+<div class="proof-website-links" id="proof-website-links" aria-label="Saved profile links"></div>
+<p class="proof-website-empty" id="proof-website-empty" hidden>No links saved yet. Add a website in Edit profile → Links &amp; Social to check it here.</p>
+</section>
+<section class="proof-card proof-website-previous" id="proof-website-previous" hidden aria-labelledby="proof-previous-title">
+<h3 id="proof-previous-title">Previous confirmations</h3>
+<p>These confirmed URLs do not match your current saved links. They may still mark links on your published profile. You can hide or remove their confirmations here.</p>
+<div class="proof-card-evidence" data-proof-evidence="website" id="proof-website-evidence" aria-label="Previous website confirmations"></div>
+</section>
+</div>
+</section>
+</div>
+</div>
+<div aria-labelledby="verification-tab-pgp" class="verification-pgp-content proof-tab-panel" hidden id="verification-panel-pgp" role="tabpanel" tabindex="0">
+<section aria-labelledby="pgp-title" class="verification-provider pgp-provider" id="pgp-provider">
+<div class="verification-provider-top"><div class="provider-lockup"><span aria-hidden="true" class="pgp-symbol"><svg fill="none" viewbox="0 0 24 24"><circle cx="8" cy="9" r="4"></circle><path d="m11 12 9 9m-5-5 3-3m-6 0 3-3"></path></svg></span><div><h2 id="pgp-title">PGP public key</h2><span>OpenPGP / public key sharing</span></div></div><span class="verification-status" id="pgp-state">No key added</span></div>
+<div class="verification-provider-body">
+<h3>Your key. Published on your terms.</h3><p>Share a public key people can use with their OpenPGP tools. Your private key always stays with you.</p>
+<form id="pgp-form" novalidate="">
+<div class="pgp-field-heading"><label for="pgp-armored">Armored public key</label><button class="text-button" id="pgp-upload" type="button">Import .asc ↗</button></div>
+<input accept=".asc,.txt,application/pgp-keys,text/plain" hidden="" id="pgp-file" type="file"/>
+<textarea aria-describedby="pgp-help pgp-error" autocapitalize="off" autocomplete="off" class="pgp-input" id="pgp-armored" maxlength="131072" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+Paste your public key here…
+
+-----END PGP PUBLIC KEY BLOCK-----" rows="8" spellcheck="false"></textarea>
+<p class="pgp-help" id="pgp-help">One public key, up to 128 KB. ASCII-armored .asc or .txt. Never paste a private key or passphrase.</p>
+<p class="pgp-error" hidden="" id="pgp-error" role="alert"></p>
+<div class="pgp-submit-row"><button class="button button-blue" id="pgp-save" type="submit">Save key to draft</button><button class="text-button" hidden="" id="pgp-remove" type="button">Remove key</button><span aria-live="polite" class="pgp-form-status" id="pgp-form-status" role="status"></span></div>
+</form>
+<div class="pgp-key-details" hidden="" id="pgp-key-details">
+<div class="pgp-detail-heading"><span class="eyebrow">SAVED PUBLIC KEY</span><button aria-pressed="false" class="visibility-control" id="pgp-visibility" type="button">private</button></div>
+<label class="pgp-meta-label">Fingerprint</label><code class="pgp-fingerprint" id="pgp-fingerprint"></code>
+<dl class="pgp-metadata"><div><dt>Algorithm</dt><dd id="pgp-algorithm"></dd></div><div><dt>Created</dt><dd id="pgp-created"></dd></div></dl>
+<div class="pgp-identities"><span class="pgp-meta-label">Names &amp; emails embedded in this key</span><ul id="pgp-userids"></ul></div>
+<div class="pgp-disclosure"><strong>Publish the whole key, not just the fingerprint.</strong><p>Names, email addresses and other metadata inside the key are included in its download and exports, even when those fields are private on your profile.</p></div>
+<div class="pgp-key-tools"><button class="text-button" id="pgp-copy-fingerprint" type="button">Copy fingerprint</button><a class="text-button" download="public-key.asc" id="pgp-download">Download .asc</a></div>
+<p class="pgp-visibility-help" id="pgp-visibility-help">Private. Not included on your card or in public exports.</p>
+</div>
+<p class="provider-scope pgp-scope">We check the file structure and calculate its fingerprint. Key signatures, expiry, revocation and ownership are not verified. Adding a key does not verify your identity.</p>
+</div><div class="verification-provider-foot"><span>OPENPGP</span><span>Never asks for your private key</span></div>
+</section>
+<div class="pgp-publication-bar"><p id="pgp-publication-note">Key changes are saved to your draft. Publish your profile to update the shared version.</p><div><a class="button button-quiet" data-public-profile-link href="{{ path('public_profile', {handle: profile.handle}) }}" target="_blank" rel="noopener noreferrer">View card ↗</a><button class="button button-blue" data-action="publish" type="button" disabled>Publish profile</button></div></div>
+</div>
+</section></main>
+</div>
+</div>
+</div>
+<dialog aria-labelledby="dialog-title" class="app-dialog" id="app-dialog"><button aria-label="Close dialog" class="dialog-close icon-button" data-action="close-dialog"><span data-icon="x"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></span></button><div class="dialog-icon" id="dialog-icon"></div><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"><span data-icon="check-circle"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span id="toast-message"></span></div>
+</body>
+</html>

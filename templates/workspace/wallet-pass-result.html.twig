@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer"><title>Wallet Pass · OpenProfile</title>
+<link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml"><link rel="stylesheet" href="{{ asset('assets/app.css') }}"><link rel="stylesheet" href="{{ asset('assets/site.css') }}"><link rel="stylesheet" href="{{ asset('assets/sharing.css') }}">
+</head>
+<body class="site-page"><a class="skip-link" href="#main">Skip to content</a><div class="site-shell">
+<header class="site-header"><a class="brand site-brand" href="{{ path('app_home') }}"><img class="brand-logo" src="{{ asset('assets/openprofile-logo.svg') }}" alt="OpenProfile" width="279" height="80"></a><a class="site-nav-link" href="{{ path('app_sharing', {tab: 'wallet-pass', profile: profile.publicId}) }}">Sharing ↗</a></header>
+<main class="site-main wallet-pass-result" id="main"><section class="sharing-box">
+<p class="eyebrow">SHARING / WALLET PASS</p>
+{% if saveUrl %}<h2>Your Google Wallet pass is ready.</h2><p>Continue to Google to add your digital business card. You will need to be signed in to your Google account.</p><a class="button button-blue" href="{{ saveUrl }}" rel="noreferrer noopener">Continue to Google Wallet ↗</a>
+{% else %}<h2>Could not create your pass.</h2><p>The {{ provider == 'apple' ? 'Apple' : 'Google' }} Wallet service or its configuration could not be used. Please try again or contact the profile operator.</p>{% if reference|default(null) %}<p>Reference: <code>{{ reference }}</code></p>{% endif %}{% endif %}
+<p><a class="text-link" href="{{ path('app_sharing', {tab: 'wallet-pass', profile: profile.publicId}) }}">Back to Sharing</a></p>
+</section></main>{% include 'community/_footer.html.twig' %}
+</div></body></html>

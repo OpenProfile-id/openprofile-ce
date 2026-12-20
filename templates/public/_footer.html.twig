@@ -1,0 +1,9 @@
+<footer class="full-card-foot">
+  One profile. Human-readable. Machine-ready.
+  <a aria-label="OpenProfile homepage" class="full-card-home" href="{{ path('app_home') }}"><img alt="OpenProfile" class="full-card-home-logo" height="80" src="{{ asset('assets/openprofile-logo.svg') }}" width="279"></a>
+  {% if openprofile_support_email %}
+    {% set reportUrl = openprofile_base_url|trim('/') ~ '/' ~ profile.handle ~ pathSuffix|default('') %}
+    <a class="full-card-report" href="mailto:{{ openprofile_support_email }}?subject={{ ('Report profile ' ~ reportUrl)|url_encode }}">Report profile</a>
+  {% endif %}
+  <a class="full-card-report" href="{{ community_source_url }}">Source code</a>
+</footer>

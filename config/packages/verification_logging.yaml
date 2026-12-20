@@ -1,0 +1,11 @@
+monolog:
+    channels: ['verification']
+    handlers:
+        # Handled callbacks return 302 and do not trigger the main error buffer.
+        # Only the dedicated controller logger writes fixed stage/reason codes.
+        verification:
+            type: stream
+            path: '%kernel.logs_dir%/verification.log'
+            level: warning
+            bubble: false
+            channels: ['verification']

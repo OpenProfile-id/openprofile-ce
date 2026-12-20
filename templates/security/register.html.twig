@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fafaf8">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/site.css') }}">
+    {% include '_handle_policy.html.twig' %}
+    <script defer src="{{ asset('assets/username-availability.js') }}"></script>
+    {% if turnstile.enabled %}
+        <link rel="stylesheet" href="{{ asset('assets/registration-turnstile.css') }}">
+        {% if turnstile.ready %}
+            <script defer src="{{ asset('assets/registration-turnstile.js') }}"></script>
+            <script id="registration-turnstile-api" defer nonce="{{ app.request.attributes.get('_csp_nonce') }}" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=OpenProfileTurnstileReady"></script>
+        {% endif %}
+    {% endif %}
+    <title>Create your profile · OpenProfile</title>
+{% include '_browser_cleanup.html.twig' %}
+</head>
+<body class="site-page" data-page="register">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site-shell">
+<header class="site-header">
+    <a class="brand site-brand" href="{{ path('app_home') }}" aria-label="OpenProfile – Home"><img class="brand-logo" src="/assets/openprofile-logo.svg" alt="OpenProfile" width="279" height="80"><span class="edition-tag">CE</span></a>
+    <a class="site-nav-link" href="{{ path('app_login') }}">Sign in <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+</header>
+<main class="site-main register-main" id="main" tabindex="-1">
+    <div class="register-intro">
+        <p class="eyebrow">// MAKE IT YOURS</p>
+        <h1>Your profile<br><span>starts here.</span></h1>
+        <p>One account. Multiple profiles.<br>The details you choose to share.</p>
+        <div class="registration-address"><span class="request-method">PROFILE</span><span>{{ openprofile_public_domain }}/<strong>{{ form.handle.vars.value ?: 'your-name' }}</strong></span></div>
+        <p class="registration-note">Your sign-in details stay separate from your public profile.</p>
+    </div>
+    <section class="register-panel" aria-labelledby="register-title">
+        <p class="eyebrow">01 / YOUR ACCOUNT</p>
+        <h2 id="register-title">Create your OpenProfile.</h2>
+        <p class="register-description">Choose your address and account details.</p>
+        {{ form_start(form, {attr: {id: 'register-form', novalidate: 'novalidate', 'data-username-availability': path('app_username_availability')}}) }}
+            {% if form.vars.errors|length %}<div class="registration-response" role="alert">{{ form_errors(form) }}</div>{% endif %}
+            <div class="field"><label for="{{ form.handle.vars.id }}">Username</label><div class="handle-input"><span>{{ openprofile_public_domain }}/</span>{{ form_widget(form.handle, {attr: {placeholder: 'your-name', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', 'data-username-input': '', 'aria-describedby': 'register-username-status'}}) }}</div><p class="username-status" data-username-status id="register-username-status" role="status" aria-live="polite" aria-atomic="true" hidden></p><div data-username-server-errors>{{ form_errors(form.handle) }}</div></div>
+            <div class="field"><label for="{{ form.email.vars.id }}">Sign-in email</label>{{ form_widget(form.email, {attr: {placeholder: 'you@example.com'}}) }}<p class="field-hint">Never added to your public profile automatically.</p>{{ form_errors(form.email) }}</div>
+            <div class="field"><label for="{{ form.plainPassword.vars.id }}">Password</label>{{ form_widget(form.plainPassword, {attr: {placeholder: 'At least 12 characters'}}) }}{{ form_errors(form.plainPassword) }}</div>
+            {% if turnstile.enabled %}
+                {% if turnstile.ready %}
+                    <section class="registration-security" data-registration-turnstile data-site-key="{{ turnstile.siteKey }}" data-action="{{ turnstile.action }}" aria-labelledby="registration-security-title">
+                        <p class="registration-security-title" id="registration-security-title">Security check</p>
+                        <div class="registration-security-widget" data-turnstile-widget></div>
+                        <p class="registration-security-status" id="registration-security-status" data-turnstile-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1">Loading the security check…</p>
+                        <button class="button button-quiet registration-security-retry" type="button" data-turnstile-retry hidden>Try again</button>
+                        <noscript><p class="registration-security-notice">Enable JavaScript to complete the security check, then reload this page to register.</p></noscript>
+                    </section>
+                {% else %}
+                    <p class="registration-response" role="alert">Registration is temporarily unavailable because the security check could not be loaded. Please try again later.</p>
+                {% endif %}
+            {% endif %}
+            {% if community_terms_url or community_privacy_url %}
+                <p class="registration-terms" id="registration-terms">
+                    {% if community_terms_url %}By creating an account, you agree to the <a href="{{ community_terms_url }}">Terms of Use</a>.{% endif %}
+                    {% if community_privacy_url %}Read the <a href="{{ community_privacy_url }}">Privacy Policy</a> for details about how this instance uses your data.{% endif %}
+                </p>
+            {% endif %}
+            <button class="button button-blue create-account" type="submit"{% if community_terms_url or community_privacy_url %} aria-describedby="registration-terms"{% endif %}{% if turnstile.enabled %} disabled{% endif %}>Create account <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"></path></svg></button>
+        {{ form_end(form) }}
+    </section>
+</main>
+{% include 'community/_footer.html.twig' %}
+</div>
+</body>
+</html>

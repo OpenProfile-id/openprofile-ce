@@ -1,0 +1,46 @@
+{% set isOrganization = payload.profileType|default('person') == 'organization' %}
+{% set displayName = payload.displayName|default(payload.name|default(profile.publicDisplayName)) %}
+{% if descriptionPrefix is defined %}
+  {% set metaDescription = descriptionPrefix ~ ' ' ~ displayName ~ (displayName matches '/[.!?…]$/u' ? '' : '.') %}
+{% else %}
+  {% set metaDescription = payload.bio|default('Public OpenProfile for ' ~ displayName) %}
+{% endif %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  {{ profile_meta_description(metaDescription) }}
+  {% set title = (titlePrefix is defined ? titlePrefix ~ ' · ' : '') ~ displayName ~ ' · OpenProfile' %}
+  <title>{{ title }}</title>
+  {% include 'public/_social.html.twig' %}
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/profile-themes.css') }}">
+  <script defer src="{{ asset('assets/proofs.js') }}"></script>
+  <link rel="canonical" href="{% block canonical %}{{ absolute_url(path('public_profile', {handle: profile.handle})) }}{% endblock %}">
+  {# HTML parses a closing script tag even inside a JSON string. Escape the
+     HTML delimiters as JSON unicode escapes without changing the profile data. #}
+  <script type="application/ld+json">{{ jsonld|replace({'<': '\\u003C', '>': '\\u003E', '&': '\\u0026'})|raw }}</script>
+{% include '_browser_cleanup.html.twig' %}
+</head>
+<body class="public-profile-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<section class="full-card-view" data-profile-theme="{{ profile.publishedTheme }}">
+  <div class="full-card-stage" id="main" tabindex="-1">
+    <article class="profile-card profile-card--public{% if activeExtension|default('profile') != 'profile' %} extension-public-card{% endif %}"
+      aria-label="OpenProfile for {{ displayName }}"
+      itemscope itemtype="https://schema.org/{{ isOrganization ? 'Organization' : 'Person' }}"
+      itemid="{{ payload.url|default(absolute_url(path('public_profile', {handle: profile.handle}))) }}#identity">
+      <div class="card-content">
+        {{ profileHeader }}
+        {% block card_content %}{% endblock %}
+      </div>
+    </article>
+    {% include 'public/_footer.html.twig' %}
+  </div>
+</section>
+{% block scripts %}{% endblock %}
+</body>
+</html>

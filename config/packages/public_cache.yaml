@@ -1,0 +1,10 @@
+parameters:
+    env(OPENPROFILE_CACHE_ENABLED): '1'
+    env(OPENPROFILE_REDIS_DSN): ''
+
+framework:
+    cache:
+        pools:
+            cache.public_outputs:
+                adapter: cache.adapter.filesystem
+                default_lifetime: 600

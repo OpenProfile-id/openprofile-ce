@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f8f6" name="theme-color"/>
+<title>Profile card · OpenProfile</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="{{ asset('assets/app.css') }}" rel="stylesheet"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer="" src="{{ asset('assets/icons.js') }}"></script><script defer="" src="{{ asset('assets/wallet.js') }}"></script><script defer="" src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer="" src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script>
+<script defer="" src="{{ asset('assets/app.js') }}"></script>
+<script defer src="{{ asset('assets/card-actions.js') }}"></script>
+<script id="profile-structured-data" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ openprofile_base_url }}/nora-winter",
+  "name": "Nora Winter",
+  "givenName": "Nora",
+  "familyName": "Winter",
+  "url": "{{ openprofile_base_url }}/nora-winter",
+  "identifier": "per_demo_7b4132e8",
+  "jobTitle": "Product Designer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Studio Morgen"
+  },
+  "description": "I design digital products that feel simple. And work beautifully.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cologne",
+    "addressCountry": "Germany"
+  },
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "Portfolio",
+      "url": "https://example.org/"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="{{ asset('assets/profile-themes.css') }}"/>
+</head>
+<body data-page="card">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="noscript">Enable JavaScript to display your latest profile changes.</p></noscript>
+<section class="full-card-view" id="full-card-view"><div class="full-card-stage" id="main" tabindex="-1"><div id="full-card"><article aria-label="Profile card for Nora Winter" class="profile-card profile-card--public" data-profile-card="" itemid="{{ openprofile_base_url }}/nora-winter" itemscope="" itemtype="https://schema.org/Person">
+<div class="card-content"><link data-schema-profile-url="" href="{{ openprofile_base_url }}/nora-winter" itemprop="url"/><meta content="per_demo_7b4132e8" data-schema-identifier="" itemprop="identifier"/><meta content="" data-schema-isic-v4="" hidden/><meta content="Nora" data-person-schema="" data-schema-given-name="" itemprop="givenName"/><meta content="Winter" data-person-schema="" data-schema-family-name="" itemprop="familyName"/><div class="card-header"><div class="card-identity"><div class="avatar avatar-card" data-card-avatar="">NW</div><span class="card-identifier" data-card-handle="">/nora-winter</span></div>
+<div class="card-heading-details">
+<p class="card-profile-type" data-card-profile-type="" hidden>Organization</p>
+<h1 class="card-name" data-card-name=""><span data-card-name-text="" itemprop="name">Nora Winter</span></h1><p class="card-nickname" data-card-field="nickname" hidden=""><span class="nickname-label">aka </span><span data-value="" itemprop="alternateName"></span></p>
+<p class="card-role-company" data-card-role-company=""><span class="card-role" data-card-field="jobTitle" itemprop="jobTitle"><span data-value="">Product Designer</span></span><span aria-hidden="true" class="card-role-company-separator" data-role-company-separator="">, </span><span class="card-company-inline" data-card-field="organization" itemprop="worksFor" itemscope="" itemtype="https://schema.org/Organization"><span data-value="" itemprop="name">Studio Morgen</span></span></p>
+{% include 'workspace/_organization-meta.html.twig' with {scope: 'card'} only %}
+<p class="card-organization-legal" data-card-organization-legal="" hidden="" itemprop="legalName"><span data-value=""></span></p>
+</div>
+</div>
+<nav aria-label="Profile sections" class="profile-extension-tabs" data-profile-extension-tabs hidden><a class="active" data-profile-extension-link="profile"><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M6 15c.6-2 5.4-2 6 0M15 9h3M15 13h3"/></svg><span>Profile</span></a><a data-profile-extension-link="team" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-4-5.65"/></svg><span>Team</span><span class="profile-tab-count" data-team-tab-count hidden></span></a><a data-profile-extension-link="career" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Career</span></a><a data-profile-extension-link="projects" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></a><a data-profile-extension-link="publications" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h5v18H7a3 3 0 0 0-3 2Zm16 0a3 3 0 0 0-3-3h-5v18h5a3 3 0 0 1 3 2Z"/></svg><span>Publications</span></a><a data-profile-extension-link="services" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.23L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span>Services</span></a><a data-profile-extension-link="wallet" hidden><svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h12v4"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4Z"/></svg><span>Wallets</span></a></nav>
+
+<p class="card-bio" data-card-field="bio" itemprop="description">I design digital products that feel simple. And work beautifully.</p>
+<div class="card-sections">
+<section aria-labelledby="card-expertise-heading" class="card-section" data-card-section="expertise" hidden>
+<h2 class="card-section-title" id="card-expertise-heading">Expertise</h2>
+<div class="card-expertise" data-card-expertise></div>
+</section>
+<section aria-labelledby="card-interests-heading" class="card-section" data-card-section="interests" hidden>
+<h2 class="card-section-title" id="card-interests-heading">Interests</h2>
+<div class="card-expertise" data-card-interests></div>
+</section>
+<section aria-labelledby="card-address-heading" class="card-section" data-card-section="address">
+<h2 class="card-section-title" id="card-address-heading">Address</h2>
+<p class="card-location" data-card-field="location" itemprop="address" itemscope="" itemtype="https://schema.org/PostalAddress"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.4"></circle></svg><meta content="" data-schema-street="" itemprop="streetAddress"/><meta content="" data-schema-postal="" itemprop="postalCode"/><meta content="Cologne" data-schema-city="" itemprop="addressLocality"/><meta content="" data-schema-region="" itemprop="addressRegion"/><meta content="Germany" data-schema-country="" itemprop="addressCountry"/><span data-value="">Cologne, Germany</span></p>
+</section>
+<section aria-labelledby="card-contact-heading" class="card-section" data-card-section="contact" hidden="">
+<h2 class="card-section-title" id="card-contact-heading">Contact</h2>
+<div class="card-links" data-card-contact-links="" hidden=""></div>
+</section>
+<section aria-labelledby="card-links-heading" class="card-section" data-card-section="links">
+<h2 class="card-section-title" id="card-links-heading">Links &amp; Social</h2>
+<div class="card-links" data-card-links=""><a class="card-link" href="https://example.org/" itemprop="subjectOf" itemscope="" itemtype="https://schema.org/WebPage" rel="me ugc nofollow noopener noreferrer" target="_blank"><meta content="https://example.org/" itemprop="url"/><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg><span itemprop="name">Portfolio</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div>
+</section>
+<section aria-labelledby="card-pgp-heading" class="card-section card-pgp-section" data-card-section="pgp" hidden="">
+<h2 class="card-section-title" id="card-pgp-heading">PGP key</h2>
+<div class="card-pgp-label">Public key fingerprint</div><code class="pgp-fingerprint" data-pgp-fingerprint=""></code>
+<div class="card-pgp-actions"><a class="card-format-link" data-pgp-download="" download="public-key.asc">Download .asc</a><button class="card-format-link" data-pgp-copy="" type="button">Copy fingerprint</button></div>
+<details class="card-pgp-details"><summary>View public key</summary><pre data-pgp-key-text=""></pre></details>
+<p class="card-pgp-scope">Self-published. Confirm the fingerprint with the owner before using this key.</p>
+</section>
+</div>
+<nav aria-label="Save contact or download this profile in an open format" class="card-formats card-formats--actions" data-card-actions><div class="card-formats-row">
+<a class="button card-save" data-card-download="vcf" download="nora-winter.vcf" href="/examples/nora-winter.vcf"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg> Save contact <span class="card-file-type">vCard</span></a>
+<button type="button" class="card-formats-toggle" data-card-formats-toggle aria-label="More formats" aria-expanded="false" aria-controls="card-additional-formats" hidden><span aria-hidden="true">…</span></button>
+<div class="card-formats-secondary" data-card-formats-panel id="card-additional-formats"><a data-card-download="json" download="nora-winter.json" href="/examples/nora-winter.json" title="Download JSON with the same public fields">.json</a><a data-card-download="jsonld" download="nora-winter.jsonld" href="/examples/nora-winter.jsonld" title="Download JSONLD with the same public fields">.jsonld</a><a data-card-download="md" download="nora-winter.md" href="/examples/nora-winter.md" title="Download MD with the same public fields">.md</a><a data-card-download="jscontact" download="nora-winter.jscontact.json" href="/examples/nora-winter.jscontact.json" title="Download a JSContact 2.0 card" type="application/jscontact+json">JSContact</a><a data-card-qr aria-disabled="true" tabindex="-1" type="image/svg+xml" title="Publish your profile to make its QR code available">.qr</a></div></div></nav>
+<div class="card-footer"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg><span data-card-address="">{{ openprofile_public_domain }}/nora-winter</span><span aria-hidden="true" class="card-footer-separator">·</span><span class="card-profile-id"><span class="card-profile-id-label">ID</span> <span data-profile-id="">per_demo_7b4132e8</span></span></div>
+<nav aria-label="Profile legal information" class="card-legal-nav" data-card-legal-notice="" hidden=""><a data-legal-notice-link="">Legal notice / Impressum</a></nav>
+</div></article></div><p class="full-card-foot">One profile. Human-readable. Machine-ready.<a aria-label="OpenProfile homepage" class="full-card-home" href="{{ path('app_home') }}"><img alt="OpenProfile" class="full-card-home-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/></a></p></div></section>
+<dialog aria-labelledby="dialog-title" class="app-dialog" id="app-dialog"><button aria-label="Close dialog" class="dialog-close icon-button" data-action="close-dialog"><span data-icon="x"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></span></button><div class="dialog-icon" id="dialog-icon"></div><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"><span data-icon="check-circle"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span id="toast-message"></span></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% if walletCard is null %}
+<section class="sharing-box sharing-empty"><h2>Publish your profile first.</h2><p>A wallet pass contains only your published details. Private drafts are never included.</p><a class="button button-blue" href="{{ path('app_editor', {profile: profile.publicId}) }}">Edit profile ↗</a></section>
+{% else %}
+<section class="sharing-box wallet-pass-section" aria-labelledby="wallet-pass-title">
+<div class="sharing-box-head"><div><div class="eyebrow">04 / WALLET PASS</div><h2 id="wallet-pass-title">Your profile. Always in your pocket.</h2><p>Add your digital business card to your mobile wallet. Let people scan the code to open your current public profile and save your contact details.</p></div></div>
+<div class="wallet-pass-layout">
+<figure class="wallet-pass-stage">
+<div class="wallet-pass-preview">
+  <div class="wallet-pass-brand"><img src="{{ asset('assets/wallet-pass/logo@2x.png') }}" alt="" width="34" height="34"><span>{{ walletCard.brand }}</span></div>
+  <div class="wallet-pass-name"><span>BUSINESS CARD</span><strong>{{ walletCard.name }}</strong></div>
+  {% if walletCard.role or walletCard.company %}<dl class="wallet-pass-details">
+    {% if walletCard.role %}<div><dt>{{ profile.isOrganization() ? 'About' : 'Role' }}</dt><dd>{{ walletCard.role }}</dd></div>{% endif %}
+    {% if walletCard.company %}<div><dt>Organization</dt><dd>{{ walletCard.company }}</dd></div>{% endif %}
+  </dl>{% endif %}
+  <div class="wallet-pass-qr"><img src="{{ walletQr }}" alt="QR code to your permanent public profile" width="144" height="144"><span>{{ walletCard.profileUrl|replace({'https://': ''}) }}</span></div>
+</div>
+<figcaption>Illustrative preview · The wallet app controls the final layout.</figcaption>
+</figure>
+<div class="wallet-pass-actions">
+<h3>Choose your wallet.</h3>
+{% if walletProviders.apple %}
+<div class="wallet-pass-option"><div><strong>Apple Wallet</strong><p>For iPhone. Download a signed .pkpass file and open it on your device.</p></div>
+<form method="post" action="{{ path('app_wallet_pass_issue', {provider: 'apple', profile: profile.publicId}) }}"><input type="hidden" name="_token" value="{{ csrf_token('wallet_pass_apple_' ~ profile.publicId) }}"><button class="button button-blue" type="submit">Add to Apple Wallet ↗</button></form></div>
+{% endif %}
+{% if walletProviders.google %}
+<div class="wallet-pass-option"><div><strong>Google Wallet</strong><p>For Android. Create or refresh your pass with Google, then add it to your wallet.</p></div>
+<form method="post" action="{{ path('app_wallet_pass_issue', {provider: 'google', profile: profile.publicId}) }}"><input type="hidden" name="_token" value="{{ csrf_token('wallet_pass_google_' ~ profile.publicId) }}"><button class="button button-blue" type="submit">Add to Google Wallet ↗</button></form><p class="wallet-pass-disclosure">This sends your published name, role, organization and public profile addresses to Google.{% if community_privacy_url %} <a href="{{ community_privacy_url }}" class="text-link">Privacy</a>.{% endif %}</p></div>
+{% endif %}
+<div class="wallet-pass-note"><strong>One permanent link.</strong><p>The QR code opens your current published profile, even if your username changes. Pass text is a snapshot: publish changes and create the pass again to refresh it. Saved passes and Google copies are not automatically removed if you unpublish or delete your profile.</p></div>
+</div>
+</div>
+</section>
+{% endif %}

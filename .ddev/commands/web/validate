@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#ddev-generated
+## Description: Validate Composer metadata, Symfony services/Twig, Doctrine schema and tests
+## Usage: validate
+## Example: ddev validate
+
+set -euo pipefail
+
+composer validate --strict
+php bin/console lint:container
+php bin/console lint:twig templates
+php bin/console doctrine:schema:validate
+vendor/bin/phpunit

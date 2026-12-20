@@ -1,0 +1,16 @@
+.mfa-main { align-items: start; }
+.mfa-panel { min-width: 0; }
+.mfa-panel > p { line-height: 1.6; }
+.mfa-panel .field { margin-top: 16px; }
+.mfa-panel form { margin: 18px 0; }
+.mfa-panel h3 { font-size: 15px; margin: 20px 0 8px; }
+.mfa-panel hr { border: 0; border-top: 1px solid #ddd; margin: 24px 0; }
+.mfa-qr { display: flex; justify-content: center; padding: 14px; margin: 16px 0; background: #fff; border: 1px solid #dededb; }
+.mfa-qr img { display: block; max-width: 100%; height: auto; }
+.mfa-key { display: block; padding: 12px; background: #eee; font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+.mfa-recovery-codes { display: grid; gap: 6px; list-style: none; padding: 14px; background: #eee; margin: 18px 0; }
+.mfa-recovery-codes code { font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+
+/* Account security controls use the same spacing and button treatment as the editor. */
+.settings-mfa-actions { margin-top: 16px; }
+.settings-mfa-actions .button { max-width: 100%; white-space: normal; text-align: left; }

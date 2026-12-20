@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f8f6" name="theme-color"/>
+<title>Profile ID · OpenProfile</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="{{ asset('assets/app.css') }}" rel="stylesheet"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer="" src="{{ asset('assets/icons.js') }}"></script><script defer src="{{ asset('assets/sidebar.js') }}"></script><script defer="" src="{{ asset('assets/wallet.js') }}"></script><script defer="" src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer="" src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script><script defer src="{{ asset('assets/profile-switcher.js') }}"></script>
+<script defer="" src="{{ asset('assets/app.js') }}"></script>
+<script defer src="{{ asset('assets/identity-tabs.js') }}"></script>
+<script defer src="{{ asset('assets/legal-notice.js') }}"></script>
+<script defer src="{{ asset('assets/profile-deletion.js') }}"></script>
+<script defer src="{{ asset('assets/portability.js') }}"></script>
+<meta content="same-origin" name="referrer"/>
+<link rel="stylesheet" href="{{ asset('assets/profile-themes.css') }}"/>
+</head>
+<body data-page="profile-id">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="noscript">Enable JavaScript to manage your profile address, publication and portability.</p></noscript>
+<div class="app-shell" id="app-shell">
+<button aria-label="Close menu" class="nav-scrim" hidden="" id="nav-scrim"></button>
+<aside aria-label="Main navigation" class="sidebar" id="sidebar">
+<a aria-label="OpenProfile – Home" class="brand" href="/"><img alt="OpenProfile" class="brand-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/><span class="edition-tag">CE</span></a>
+
+<div class="sidebar-profile-row">
+<div class="profile-switcher" data-profile-switcher="">
+<button aria-expanded="false" aria-haspopup="menu" class="sidebar-person sidebar-profile-trigger" data-profile-switcher-trigger="" type="button">
+<span class="avatar avatar-small" id="sidebar-avatar">NW</span>
+<span class="sidebar-profile-copy"><strong id="sidebar-name">Nora Winter</strong><span>Your profile</span></span>
+<span aria-hidden="true" class="profile-switcher-caret">⌄</span>
+</button>
+<div aria-label="Profiles and account" class="profile-switcher-menu" data-profile-switcher-menu="" role="menu">
+<div class="profile-switcher-label">// PROFILES</div>
+<a class="profile-switcher-item profile-switcher-personal" href="/editor" role="menuitem">
+<span class="avatar avatar-menu" data-switcher-personal-avatar="">NW</span>
+<span class="profile-switcher-item-copy"><strong data-switcher-personal-name="">Nora Winter</strong><span>Personal profile</span></span>
+<span aria-hidden="true" class="profile-switcher-check">✓</span>
+</a>
+<div class="profile-switcher-organizations" data-organization-list=""></div>
+<a class="profile-switcher-item profile-switcher-create" href="/organization-new" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="plus"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>New organization</strong><span>Create another profile</span></span>
+</a>
+<div class="profile-switcher-divider"></div>
+<a class="profile-switcher-item profile-switcher-account" href="/account" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="sliders"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>Account settings</strong><span>Email and password</span></span>
+</a>
+</div>
+</div>
+<button aria-label="Close menu" class="icon-button close-sidebar" data-action="close-nav"><span data-icon="chevrons-left"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m7-12-6 6 6 6"/></svg></span></button>
+</div>
+
+<nav class="nav-links">
+<a class="nav-item" data-nav="editor" href="/editor"><span class="nav-index">01</span><span>Edit profile</span></a>
+<a class="nav-item" data-nav="formats" href="/formats"><span class="nav-index">02</span><span>Open formats</span></a><a class="nav-item" data-nav="sharing" href="/app/sharing"><span class="nav-index">03</span><span>Sharing</span></a><a class="nav-item" data-nav="verification" href="/verification"><span class="nav-index">04</span><span>Verification</span></a><a aria-current="page" class="nav-item active" data-nav="profile-id" href="/profile-id"><span class="nav-index">05</span><span>Profile ID</span><span class="nav-end">↗</span></a></nav>
+<div class="sidebar-divider"></div>
+<div class="sidebar-section-label">// PROFILE ADDRESS</div>
+<button class="sidebar-address" data-action="copy-address" title="Copy profile address"><span class="address-monogram" data-icon="link"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg></span><span><span>{{ bootstrap.instance.publicDomain }}/</span><strong data-handle="">{{ profile.handle }}</strong></span><span class="subtle" data-icon="copy"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span></button>
+<div class="sidebar-bottom">
+
+</div>
+</aside>
+<div class="workspace">
+<div class="workspace-scroll" id="workspace-scroll">
+<main id="main" tabindex="-1">
+<section aria-labelledby="profile-id-title" class="view" id="view-profile-id">
+<div class="page-heading">
+<button aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" class="icon-button mobile-menu page-menu" data-action="open-nav" type="button"><span data-icon="menu"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span></button>
+<div><div class="eyebrow">05 / YOUR DIGITAL IDENTITY</div><h1 id="profile-id-title"><span class="text-highlight">Profile ID</span></h1><p>Manage your profile address, appearance, portability and publication.</p></div>
+<span class="state-pill" id="profile-state"><span class="status-dot"></span> Draft</span>
+</div>
+<div aria-label="Profile management sections" class="verification-tabs identity-tabs" role="tablist">
+<button aria-controls="identity-panel-address" aria-selected="{{ identitySection == 'address' ? 'true' : 'false' }}" class="verification-tab" data-identity-tab="address" id="identity-tab-address" role="tab" tabindex="{{ identitySection == 'address' ? '0' : '-1' }}" type="button">Address</button>
+<button aria-controls="identity-panel-appearance" aria-selected="{{ identitySection == 'appearance' ? 'true' : 'false' }}" class="verification-tab" data-identity-tab="appearance" id="identity-tab-appearance" role="tab" tabindex="{{ identitySection == 'appearance' ? '0' : '-1' }}" type="button">Appearance</button>
+<button aria-controls="identity-panel-portability" aria-selected="{{ identitySection == 'portability' ? 'true' : 'false' }}" class="verification-tab" data-identity-tab="portability" id="identity-tab-portability" role="tab" tabindex="{{ identitySection == 'portability' ? '0' : '-1' }}" type="button">Portability</button>
+<button aria-controls="identity-panel-legal-notice" aria-selected="{{ identitySection == 'legal-notice' ? 'true' : 'false' }}" class="verification-tab" data-identity-tab="legal-notice" id="identity-tab-legal-notice" role="tab" tabindex="{{ identitySection == 'legal-notice' ? '0' : '-1' }}" type="button">Legal notice</button>
+<button aria-controls="identity-panel-manage-profile" aria-selected="{{ identitySection == 'manage-profile' ? 'true' : 'false' }}" class="verification-tab" data-identity-tab="manage-profile" id="identity-tab-manage-profile" role="tab" tabindex="{{ identitySection == 'manage-profile' ? '0' : '-1' }}" type="button">Manage profile</button>
+</div>
+<div hidden id="identity-deleted-state"></div>
+<div class="form-alert identity-form-alert" hidden id="form-alert" role="alert" tabindex="-1"></div>
+<div aria-labelledby="identity-tab-address" {% if identitySection != 'address' %}hidden{% endif %} id="identity-panel-address" role="tabpanel">
+<div class="profile-id-grid">
+<div class="editor-panel">
+<form action="/profile-id" id="profile-form" method="post" novalidate="">
+<div class="form-panel">
+<div class="form-panel-heading"><h2>Your address on the web.</h2><p>Choose the link people will use to find your profile.</p></div>
+<div class="field"><label for="handle">Username</label><div class="handle-input"><span>{{ bootstrap.instance.publicDomain }}/</span><input aria-describedby="handle-hint" autocapitalize="none" autocomplete="off" id="handle" maxlength="30" name="handle" placeholder="your-name" required="" spellcheck="false" value="{{ profile.handle }}"/></div><p class="field-error" data-error="handle" hidden="" id="error-handle"></p><p class="field-hint" id="handle-hint">3–30 characters. Lowercase letters, numbers and hyphens.</p></div>
+<div class="identity-note"><span data-icon="fingerprint"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 15v-3a7 7 0 0 1 14 0v2M8 21c2-3 1-5 1-9a3 3 0 0 1 6 0c0 4 0 6-2 9M4 7a10 10 0 0 1 16 0M4 19l1-2m7-5c0 5 0 6-1 8m7-3-1 4"></path></svg></span><div><h3>Your name can change.</h3><p>Your profile ID stays the same, so apps can recognise you even when your username changes.</p><code data-profile-id="">{{ profile.publicId }}</code>
+</div></div>
+</div>
+</form>
+</div>
+<aside aria-labelledby="profile-url-title" class="profile-id-summary">
+<span class="large-icon"><span data-icon="link"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg></span></span>
+<h2 id="profile-url-title">Your profile address</h2>
+<p class="profile-id-summary-copy">One link for your card and all its open formats.</p>
+<div class="profile-id-url"><span>{{ bootstrap.instance.publicDomain }}/</span><strong data-handle="">{{ profile.handle }}</strong></div>
+<div class="profile-id-actions"><button class="button button-quiet" data-action="copy-address" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span> Copy link</button><a class="text-link" href="{{ path('public_profile', {handle: profile.handle}) }}" target="_blank" rel="noopener noreferrer" data-public-profile-link>View card <span data-icon="arrow-up-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a></div>
+
+</aside>
+</div>
+</div>
+<div aria-labelledby="identity-tab-appearance" {% if identitySection != 'appearance' %}hidden{% endif %} id="identity-panel-appearance" role="tabpanel">
+<div aria-label="Appearance view" class="mobile-view-tabs" role="group"><button aria-pressed="true" class="active" data-mobile-view="edit"><span data-icon="pencil"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m15 4 5 5M4 15 15 4a3.5 3.5 0 0 1 5 5L9 20l-6 1z"></path></svg></span> Themes</button><button aria-pressed="false" data-mobile-view="preview"><span data-icon="eye"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></span> Preview</button></div>
+<div class="editor-grid" data-view="edit" id="editor-grid">
+<div class="editor-column"><div class="editor-panel">
+<form action="/profile-id?section=appearance" id="appearance-form" method="post" novalidate="">
+{% include 'workspace/_appearance.html.twig' %}
+</form>
+</div></div>
+{% include 'workspace/_profile-preview.html.twig' %}
+</div>
+</div>
+<div aria-labelledby="identity-tab-portability" {% if identitySection != 'portability' %}hidden{% endif %} id="identity-panel-portability" role="tabpanel">
+<div class="settings-grid portability-settings-grid">
+<div class="settings-forms portability-forms">
+<section aria-labelledby="portability-home-title" class="settings-panel portability-home-panel">
+<div class="settings-panel-heading"><span aria-hidden="true" class="settings-icon" data-icon="globe"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg></span><div><h2 id="portability-home-title">Your profile, wherever you host it.</h2><p>Your profile ID can stay the same even when its public address changes.</p></div></div>
+<div class="portability-current-home">
+<div><span class="eyebrow">CURRENT HOME</span><strong id="portability-current-url">{{ bootstrap.instance.baseUrl }}/{{ profile.handle }}</strong></div>
+<button aria-label="Copy current profile URL" class="icon-button portability-copy" data-portability-copy="current-url" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v9"/></svg></span></button>
+</div>
+<div class="portability-id-row"><span>Profile ID</span><code data-profile-id="">{{ profile.publicId }}</code></div>
+</section>
+<section aria-labelledby="portability-package-title" class="settings-panel portability-package-panel">
+<div class="settings-panel-heading"><span aria-hidden="true" class="settings-icon" data-icon="download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></span><div><h2 id="portability-package-title">Migration package</h2><p>Take a saved profile with you, including private draft fields and visibility choices.</p></div></div>
+<div class="portability-package-grid">
+<div class="portability-action-block"><span class="eyebrow">EXPORT</span><h3>Download your profile</h3><p>Includes your saved draft, published snapshot, wallet entries, PGP public key and legal notice. Account credentials are never included.</p><button class="button button-quiet" id="portability-export" type="button"><span data-icon="download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span> Download migration package</button><p aria-live="polite" class="portability-feedback" id="portability-export-feedback" role="status"></p></div>
+<div class="portability-action-block"><span class="eyebrow">PREVIEW ONLY</span><h3>Review a migration package</h3><p>Inspect a saved package locally. Importing it into this profile is not available yet.</p><label class="portability-file-button" for="portability-import-file"><span data-icon="file"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></svg></span><span>Choose migration package</span></label><input accept="application/json,.json,.openprofile" hidden="" id="portability-import-file" type="file"/><div class="portability-import-preview" hidden="" id="portability-import-preview"><div><span>Name</span><strong id="portability-import-name"></strong></div><div><span>Username</span><strong id="portability-import-handle"></strong></div><div><span>Profile ID</span><code id="portability-import-id"></code></div><div><span>Published snapshot</span><strong id="portability-import-published"></strong></div></div><p aria-live="polite" class="portability-feedback" id="portability-import-feedback" role="status"></p></div>
+</div>
+</section>
+<section aria-labelledby="portability-move-title" class="settings-panel portability-move-panel">
+<div class="settings-panel-heading"><span aria-hidden="true" class="settings-icon" data-icon="arrow-right"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><div><h2 id="portability-move-title">Move between instances</h2><p>Transfer your profile to another OpenProfile instance without changing its identity.</p></div></div>
+<p class="field-hint">Not yet available. Cross-instance transfers and automatic redirects are not enabled in this version.</p>
+</section>
+</div>
+<aside aria-labelledby="portability-note-title" class="settings-note portability-note"><p class="eyebrow">// OPEN BY DESIGN</p><h2 id="portability-note-title">Your address can move. Your profile can stay yours.</h2><p>OpenProfile separates a permanent profile ID from the place that currently hosts it.</p><p>The planned move flow will make one instance the active home and allow the previous public URLs to redirect there. Cross-instance moves are not available yet.</p><hr/><h2>Independent hosting</h2><p>Your account and profiles belong to this installation.</p><p>A copied public key does not prove control of its matching private key.</p></aside>
+</div>
+</div>
+<div aria-labelledby="identity-tab-legal-notice" {% if identitySection != 'legal-notice' %}hidden{% endif %} id="identity-panel-legal-notice" role="tabpanel">
+<div class="settings-grid legal-settings-grid">
+<section aria-labelledby="legal-notice-title" class="settings-panel legal-settings-panel">
+<div class="settings-panel-heading"><span aria-hidden="true" class="settings-icon" data-icon="file"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"></path></svg></span><div><h2 id="legal-notice-title">Profile legal notice</h2><p>Add an optional legal notice with the details you choose to publish.</p></div></div>
+<form action="/profile-id" id="legal-notice-form" method="post" novalidate="">
+<fieldset class="settings-fields" disabled="">
+<label class="legal-toggle" for="legal-notice-enabled"><input aria-controls="legal-notice-fields" aria-describedby="legal-toggle-hint" id="legal-notice-enabled" name="legal_notice_enabled" role="switch" type="checkbox"/><span aria-hidden="true" class="legal-toggle-track"></span><span>Show a legal notice on my profile</span></label>
+<p class="field-hint" id="legal-toggle-hint">A separate page linked from the footer of your public profile.</p>
+<div hidden="" id="legal-notice-fields">
+<div class="field"><label for="legal-notice-text">Legal notice</label><textarea aria-describedby="legal-notice-hint legal-notice-count legal-notice-error" id="legal-notice-text" name="legal_notice_text" placeholder="Enter the details you want to include in your legal notice." rows="12" spellcheck="true"></textarea><div class="legal-field-meta"><span id="legal-notice-hint">Plain text. Paragraphs are preserved.</span><span id="legal-notice-count">0 / 10,000</span></div><p class="field-error" data-error="legalNotice" hidden="" id="legal-notice-error" role="status"></p></div>
+<div class="legal-disclosure"><p>These details will be publicly accessible from your profile. Only include information you intend to publish.</p><p>Names, addresses and emails entered here are public when published, even if the corresponding profile fields are private.</p></div>
+</div>
+<div class="settings-actions"><button class="button button-quiet" id="legal-notice-save" type="submit">Save draft</button><button class="button button-blue" id="legal-notice-publish" type="button" disabled>Publish profile <span aria-hidden="true">↗</span></button></div>
+</fieldset>
+<p aria-live="polite" class="legal-save-status" id="legal-notice-save-status" role="status"></p>
+<p class="field-hint">Saving keeps your profile edits as a draft. Publishing updates your entire public profile.</p>
+<noscript><p class="field-hint">Enable JavaScript to edit and save your legal notice.</p></noscript>
+</form>
+<div class="legal-publication"><span class="eyebrow">PUBLISHED VERSION</span><p id="legal-notice-publication">No legal notice published.</p><a class="text-link" hidden="" id="legal-notice-view-published">View published legal notice <span aria-hidden="true">↗</span></a></div>
+</section>
+<aside aria-labelledby="legal-settings-note-title" class="settings-note"><p class="eyebrow">// LEGAL NOTICE</p><h2 id="legal-settings-note-title">Separate from your contact details.</h2><p>Your legal notice is written by you. We never fill it from your private contact fields or your sign-in email.</p><p>Visitors will find “Legal notice / Impressum” in your card’s footer, separate from the OpenProfile logo.</p><hr/><h2>You decide what to publish.</h2><p>Review your notice before publishing. This text field does not check whether your notice is legally complete.</p><p>Turning the option off keeps the text in your draft. Publish again to remove the notice and its link from your public profile.</p></aside>
+</div>
+</div>
+<div aria-labelledby="identity-tab-manage-profile" {% if identitySection != 'manage-profile' %}hidden{% endif %} id="identity-panel-manage-profile" role="tabpanel">
+<div class="identity-manage-stack">
+<section aria-labelledby="publication-title" class="settings-panel identity-publication-panel">
+<div class="settings-panel-heading"><span aria-hidden="true" class="settings-icon" data-icon="globe"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg></span><div><h2 id="publication-title">Publication</h2><p id="identity-publication-status" role="status">{{ profile.published ? 'Published' : 'Not published' }}</p></div></div>
+<div class="profile-id-publication" hidden=""><p>Temporarily hide your public profile. Your saved draft remains available.</p><div class="publish-card-actions"><button class="button button-quiet danger" data-action="unpublish" hidden="" id="unpublish" type="button">Unpublish profile</button></div></div>
+<p class="field-hint" id="identity-unpublished-hint" {% if profile.published %}hidden{% endif %}>Publish your saved draft from Address or Edit profile to make it public.</p>
+</section>
+<section aria-labelledby="search-visibility-title" class="settings-panel" id="search-visibility">
+  <div class="settings-panel-heading">
+    <span aria-hidden="true" class="settings-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></span>
+    <div><h2 id="search-visibility-title">Search engine visibility</h2><p>Help search engines discover your profile.</p></div>
+  </div>
+  <form method="post" action="{{ path('app_profile_sitemap', {profile: profile.publicId}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('sitemap_' ~ profile.publicId) }}">
+    <label class="legal-toggle" for="sitemap-opt-in">
+      <input id="sitemap-opt-in" type="checkbox" role="switch" name="sitemap_opt_in" value="1" aria-describedby="sitemap-hint"{% if profile.sitemapOptIn %} checked{% endif %}>
+      <span aria-hidden="true" class="legal-toggle-track"></span><span>Include my profile in the public sitemap</span>
+    </label>
+    <p class="field-hint" id="sitemap-hint">Only published pages will appear in the <a class="text-link" href="{{ path('public_sitemap') }}">sitemap</a>. When this is off, search engines can still find your profile through other links.</p>
+    <div class="settings-actions"><button class="button button-quiet" type="submit">Save preference</button>
+      {% for message in app.flashes('sitemap_saved') %}<span role="status">{{ message }}</span>{% endfor %}
+    </div>
+  </form>
+</section>
+<section aria-labelledby="delete-profile-title" class="settings-panel delete-profile-panel" id="delete-profile-panel">
+<div class="delete-profile-heading"><div><span class="eyebrow">// DANGER ZONE</span><h2 id="delete-profile-title">Delete profile</h2></div><span aria-hidden="true" class="delete-profile-mark"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"></path></svg></span></div>
+<p>Remove your public profile and its saved draft, including contact details, links, wallet entries, PGP key and legal notice.</p>
+<p class="delete-profile-note">This cannot be undone. Profile deletion is separate from account deletion.</p>
+<div class="delete-profile-actions"><button class="button button-delete" disabled="" id="delete-profile-open" type="button">Delete profile <span aria-hidden="true">↗</span></button></div>
+<noscript><p class="field-hint">Enable JavaScript to manage profile deletion.</p></noscript>
+</section>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="savebar" id="savebar" {% if identitySection not in ['address', 'appearance'] %}hidden{% endif %}><div class="save-status"><span class="save-status-icon" data-icon="check-circle" id="save-status-icon"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><div><strong id="save-label">Draft ready</strong><span id="save-hint">Publish when you are ready.</span></div></div><div class="save-actions"><button class="button button-quiet" data-action="save" id="save-draft">Save draft <kbd aria-hidden="true" id="save-shortcut">⌘S</kbd></button><button class="button button-blue" data-action="publish" id="publish" disabled>Publish <span data-icon="arrow-up-right"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></button></div></div>
+</div>
+</div>
+<dialog aria-labelledby="dialog-title" class="app-dialog" id="app-dialog"><button aria-label="Close dialog" class="dialog-close icon-button" data-action="close-dialog"><span data-icon="x"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></span></button><div class="dialog-icon" id="dialog-icon"></div><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"><span data-icon="check-circle"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span id="toast-message"></span></div>
+<dialog aria-describedby="delete-profile-dialog-summary" aria-labelledby="delete-profile-dialog-title" class="app-dialog delete-profile-dialog" id="delete-profile-dialog">
+<button aria-label="Cancel deletion" class="dialog-close icon-button" data-delete-cancel="" type="button"><span aria-hidden="true">×</span></button>
+<span class="eyebrow">// DELETE PROFILE</span>
+<h2 id="delete-profile-dialog-title">Delete your profile?</h2>
+<p id="delete-profile-dialog-summary">Your profile and its published version will be removed, along with your saved draft, photo, contact details, links, wallet entries, PGP key and legal notice.</p>
+<div class="deletion-scope"><strong>This cannot be undone.</strong><p>The profile, its private draft and its published version will be removed from this OpenProfile instance. Your account remains active.</p><p>Copies and files already downloaded by other people cannot be removed.</p></div>
+<form action="/profile-id" id="delete-profile-form" method="post" novalidate="">
+<label for="delete-profile-confirmation">Type <strong id="delete-profile-confirm-word"></strong> to confirm.</label>
+<input aria-describedby="delete-profile-confirmation-hint delete-profile-error" autocapitalize="none" autocomplete="off" disabled="" id="delete-profile-confirmation" name="confirmation" spellcheck="false" type="text"/>
+<p class="field-hint" id="delete-profile-confirmation-hint">Enter your username exactly as shown. Do not enter a password.</p>
+<p class="field-error" hidden="" id="delete-profile-error" role="alert"></p>
+<div class="dialog-actions"><button autofocus="" class="button button-quiet" data-delete-cancel="" type="button">Keep profile</button><button class="button button-delete-confirm" disabled="" id="delete-profile-confirm" type="submit">Delete profile permanently</button></div>
+</form>
+</dialog>
+</body>
+</html>

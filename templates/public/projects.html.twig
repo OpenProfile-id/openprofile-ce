@@ -1,0 +1,26 @@
+{% extends 'public/base.html.twig' %}
+{% import 'public/_date_macros.html.twig' as dates %}
+{% set activeExtension = 'projects' %}
+{% set pathSuffix = '/projects' %}
+
+{% set titlePrefix = 'Projects' %}
+{% block canonical %}{{ absolute_url(path('public_profile_projects', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Selected projects by' %}
+
+{% block card_content %}
+<section class="structured-public-section">
+  <div class="structured-public-list">
+    {% for entry in extension.items|default([]) %}
+    <article class="structured-public-entry">
+      <div class="structured-public-entry-top">
+        <div><h3>{{ entry.title|default('Project') }}</h3>{% if entry.role|default('') or entry.organization|default('') %}<p>{% if entry.role|default('') %}{{ entry.role }}{% endif %}{% if entry.role|default('') and entry.organization|default('') %} · {% endif %}{% if entry.organization|default('') %}{{ entry.organization }}{% endif %}</p>{% endif %}</div>
+        {% set range %}{{ dates.range(entry.startDate|default(''), entry.endDate|default(''), entry.current|default(false)) }}{% endset %}
+        {% if range|trim %}<p class="structured-public-meta">{{ range|trim }}</p>{% endif %}
+      </div>
+      {% if entry.description|default('') %}<p class="structured-public-description">{{ entry.description }}</p>{% endif %}
+      {% if entry.url|default('') %}<a class="structured-public-link" href="{{ entry.url }}" rel="ugc nofollow noopener noreferrer" target="_blank">Project website ↗</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

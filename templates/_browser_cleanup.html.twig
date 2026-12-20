@@ -1,0 +1,4 @@
+{# Remove private browser copies left by older server-backed releases, including
+   on the first anonymous visit after an upgrade. Static demo builds do not
+   include this explicitly marked server template. #}
+<script defer src="{{ asset('assets/server-bridge.js') }}" data-private-storage-cleanup="true" data-signed-out="{{ app.user|default(null) ? 'false' : 'true' }}"></script>

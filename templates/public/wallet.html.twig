@@ -1,0 +1,40 @@
+{% extends 'public/base.html.twig' %}
+{% set activeExtension = 'wallet' %}
+{% set pathSuffix = '/wallet' %}
+
+{% set titlePrefix = 'Wallet' %}
+{% block canonical %}{{ absolute_url(path('public_profile_wallet', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Public payment and receiving details for' %}
+
+{% block card_content %}
+<div class="wallet-public-content">
+  <div class="wallet-public-list">
+    {% for wallet in payload.wallets|default([]) %}
+    <article class="wallet-public-entry">
+      <div class="profile-switcher-icon" aria-hidden="true">{{ wallet.provider == 'bitcoin' ? '₿' : (wallet.provider == 'paypal' ? 'P' : 'R') }}</div>
+      <div class="wallet-public-info">
+        <strong>{{ wallet.label|default(wallet.provider|default('Wallet')) }}</strong>
+        {% if wallet.url|default('') %}<a href="{{ wallet.url }}" rel="ugc nofollow noopener noreferrer" target="_blank">{{ wallet.url }}</a>{% endif %}
+        {% if wallet.address|default('') %}<code>{{ wallet.address }}</code>{% endif %}
+        {% if wallet.network|default('') %}<span class="wallet-public-network">{{ wallet.network }}</span>{% endif %}
+      </div>
+      {% if wallet.url|default('') %}<a class="wallet-public-arrow" href="{{ wallet.url }}" rel="ugc nofollow noopener noreferrer" target="_blank" aria-label="Open {{ wallet.label|default('wallet') }}">↗</a>{% endif %}
+      {% if wallet.address|default('') %}<button class="button button-quiet wallet-public-copy" type="button" data-copy-value="{{ wallet.address }}">Copy address</button>{% endif %}
+    </article>
+    {% else %}
+    <p class="wallet-public-empty">No public receiving details are available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">
+for (const button of document.querySelectorAll('[data-copy-value]')) {
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(button.dataset.copyValue || ''); button.textContent = 'Copied'; }
+    catch (_) { button.textContent = 'Copy failed'; }
+  });
+}
+</script>
+{% endblock %}

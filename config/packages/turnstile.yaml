@@ -1,0 +1,28 @@
+parameters:
+    # Existing installations keep their current behavior until explicitly enabled.
+    # Keep real widget credentials in .env.local or deployment secrets.
+    env(OPENPROFILE_TURNSTILE_ENABLED): '0'
+    env(OPENPROFILE_TURNSTILE_SITE_KEY): ''
+    env(OPENPROFILE_TURNSTILE_SECRET_KEY): ''
+
+framework:
+    rate_limiter:
+        registration_challenge_ip:
+            policy: fixed_window
+            limit: 30
+            interval: '15 minutes'
+        # Reserve a token before the remote request. This closes the short
+        # convergence window in the provider's duplicate-token detection.
+        registration_challenge_token:
+            policy: fixed_window
+            limit: 1
+            interval: '10 minutes'
+
+services:
+    # No http_client.client tag: the profiler must not collect widget secrets
+    # or the one-use verification token sent to Cloudflare.
+    app.turnstile.http_client:
+        class: Symfony\Contracts\HttpClient\HttpClientInterface
+        factory: ['Symfony\Component\HttpClient\HttpClient', 'create']
+        autowire: false
+        autoconfigure: false

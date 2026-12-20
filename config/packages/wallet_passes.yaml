@@ -1,0 +1,27 @@
+parameters:
+    # Opt in per provider. Keep all credentials outside public/ and out of Git.
+    env(OPENPROFILE_APPLE_WALLET_ENABLED): '0'
+    env(OPENPROFILE_APPLE_WALLET_PASS_TYPE_ID): ''
+    env(OPENPROFILE_APPLE_WALLET_TEAM_ID): ''
+    env(OPENPROFILE_APPLE_WALLET_CERTIFICATE): ''
+    env(OPENPROFILE_APPLE_WALLET_CERTIFICATE_PASSWORD): ''
+    env(OPENPROFILE_APPLE_WALLET_WWDR): ''
+    env(OPENPROFILE_GOOGLE_WALLET_ENABLED): '0'
+    env(OPENPROFILE_GOOGLE_WALLET_ISSUER_ID): ''
+    env(OPENPROFILE_GOOGLE_WALLET_CLASS_ID): ''
+    env(OPENPROFILE_GOOGLE_WALLET_SERVICE_ACCOUNT): ''
+
+framework:
+    rate_limiter:
+        wallet_pass_issue:
+            policy: fixed_window
+            limit: 10
+            interval: '1 minute'
+
+services:
+    # Never collect the OAuth assertion, access token or provider payload in the profiler.
+    app.wallet_pass.http_client:
+        class: Symfony\Contracts\HttpClient\HttpClientInterface
+        factory: ['Symfony\Component\HttpClient\HttpClient', 'create']
+        autowire: false
+        autoconfigure: false

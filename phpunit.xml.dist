@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.4/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache">
+    <php>
+        <ini name="display_errors" value="1" />
+        <!-- Override an inherited APP_ENV (for example DDEV's dev) in all PHP environment sources. -->
+        <env name="APP_ENV" value="test" force="true" />
+        <server name="APP_ENV" value="test" force="true" />
+        <server name="SHELL_VERBOSITY" value="-1" />
+    </php>
+    <testsuites>
+        <testsuite name="OpenProfile">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,12 @@
+{% macro label(value) %}
+  {% set value = value|default('') %}
+  {% set months = {'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul','08':'Aug','09':'Sep','10':'Oct','11':'Nov','12':'Dec'} %}
+  {% if value|length >= 7 %}{{ months[value|slice(5, 2)]|default('') }} {{ value|slice(0, 4) }}{% elseif value|length >= 4 %}{{ value|slice(0, 4) }}{% endif %}
+{% endmacro %}
+
+{% macro range(start, end, current) %}
+  {% import _self as dates %}
+  {% set startLabel %}{{ dates.label(start) }}{% endset %}
+  {% set endLabel %}{% if current %}Present{% else %}{{ dates.label(end) }}{% endif %}{% endset %}
+  {% if startLabel|trim and endLabel|trim %}{{ startLabel|trim }} – {{ endLabel|trim }}{% elseif startLabel|trim %}{{ startLabel|trim }}{% elseif endLabel|trim %}{{ endLabel|trim }}{% endif %}
+{% endmacro %}

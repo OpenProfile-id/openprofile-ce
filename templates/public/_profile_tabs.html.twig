@@ -1,0 +1,49 @@
+{% set extensions = payload.extensions|default({}) %}
+{% set teamCount = 0 %}
+{% if payload.profileType|default('person') == 'organization' and extensions.team.enabled|default(false) is same as(true) %}
+  {% for entry in extensions.team.items|default([])|slice(0, 50) %}
+    {% set teamName = entry.name|default('') %}
+    {% if teamName is not iterable and teamName is same as (teamName ~ '') and teamName matches '/[^\\x{0000}-\\x{0020}\\x{007F}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}]/u' and (entry.public is not defined or entry.public is same as(true)) %}
+      {% set teamCount = teamCount + 1 %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% set hasTeam = teamCount > 0 %}
+{% set hasTabs = extensions.career.enabled|default(false) or extensions.wallet.enabled|default(false) or extensions.projects.enabled|default(false) or extensions.publications.enabled|default(false) or extensions.services.enabled|default(false) or hasTeam %}
+{% if hasTabs %}
+<nav aria-label="Profile sections" class="profile-extension-tabs profile-extension-tabs--public">
+  <a class="{{ activeExtension == 'profile' ? 'active' : '' }}" href="{{ path('public_profile', {handle: profile.handle}) }}"{% if activeExtension == 'profile' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M6 15c.6-2 5.4-2 6 0M15 9h3M15 13h3"/></svg><span>Profile</span>
+  </a>
+  {% if hasTeam %}
+  <a class="{{ activeExtension == 'team' ? 'active' : '' }}" href="{{ path('public_profile_team', {handle: profile.handle}) }}"{% if activeExtension == 'team' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-4-5.65"/></svg><span>Team</span><span class="profile-tab-count" data-team-tab-count>{{ teamCount }}</span>
+  </a>
+  {% endif %}
+  {% if extensions.career.enabled|default(false) %}
+  <a class="{{ activeExtension == 'career' ? 'active' : '' }}" href="{{ path('public_profile_career', {handle: profile.handle}) }}"{% if activeExtension == 'career' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Career</span>
+  </a>
+  {% endif %}
+  {% if extensions.projects.enabled|default(false) %}
+  <a class="{{ activeExtension == 'projects' ? 'active' : '' }}" href="{{ path('public_profile_projects', {handle: profile.handle}) }}"{% if activeExtension == 'projects' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span>
+  </a>
+  {% endif %}
+  {% if extensions.publications.enabled|default(false) %}
+  <a class="{{ activeExtension == 'publications' ? 'active' : '' }}" href="{{ path('public_profile_publications', {handle: profile.handle}) }}"{% if activeExtension == 'publications' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h5v18H7a3 3 0 0 0-3 2Zm16 0a3 3 0 0 0-3-3h-5v18h5a3 3 0 0 1 3 2Z"/></svg><span>Publications</span>
+  </a>
+  {% endif %}
+  {% if extensions.services.enabled|default(false) %}
+  <a class="{{ activeExtension == 'services' ? 'active' : '' }}" href="{{ path('public_profile_services', {handle: profile.handle}) }}"{% if activeExtension == 'services' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.23L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span>Services</span>
+  </a>
+  {% endif %}
+  {% if extensions.wallet.enabled|default(false) %}
+  <a class="{{ activeExtension == 'wallet' ? 'active' : '' }}" href="{{ path('public_profile_wallet', {handle: profile.handle}) }}"{% if activeExtension == 'wallet' %} aria-current="page"{% endif %}>
+    <svg aria-hidden="true" class="icon profile-tab-icon" viewBox="0 0 24 24"><path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h12v4"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4Z"/></svg><span>Wallets</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

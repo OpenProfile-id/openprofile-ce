@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#f8f8f6"/>
+<meta name="referrer" content="same-origin"/>
+<title>Legal notice · OpenProfile</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+<link rel="stylesheet" href="{{ asset('assets/app.css') }}"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer src="{{ asset('assets/icons.js') }}"></script><script defer src="{{ asset('assets/wallet.js') }}"></script><script defer src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script><script defer src="{{ asset('assets/app.js') }}"></script><script defer src="{{ asset('assets/legal-notice.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('assets/profile-themes.css') }}"/>
+</head>
+<body data-page="imprint">
+<a class="skip-link" href="#main">Skip to content</a>
+<main class="full-card-view legal-page" id="main" tabindex="-1"><div class="full-card-stage">
+<a class="legal-back-link" href="{{ path('public_profile', {handle: profile.handle}) }}" id="legal-back-link"><span aria-hidden="true">←</span> Back to profile</a>
+<article aria-labelledby="imprint-title" class="profile-card legal-notice-card" id="legal-notice-page">
+<header class="legal-page-heading"><p class="eyebrow" id="legal-profile-name"></p><h1 id="imprint-title">Legal notice</h1></header>
+<div class="legal-notice-body" hidden id="legal-notice-body"></div>
+<p class="legal-empty-state" id="legal-notice-empty">No published legal notice is available.</p>
+<noscript><p class="legal-empty-state">Enable JavaScript to load the legal notice in this frontend. The live profile will serve this page directly.</p></noscript>
+</article>
+<p class="full-card-foot">One profile. Human-readable. Machine-ready.<a aria-label="OpenProfile homepage" class="full-card-home" href="{{ path('app_home') }}"><img alt="OpenProfile" class="full-card-home-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/></a></p>
+</div></main>
+</body>
+</html>

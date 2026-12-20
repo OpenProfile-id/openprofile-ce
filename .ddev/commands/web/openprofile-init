@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+## Description: Set up a local OpenProfile Community Edition instance
+## Usage: openprofile-init
+## Example: ddev openprofile-init
+set -euo pipefail
+
+php bin/init-local.php --ddev
+composer install --no-interaction --prefer-dist
+php bin/console doctrine:migrations:migrate --no-interaction
+printf '\nOpen %s/register to create an account. Run ddev mailpit to read the verification email.\n' "${DDEV_PRIMARY_URL:-https://openprofile-ce.ddev.site}"

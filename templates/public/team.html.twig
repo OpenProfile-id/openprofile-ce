@@ -1,0 +1,33 @@
+{% extends 'public/base.html.twig' %}
+{% set activeExtension = 'team' %}
+{% set pathSuffix = '/team' %}
+
+{% set titlePrefix = 'Team' %}
+{% block canonical %}{{ absolute_url(path('public_profile_team', {handle: profile.handle})) }}{% endblock %}
+{% set descriptionPrefix = 'Meet the team at' %}
+
+{% block card_content %}
+<section class="structured-public-section" aria-label="Team">
+  <div class="structured-public-list">
+    {% for entry in extension.items|default([]) %}
+    <article class="structured-public-entry">
+      <div class="structured-public-entry-top">
+        <div class="team-member-details">
+          <h3>
+            {% if entry.url|default('') %}
+              {% set photo = teamPhotos[entry.profileId|default('')]|default(null) %}
+              <a class="team-member-link" href="{{ entry.url }}">
+                {% if photo %}<img class="team-member-photo" src="{{ photo }}" alt="" width="60" height="60" loading="lazy">{% endif %}{{ entry.name }}
+              </a>
+            {% else %}
+              {{ entry.name }}
+            {% endif %}
+          </h3>
+          {% if entry.position|default('') %}<p>{{ entry.position }}</p>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

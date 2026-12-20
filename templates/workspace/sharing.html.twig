@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f8f6" name="theme-color"/>
+<title>Sharing · OpenProfile</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="{{ asset('assets/app.css') }}" rel="stylesheet"/>
+<link href="{{ asset('assets/sharing.css') }}" rel="stylesheet"/>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">window.__OPENPROFILE_BOOTSTRAP__ = JSON.parse('{{ bootstrap|json_encode|e('js') }}');</script><script defer src="{{ asset('assets/server-bridge.js') }}"></script><script defer="" src="{{ asset('assets/icons.js') }}"></script><script defer src="{{ asset('assets/sidebar.js') }}"></script><script defer="" src="{{ asset('assets/wallet.js') }}"></script><script defer="" src="{{ asset('assets/pgp.js') }}"></script>{% include '_handle_policy.html.twig' %}<script defer="" src="{{ asset('assets/model.js') }}"></script><script defer src="{{ asset('assets/proofs.js') }}"></script><script defer src="{{ asset('assets/profiles.js') }}"></script><script defer src="{{ asset('assets/profile-switcher.js') }}"></script>
+<script defer="" src="{{ asset('assets/app.js') }}"></script>
+{% if tab == 'card' and isPublished %}<script defer src="{{ widgetScriptUrl }}" referrerpolicy="no-referrer"></script>{% endif %}
+</head>
+<body data-page="sharing">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="noscript">Enable JavaScript to edit your profile and use live previews.</p></noscript>
+<div class="app-shell" id="app-shell">
+<button aria-label="Close menu" class="nav-scrim" hidden="" id="nav-scrim"></button>
+<aside aria-label="Main navigation" class="sidebar" id="sidebar">
+<a aria-label="OpenProfile – Home" class="brand" href="/"><img alt="OpenProfile" class="brand-logo" height="80" src="/assets/openprofile-logo.svg" width="279"/><span class="edition-tag">CE</span></a>
+
+<div class="sidebar-profile-row">
+<div class="profile-switcher" data-profile-switcher="">
+<button aria-expanded="false" aria-haspopup="menu" class="sidebar-person sidebar-profile-trigger" data-profile-switcher-trigger="" type="button">
+<span class="avatar avatar-small" id="sidebar-avatar">NW</span>
+<span class="sidebar-profile-copy"><strong id="sidebar-name">Nora Winter</strong><span>Your profile</span></span>
+<span aria-hidden="true" class="profile-switcher-caret">⌄</span>
+</button>
+<div aria-label="Profiles and account" class="profile-switcher-menu" data-profile-switcher-menu="" role="menu">
+<div class="profile-switcher-label">// PROFILES</div>
+<a class="profile-switcher-item profile-switcher-personal" href="/editor" role="menuitem">
+<span class="avatar avatar-menu" data-switcher-personal-avatar="">NW</span>
+<span class="profile-switcher-item-copy"><strong data-switcher-personal-name="">Nora Winter</strong><span>Personal profile</span></span>
+<span aria-hidden="true" class="profile-switcher-check">✓</span>
+</a>
+<div class="profile-switcher-organizations" data-organization-list=""></div>
+<a class="profile-switcher-item profile-switcher-create" href="/organization-new" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="plus"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>New organization</strong><span>Create another profile</span></span>
+</a>
+<div class="profile-switcher-divider"></div>
+<a class="profile-switcher-item profile-switcher-account" href="/account" role="menuitem">
+<span aria-hidden="true" class="profile-switcher-icon" data-icon="sliders"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+<span class="profile-switcher-item-copy"><strong>Account settings</strong><span>Email and password</span></span>
+</a>
+</div>
+</div>
+<button aria-label="Close menu" class="icon-button close-sidebar" data-action="close-nav"><span data-icon="chevrons-left"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m7-12-6 6 6 6"/></svg></span></button>
+</div>
+
+<nav class="nav-links">
+<a class="nav-item" data-nav="editor" href="/editor"><span class="nav-index">01</span><span>Edit profile</span></a>
+<a class="nav-item" data-nav="formats" href="/formats"><span class="nav-index">02</span><span>Open formats</span></a><a aria-current="page" class="nav-item active" data-nav="sharing" href="/app/sharing"><span class="nav-index">03</span><span>Sharing</span><span class="nav-end">↗</span></a><a class="nav-item" data-nav="verification" href="/verification"><span class="nav-index">04</span><span>Verification</span></a><a class="nav-item" data-nav="profile-id" href="/profile-id"><span class="nav-index">05</span><span>Profile ID</span></a></nav>
+<div class="sidebar-divider"></div>
+<div class="sidebar-section-label">// PROFILE ADDRESS</div>
+<button class="sidebar-address" data-action="copy-address" title="Copy profile address"><span class="address-monogram" data-icon="link"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg></span><span><span>{{ openprofile_public_domain }}/</span><strong data-handle="">nora-winter</strong></span><span class="subtle" data-icon="copy"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 4H6a2 2 0 0 0-2 2v9"></path></svg></span></button>
+<div class="sidebar-bottom">
+
+</div>
+</aside>
+<div class="workspace">
+<div class="workspace-scroll" id="workspace-scroll">
+<main id="main" tabindex="-1">
+<section aria-labelledby="sharing-title" class="view" id="view-sharing">
+<div class="page-heading"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" class="icon-button mobile-menu page-menu" data-action="open-nav" type="button"><span data-icon="menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button><div><div class="eyebrow">03 / SHARING</div><h1 id="sharing-title"><span class="text-highlight">Your profile. Anywhere.</span></h1><p>Bring your OpenProfile to your website, blog or email.</p></div></div>
+<nav class="sharing-tabs" aria-label="Sharing options">
+{% set sharingTabs = {badges: 'Badges', card: 'Profile Card', signature: 'Email signature'} %}
+{% if walletAvailable %}{% set sharingTabs = sharingTabs|merge({'wallet-pass': 'Wallet Pass'}) %}{% endif %}
+{% set linkSource = source == 'published' ? 'published' : null %}
+{% for key, label in sharingTabs %}
+<a class="sharing-tab{{ tab == key ? ' active' : '' }}" {% if tab == key %}aria-current="page"{% endif %} href="{{ path('app_sharing', {tab: key, profile: profile.publicId, theme: theme, source: linkSource}) }}">{{ label }}</a>
+{% endfor %}
+</nav>
+{% if tab == 'wallet-pass' %}
+{% include 'workspace/_wallet-pass.html.twig' %}
+{% elseif tab == 'signature' %}
+<p class="sharing-note">Copy a signature from {{ source == 'published' ? 'your published profile' : 'the public fields of your current draft' }}. A pasted email signature is a snapshot, not a live embed.</p>
+<section class="email-signature-panel" id="email-signature-panel" aria-labelledby="email-signature-title">
+  <div class="email-signature-bar">
+    <div>
+      <span class="format-endpoint-label">Email signature</span>
+      <strong id="email-signature-title">Ready to paste.</strong>
+    </div>
+    <div class="email-signature-actions">
+      <button class="button button-blue" data-action="copy-signature" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v9"/></svg></span><span>Copy signature</span></button>
+      <button class="button button-quiet" data-action="copy-signature-plain" type="button">Copy plain text</button>
+    </div>
+  </div>
+  <div class="email-signature-preview-wrap">
+    <div class="email-signature-preview" id="email-signature-preview"></div>
+  </div>
+  <div class="email-signature-footer">
+    <span>Rich HTML · public fields only</span>
+    <span>Paste into Apple Mail, Gmail, Outlook or another rich-text signature editor.</span>
+  </div>
+</section>
+{% else %}
+{% if not isPublished %}
+<section class="sharing-box sharing-empty"><h2>Publish your profile first.</h2><p>Badges and embedded cards link to your published profile. Private drafts are never embedded.</p><a class="button button-blue" href="{{ path('app_editor', {profile: profile.publicId}) }}">Edit profile ↗</a></section>
+{% else %}
+<section class="sharing-box">
+<div class="sharing-box-head"><div><div class="eyebrow">{{ tab == 'badges' ? '01 / BADGES' : '02 / PROFILE CARD' }}</div><h2>{{ tab == 'badges' ? 'A small link to your identity.' : 'Your profile, wherever you are.' }}</h2><p>{{ tab == 'badges' ? 'Add an OpenProfile badge to your website or blog. It also works as a backlink for website verification.' : 'Embed a compact, live card on your website. It shows your published name, photo or logo, role or tagline, location and a short bio when available.' }}</p></div>
+<nav aria-label="Appearance" class="sharing-theme"><a class="{{ theme == 'light' ? 'active' : '' }}" {% if theme == 'light' %}aria-current="true"{% endif %} href="{{ path('app_sharing', {tab: tab, profile: profile.publicId, theme: 'light', source: linkSource}) }}">Light</a><a class="{{ theme == 'dark' ? 'active' : '' }}" {% if theme == 'dark' %}aria-current="true"{% endif %} href="{{ path('app_sharing', {tab: tab, profile: profile.publicId, theme: 'dark', source: linkSource}) }}">Dark</a></nav></div>
+<div class="sharing-preview sharing-preview-{{ theme }}">
+{% if tab == 'badges' %}
+<a href="{{ profileUrl }}" data-public-profile-link target="_blank" rel="noopener noreferrer"><img src="{{ asset('assets/sharing-badge-' ~ theme ~ '.svg') }}" alt="View on OpenProfile" width="224" height="42"/></a>
+{% else %}
+<openprofile-card profile-id="{{ profile.publicId }}" theme="{{ theme }}"><a href="{{ profileUrl }}" target="_blank" rel="noopener noreferrer">View on OpenProfile</a></openprofile-card>
+{% endif %}
+</div>
+<div class="sharing-code-head"><label for="sharing-code">Embed HTML</label><button class="button button-quiet button-copy-html" data-action="copy-sharing-html" type="button"><span data-icon="copy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v9"/></svg></span>Copy HTML</button></div>
+<textarea id="sharing-code" class="sharing-code" readonly rows="5" spellcheck="false" autocapitalize="off">{{ tab == 'badges' ? badge.html : embedCode }}</textarea>
+<p class="sharing-note">{{ tab == 'badges' ? 'Paste the HTML into a page on your website. The rel="me" link can be used to confirm that page in Verification.' : 'Paste the HTML into your website. The card uses your permanent profile ID and loads your latest published details on each new request. A small JavaScript widget renders the card directly on your page, without an iframe. If you unpublish your profile, the card becomes unavailable.' }}</p>
+{% if tab == 'badges' %}<a class="text-link" href="{{ path('app_verification', {profile: profile.publicId, section: 'websites'}) }}">Verify your website ↗</a>{% else %}<a class="text-link" href="{{ embedUrl }}" data-public-profile-link target="_blank" rel="noopener noreferrer">Open card in a new tab ↗</a>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+</section>
+</main>
+</div>
+</div>
+</div>
+<dialog aria-labelledby="dialog-title" class="app-dialog" id="app-dialog"><button aria-label="Close dialog" class="dialog-close icon-button" data-action="close-dialog"><span data-icon="x"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></svg></span></button><div class="dialog-icon" id="dialog-icon"></div><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"><span data-icon="check-circle"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span id="toast-message"></span></div>
+</body>
+</html>

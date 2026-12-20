@@ -1,0 +1,6 @@
+framework:
+    rate_limiter:
+        verification_action:
+            policy: fixed_window
+            limit: 30
+            interval: '15 minutes'

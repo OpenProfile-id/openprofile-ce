@@ -1,0 +1,82 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Manage profile{% endblock %}
+{% block content %}
+<a class="admin-back" href="{{ path('admin_profiles') }}">← All profiles</a>
+<header class="admin-heading"><p class="admin-kicker">{{ profile.type.value|capitalize }} / {{ profile.publicId }}</p><h1>/{{ profile.handle }}</h1><div class="admin-status-group">{% include 'admin/_profile_status.html.twig' %}{% if profile.published %}<a class="admin-table-link" href="{{ path('public_profile', {'handle':profile.handle}) }}" target="_blank" rel="noopener noreferrer">View public profile ↗</a>{% endif %}</div></header>
+<div class="admin-detail-grid"><section class="admin-panel"><h2>Profile details</h2><dl class="admin-detail-list"><div><dt>Profile ID</dt><dd>{{ profile.publicId }}</dd></div><div><dt>Created</dt><dd>{{ profile.createdAt|date('d M Y · H:i') }}</dd></div><div><dt>Last change</dt><dd>{{ profile.updatedAt|date('d M Y · H:i') }}</dd></div><div><dt>Published</dt><dd>{{ profile.publishedAt ? profile.publishedAt|date('d M Y · H:i') : 'No public snapshot' }}</dd></div></dl></section><section class="admin-panel"><h2>Members & owners</h2>{% if profile.deleted %}<p class="admin-note">Deleted profile. The permanent ID and username remain reserved.</p>{% else %}<div class="admin-totals">{% for member in profile.memberships %}{% if member.user %}<div><a href="{{ path('admin_user', {'id':member.user.id}) }}">{{ member.user.email }}</a><span>{{ member.role.value }}</span></div>{% endif %}{% else %}<p class="admin-note">No associated accounts.</p>{% endfor %}</div>{% endif %}</section></div>
+{% if not profile.deleted %}
+<section class="admin-panel">
+  <div class="admin-panel-head"><div><p class="admin-kicker">Profile data / Private workspace</p><h2>Edit profile &amp; visibility</h2></div></div>
+  <p class="admin-note">Public/private settings apply to the next publication. Save a draft to keep the current public version unchanged, or explicitly save and publish the entire public draft, including any pending edits and enabled public extensions.</p>
+  <form class="admin-form" method="post" action="{{ path('admin_profile_action', {'publicId':profile.publicId}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('admin_profile_' ~ profile.publicId) }}">
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <div class="admin-fields">
+      {% for key,definition in fields %}
+        <div class="admin-edit-field {{ key == 'bio' ? 'admin-full' : '' }}">
+          <label for="admin-field-{{ key }}">{{ definition.label }}</label>
+          {% if key == 'bio' %}
+            <textarea id="admin-field-{{ key }}" name="fields[{{ key }}]" maxlength="{{ definition.max }}" rows="5">{{ profile.draftData[key]|default('') }}</textarea>
+          {% else %}
+            <input id="admin-field-{{ key }}" name="fields[{{ key }}]" maxlength="{{ definition.max }}" value="{{ profile.draftData[key]|default('') }}">
+          {% endif %}
+          {% if key in ['city','country'] %}
+            <small class="admin-note">Uses the shared city/country visibility setting below.</small>
+          {% elseif key == 'organizationName' %}
+            <small class="admin-note">Public name of the organization when published.</small>
+          {% elseif visibility[key] is defined %}
+            {% include 'admin/_visibility.html.twig' with {name:'visibility[' ~ key ~ ']', label:definition.label, public:visibility[key]} only %}
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div class="admin-edit-field">
+        <span>City &amp; country visibility</span>
+        {% include 'admin/_visibility.html.twig' with {name:'visibility[location]', label:'City and country', public:visibility.location} only %}
+      </div>
+      <div class="admin-edit-field">
+        <span>{{ profile.organization ? 'Logo' : 'Profile photo' }} visibility</span>
+        <small class="admin-note">{{ profile.draftData.photo|default('') is not empty ? 'An uploaded image is saved.' : 'No image saved.' }}</small>
+        {% include 'admin/_visibility.html.twig' with {name:'visibility[photo]', label:'Profile image', public:visibility.photo} only %}
+      </div>
+      {% if visibility.industry is defined %}
+        <div class="admin-edit-field">
+          <span>Industry visibility</span>
+          <small class="admin-note">Current industry selection stays unchanged.</small>
+          {% include 'admin/_visibility.html.twig' with {name:'visibility[industry]', label:'Industry', public:visibility.industry} only %}
+        </div>
+      {% endif %}
+    </div>
+    {% for group,rows in contacts %}
+      <div class="admin-contact-group"><h3>{{ contactLabels[group] }}</h3>
+        {% for row in rows %}
+          <div class="admin-contact-row">
+            <label class="admin-contact-field"><span>{{ row.label|default('Entry') }}</span><input name="contacts[{{ group }}][{{ loop.index0 }}]" maxlength="{{ group == 'links' ? 2000 : (group == 'emails' ? 254 : 80) }}" value="{{ row[contactKeys[group]]|default('') }}" type="{{ group == 'emails' ? 'email' : (group == 'phones' ? 'tel' : 'url') }}"></label>
+            {% include 'admin/_visibility.html.twig' with {name:'contact_visibility[' ~ group ~ '][' ~ loop.index0 ~ ']', label:contactLabels[group] ~ ' ' ~ loop.index, public:row.public|default(false)} only %}
+          </div>
+        {% else %}<p class="admin-note">No saved entries. The owner can add entries in their editor.</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="admin-publish-controls">
+      <p class="admin-note">Publishing changes the public profile and all its data formats. Review the existing draft and publish only when authorized by the profile owner or otherwise justified. Private fields stay private; the current public snapshot is replaced. A saved draft alone does not remove previously published data.</p>
+      <label class="admin-check"><input name="confirm_publish" type="checkbox" value="1"> I confirm publishing the entire public draft.</label>
+      <div class="admin-actions"><button class="admin-button admin-secondary" name="action" value="save_draft" type="submit">Save draft corrections</button><button class="admin-button" name="action" value="publish" type="submit">Save &amp; publish</button></div>
+    </div>
+  </form>
+</section>
+<section class="admin-panel"><div class="admin-panel-head"><div><p class="admin-kicker">Evidence / Read-only</p><h2>Verifications</h2></div></div><p class="admin-note">Confirmations are provider-owned evidence. Administrators cannot fabricate or manually mark them verified.</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Provider</th><th>Stored status</th><th>Visibility</th><th>Expires</th></tr></thead><tbody>{% for proof in proofs %}<tr><td>{{ {'github':'GitHub','linkedin':'LinkedIn','orcid':'ORCID','website':'Website'}[proof.kind] }}</td><td>{{ proof.status|capitalize }}</td><td>{{ proof.public ? 'Public' : 'Private' }}</td><td>{{ proof.expiresAt|date('d M Y') }}</td></tr>{% else %}<tr><td colspan="4" class="admin-empty">No stored confirmations.</td></tr>{% endfor %}</tbody></table></div></section>
+{% if profile.published %}<section class="admin-panel admin-moderation"><p class="admin-kicker">Moderation</p><h2>Take profile offline</h2><p class="admin-note">This removes the public snapshot and all public formats. The draft stays saved. The owner may publish again.</p><form class="admin-form" method="post" action="{{ path('admin_profile_action', {'publicId':profile.publicId}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin_profile_' ~ profile.publicId) }}"><input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="action" value="unpublish"><label class="admin-check"><input type="checkbox" name="confirm" value="1" required> Confirm unpublication</label><button class="admin-button admin-danger" type="submit">Unpublish profile</button></form></section>{% endif %}
+<section class="admin-panel admin-moderation">
+  <p class="admin-kicker">Danger zone</p><h2>Delete profile</h2>
+  <p class="admin-note">Permanently remove this profile's draft, public data, memberships, stored images and confirmations. The profile ID and all claimed usernames remain reserved. This does not delete any user account. There is no undo.</p>
+  <form class="admin-form" method="post" action="{{ path('admin_profile_action', {'publicId':profile.publicId}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('admin_profile_' ~ profile.publicId) }}"><input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="action" value="delete_profile">
+    <label>Enter the exact username <strong>{{ profile.handle }}</strong><input name="confirm_handle" required autocomplete="off" maxlength="30"></label>
+    <button class="admin-button admin-danger" type="submit">Delete profile permanently</button>
+  </form>
+</section>
+{% else %}
+<section class="admin-panel"><h2>Deleted profile</h2><p class="admin-note">This profile cannot be restored or published. If file cleanup previously failed, retry removal of its stored images here.</p>
+  <form class="admin-form" method="post" action="{{ path('admin_profile_action', {'publicId':profile.publicId}) }}"><input type="hidden" name="_token" value="{{ csrf_token('admin_profile_' ~ profile.publicId) }}"><input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="action" value="purge_photos"><label>Enter the exact username <strong>{{ profile.handle }}</strong><input name="confirm_handle" required autocomplete="off" maxlength="30"></label><button class="admin-button admin-secondary" type="submit">Retry photo cleanup</button></form>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "0.8",
+  "updatedAt": "2026-12-01T10:00:00+00:00",
+  "profileType": "person",
+  "id": "per_demo_7b4132e8",
+  "handle": "nora-winter",
+  "url": "https://profiles.example/nora-winter",
+  "displayName": "Nora Winter",
+  "firstName": "Nora",
+  "lastName": "Winter",
+  "jobTitle": "Lead Product Designer",
+  "organization": "Studio Morgen",
+  "organizationProfile": {
+    "profileId": "org_demo_7b4132e9",
+    "url": "https://profiles.example/studio-morgen"
+  },
+  "bio": "I design digital products.",
+  "emails": [
+    {
+      "id": "email-1",
+      "label": "Work",
+      "address": "nora.winter@example.org"
+    }
+  ],
+  "email": "nora.winter@example.org",
+  "phones": [
+    {
+      "id": "phone-1",
+      "label": "Work",
+      "number": "+49 30 555 0199"
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "label": "Website",
+      "url": "https://studio-morgen.example/"
+    }
+  ],
+  "location": {
+    "city": "Cologne",
+    "country": "Germany"
+  },
+  "extensions": {
+    "interests": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "interest-1",
+          "name": "Photography"
+        }
+      ]
+    },
+    "career": {
+      "enabled": true,
+      "url": "https://profiles.example/nora-winter/career",
+      "experience": [
+        {
+          "id": "experience-1",
+          "role": "Lead Product Designer",
+          "organization": "Studio Morgen",
+          "organizationProfile": {
+            "profileId": "org_demo_7b4132e9",
+            "url": "https://profiles.example/studio-morgen"
+          },
+          "startDate": "2025-01",
+          "current": true
+        }
+      ],
+      "education": [
+        {
+          "id": "education-1",
+          "degree": "BA Design",
+          "institution": "Example University"
+        }
+      ],
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Design systems"
+        }
+      ],
+      "certifications": [],
+      "awards": []
+    },
+    "projects": {
+      "enabled": true,
+      "url": "https://profiles.example/nora-winter/projects",
+      "items": [
+        {
+          "id": "project-1",
+          "title": "Design system",
+          "current": true
+        }
+      ]
+    },
+    "publications": {
+      "enabled": true,
+      "url": "https://profiles.example/nora-winter/publications",
+      "items": [
+        {
+          "id": "publication-1",
+          "type": "Article",
+          "title": "Design for people",
+          "date": "2026-06"
+        }
+      ]
+    }
+  }
+}

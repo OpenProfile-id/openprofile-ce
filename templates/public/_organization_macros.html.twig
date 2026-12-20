@@ -1,0 +1,11 @@
+{# A selected organization is linked only to a canonical local public profile. #}
+{% macro name(company, reference, microdata = false) %}
+{%- set base = openprofile_base_url|trim('/') -%}
+{%- set url = reference.url|default('') -%}
+{%- set profileId = reference.profileId|default('') -%}
+{%- set linked = url is not iterable and profileId is not iterable and profileId matches '/^org_[A-Za-z0-9_-]{1,60}$/D' and url starts with (base ~ '/') and (url|slice(base|length + 1)) matches '/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/D' -%}
+{%- if linked -%}<a class="organization-profile-link" href="{{ url }}"{% if microdata %} itemprop="url"{% endif %}>{% if microdata %}<span itemprop="name">{{ company }}</span>{% else %}{{ company }}{% endif %}</a>
+{%- elseif microdata -%}<span itemprop="name">{{ company }}</span>
+{%- else -%}{{ company }}
+{%- endif -%}
+{% endmacro %}

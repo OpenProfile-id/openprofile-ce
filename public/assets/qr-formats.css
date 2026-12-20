@@ -1,0 +1,21 @@
+/* QR is an image preview alongside the existing text export formats. */
+.qr-format-panel { padding: 28px; color: var(--ink); background: #fff; text-align: center; }
+.qr-format-panel[hidden], [data-text-format-content][hidden], .qr-format-image-wrap[hidden] { display: none; }
+.qr-format-heading h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; }
+.qr-format-heading p { max-width: 430px; margin: 10px auto 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.qr-format-image-wrap { display: grid; place-items: center; width: min(100%, 288px); min-height: 256px; margin: 24px auto 0; background: #fff; }
+.qr-format-image-wrap img { display: block; width: 256px; max-width: 100%; height: auto; aspect-ratio: 1; }
+.qr-format-image-wrap img[hidden] { display: none; }
+.qr-format-status { max-width: 490px; min-height: 1.8em; margin: 14px auto 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.qr-format-address { margin-top: 20px; font-size: 12px; line-height: 1.8; }
+.qr-format-address > span { display: block; margin-bottom: 5px; color: var(--muted); }
+.qr-format-address code { display: block; font: inherit; overflow-wrap: anywhere; user-select: text; }
+.qr-format-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.qr-format-actions > span { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.qr-format-actions [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 500px) {
+  .qr-format-panel { padding: 22px 18px; }
+  .qr-format-heading h2 { font-size: 16px; }
+  .qr-format-image-wrap { min-height: min(256px, 60vw); }
+  .qr-format-actions .button { width: 100%; justify-content: center; }
+}

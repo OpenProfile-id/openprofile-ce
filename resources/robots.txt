@@ -1,0 +1,19 @@
+# Allow public pages, published profiles, data formats and assets.
+# Match private areas narrowly so names such as /apple stay crawlable.
+User-agent: *
+Disallow: /admin$
+Disallow: /admin?
+Disallow: /admin/
+Disallow: /account$
+Disallow: /account?
+Disallow: /account/
+Disallow: /app$
+Disallow: /app?
+Disallow: /app/
+Disallow: /api/
+# One-time account links, OAuth callbacks and the live username check.
+Disallow: /verify-email/
+Disallow: /reset-password/
+Disallow: /verification/oauth/
+Disallow: /site/username-availability
+Allow: /

@@ -1,0 +1,32 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="admin-heading"><p class="admin-kicker">01 / Overview</p><h1>Dashboard.</h1><p>See how OpenProfile is growing and manage the service.</p></header>
+<div class="admin-metrics">
+  <a class="admin-metric" href="{{ path('admin_users') }}"><span>Total accounts</span><strong>{{ stats.users }}</strong><small>{{ stats.verifiedUsers }} email confirmed · {{ stats.suspendedUsers }} suspended</small></a>
+  <a class="admin-metric" href="{{ path('admin_profiles', {'status':'published'}) }}"><span>Published profiles</span><strong>{{ stats.published }}</strong><small>{{ stats.unpublished }} unpublished · {{ stats.deleted }} deleted</small></a>
+  <div class="admin-metric"><span>New registrations</span><strong>{{ stats.newUsers }}</strong><small>Last 30 calendar days, including today</small></div>
+</div>
+<div class="admin-dashboard-grid">
+  <section class="admin-panel" aria-labelledby="registrations-heading"><div class="admin-panel-head"><div><p class="admin-kicker">Growth / 30 days</p><h2 id="registrations-heading">Registrations</h2></div><strong>{{ stats.newUsers }} total</strong></div>
+    <div class="admin-chart" role="img" aria-label="Daily registrations in the last 30 days. Total {{ stats.newUsers }}.">{% for day,n in stats.days %}<div class="admin-chart-column" title="{{ day }}: {{ n }} registrations"><div class="admin-chart-bar" style="height: {{ (n / stats.peak * 100)|round(2) }}%"></div></div>{% endfor %}</div>
+    <div class="admin-chart-labels"><span>{{ stats.days|keys|first|date('d M') }}</span><span>{{ stats.days|keys|last|date('d M') }}</span></div>
+    <details class="admin-chart-details"><summary>Daily counts</summary><dl>{% for day,n in stats.days %}<div><dt>{{ day }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl></details>
+  </section>
+  <section class="admin-panel"><div class="admin-panel-head"><div><p class="admin-kicker">Profile types</p><h2>Profiles by type</h2></div></div><div class="admin-totals"><a href="{{ path('admin_profiles', {'type':'person'}) }}"><span>People</span><strong>{{ stats.people }}</strong></a><a href="{{ path('admin_profiles', {'type':'organization'}) }}"><span>Organizations</span><strong>{{ stats.organizations }}</strong></a></div><div class="admin-stacked" aria-hidden="true">{% set total = stats.people + stats.organizations %}{% if total %}<span style="width:{{ stats.people / total * 100 }}%"></span><span style="width:{{ stats.organizations / total * 100 }}%"></span>{% endif %}</div><p class="admin-note">Excludes deleted profiles.</p></section>
+  <section class="admin-panel"><div class="admin-panel-head"><div><p class="admin-kicker">Verification</p><h2>Stored confirmations</h2></div></div><div class="admin-totals">{% for provider,count in stats.proofs %}<div><span>{{ {'github':'GitHub','linkedin':'LinkedIn','orcid':'ORCID','website':'Websites'}[provider] }}</span><strong>{{ count }}</strong></div>{% endfor %}</div><p class="admin-note">Verified records within their expiry date, public or private, on non-deleted profiles. This is not a count of public badges or unique people.</p></section>
+</div>
+<section class="admin-panel" aria-labelledby="performance-heading">
+  <div class="admin-panel-head"><div><p class="admin-kicker">Performance / Today · UTC</p><h2 id="performance-heading">Public responses</h2></div></div>
+  {% set lookups = performance.hits + performance.misses %}
+  <div class="admin-totals admin-performance">
+    <div><span>Cache hit rate</span><strong>{{ lookups ? (100 * performance.hits / lookups)|number_format(1) ~ '%' : '—' }}</strong></div>
+    <div><span>Mean response time</span><strong>{{ performance.requests ? (performance.micros / 1000 / performance.requests)|number_format(2) ~ ' ms' : '—' }}</strong></div>
+    <div><span>Requests sampled</span><strong>{{ performance.requests|number_format }}</strong></div>
+  </div>
+  <p class="admin-note">{{ performance.hits|number_format }} hits · {{ performance.misses|number_format }} misses. Samples 1 in {{ constant('App\\Service\\PublicPerformance::SAMPLE_RATE') }} requests using the public cache. Times cover PHP work on this server. Resets on deployment.</p>
+</section>
+<section class="admin-panel admin-table-panel"><div class="admin-panel-head"><div><p class="admin-kicker">Accounts</p><h2>Latest registrations</h2></div><a class="admin-button admin-secondary" href="{{ path('admin_users') }}">All users →</a></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Sign-in email</th><th>Status</th><th>Registered</th><th><span class="admin-sr-only">Action</span></th></tr></thead><tbody>{% for user in recent %}<tr><td><a href="{{ path('admin_user', {'id':user.id}) }}">{{ user.email }}</a></td><td><div class="admin-status-group">{% include 'admin/_user_status.html.twig' %}</div></td><td>{{ user.createdAt|date('d M Y') }}</td><td><a class="admin-table-link" href="{{ path('admin_user', {'id':user.id}) }}">Manage →</a></td></tr>{% else %}<tr><td colspan="4" class="admin-empty">No accounts yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<p class="admin-note">Account and profile statistics come from the database. Performance counters contain no visitor identifiers.</p>
+{% endblock %}

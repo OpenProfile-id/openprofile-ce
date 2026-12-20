@@ -1,0 +1,18 @@
+.passkey-login { margin-top: 22px; }
+.passkey-login .button { min-height: 46px; width: 100%; justify-content: center; gap: 10px; white-space: normal; }
+.passkey-divider { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; margin-top: 22px; }
+.passkey-divider::before, .passkey-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.passkey-icon { flex: none; width: 18px; height: 18px; }
+#passkeys { scroll-margin-top: 26px; min-width: 0; }
+#passkeys summary { cursor: pointer; list-style: none; width: fit-content; }
+#passkeys summary::-webkit-details-marker { display: none; }
+#passkeys summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#passkeys details[open] > summary.button span { transform: rotate(45deg); }
+#passkeys form, #passkeys form .button { margin-top: 18px; }
+.passkey-list { padding: 0; list-style: none; margin: 0 0 20px; border-top: 1px solid var(--line); }
+.passkey-list li { position: relative; border-bottom: 1px solid var(--line); padding: 16px 0; }
+.passkey-list strong { display: block; padding-right: 80px; overflow-wrap: anywhere; font-size: 13px; }
+.passkey-list .text-link { position: absolute; top: 16px; right: 0; font-size: 12px; }
+.passkey-list .field-hint { margin-top: 5px; }
+[data-passkey-error] { margin: 14px 0 0; overflow-wrap: anywhere; }
+[data-passkey-ui][hidden], [data-passkey-error][hidden] { display: none; }

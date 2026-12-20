@@ -1,0 +1,17 @@
+/* Loaded only when registration's security check is enabled. */
+.register-panel { min-width: 0; }
+.registration-security { margin-top: 24px; min-width: 0; container-type: inline-size; }
+.registration-security-title { margin: 0 0 12px; font-size: 12px; font-weight: 500; }
+.registration-security-widget { min-height: 65px; min-width: 0; max-width: 100%; }
+.registration-security-widget[data-size="compact"] { min-height: 140px; }
+.registration-security-status { margin-top: 12px; min-height: 1.8em; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; color: var(--muted); }
+.registration-security[data-state="verified"] .registration-security-status { color: #306b49; }
+.registration-security[data-state="error"] .registration-security-status,
+.registration-security[data-state="expired"] .registration-security-status { color: #9c3d35; }
+.registration-security-retry { margin-top: 10px; white-space: normal; }
+.registration-security-retry[hidden] { display: none; }
+.registration-security-notice { margin-top: 12px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.register-panel .create-account:disabled { opacity: .55; cursor: not-allowed; }
+@container (width < 300px) {
+    .registration-security-widget { min-height: 140px; }
+}

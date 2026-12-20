@@ -1,0 +1,58 @@
+framework:
+    rate_limiter:
+        passkey_login_ip:
+            policy: sliding_window
+            limit: 60
+            interval: '5 minutes'
+        public_mcp:
+            policy: fixed_window
+            limit: 120
+            interval: '1 minute'
+        username_availability:
+            policy: fixed_window
+            limit: 120
+            interval: '1 minute'
+        profile_organization_search:
+            policy: fixed_window
+            limit: 120
+            interval: '1 minute'
+        profile_team_search:
+            policy: fixed_window
+            limit: 120
+            interval: '1 minute'
+        profile_photo:
+            policy: fixed_window
+            limit: 12
+            interval: '1 minute'
+        account_registration:
+            policy: fixed_window
+            limit: 5
+            interval: '1 hour'
+        account_mail_ip:
+            policy: fixed_window
+            limit: 10
+            interval: '15 minutes'
+        account_mail_recipient:
+            policy: fixed_window
+            limit: 3
+            interval: '15 minutes'
+        account_action_ip:
+            policy: fixed_window
+            limit: 25
+            interval: '15 minutes'
+        account_action_user:
+            policy: fixed_window
+            limit: 5
+            interval: '15 minutes'
+        profile_creation:
+            policy: fixed_window
+            limit: 10
+            interval: '1 hour'
+        two_factor_ip:
+            policy: fixed_window
+            limit: 30
+            interval: '5 minutes'
+        two_factor_user:
+            policy: fixed_window
+            limit: 5
+            interval: '5 minutes'

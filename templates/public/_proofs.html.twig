@@ -1,0 +1,22 @@
+{% set proofs = payload.proofs|default([])|filter(proof => proof.kind in ['github', 'linkedin', 'orcid']) %}
+{% if proofs|length %}
+{% set scopes = {
+  github: 'Control of this GitHub account was confirmed through GitHub sign-in.',
+  linkedin: 'Control of a LinkedIn account was confirmed through LinkedIn sign-in. A public LinkedIn URL and personal identity are outside this check.',
+  orcid: 'This ORCID iD was authenticated through ORCID sign-in. This confirms access to the record, not its contents or a legal identity.'
+} %}
+<div class="card-proofs" data-card-proofs aria-label="Confirmed connections">
+  {% for proof in proofs %}
+  <details class="card-proof" data-proof-kind="{{ proof.kind }}" data-proof-expires="{{ proof.expiresAt }}">
+    <summary class="card-proof-label"><span class="card-proof-check" aria-hidden="true">✓</span><span>{{ proof.label }}</span></summary>
+    <div class="card-proof-content">
+      {% set subjectUrl = proof.kind == 'linkedin' ? proof.profileLink|default('') : proof.url|default('') %}
+      {% set subject = proof.kind == 'linkedin' and subjectUrl ? (subjectUrl|split('/'))[4] : proof.subject %}
+      {% if subjectUrl %}<a class="card-proof-subject" href="{{ subjectUrl }}" target="_blank" rel="{{ proof.kind in ['github','orcid'] ? 'me ugc nofollow noopener noreferrer' : 'ugc nofollow noopener noreferrer' }}"{% if proof.kind == 'orcid' %} aria-label="View ORCID record — {{ proof.subject }}"{% endif %}>{{ subject }}</a>{% else %}<strong class="card-proof-subject">{{ subject }}</strong>{% endif %}
+      <p class="card-proof-scope">{{ proof.kind == 'linkedin' and proof.profileLink|default('') ? 'Control of a LinkedIn account was confirmed through sign-in. This profile link is supplied by the owner and is outside that check.' : scopes[proof.kind]|default('This confirms the stated connection only.') }}</p>
+      <p class="card-proof-dates">Checked <time datetime="{{ proof.verifiedAt }}">{{ proof.verifiedAt|slice(0, 10) }}</time> · Expires <time datetime="{{ proof.expiresAt }}">{{ proof.expiresAt|slice(0, 10) }}</time></p>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,18 @@
+twig:
+    file_name_pattern: '*.twig'
+    form_themes: ['form_div_layout.html.twig']
+    globals:
+        registration_enabled: '%env(bool:OPENPROFILE_REGISTRATION_ENABLED)%'
+        community_source_url: '%env(OPENPROFILE_SOURCE_URL)%'
+        community_imprint_url: '%env(OPENPROFILE_IMPRINT_URL)%'
+        community_privacy_url: '%env(OPENPROFILE_PRIVACY_URL)%'
+        community_terms_url: '%env(OPENPROFILE_TERMS_URL)%'
+        openprofile_instance_name: '%app.instance_name%'
+        openprofile_base_url: '%app.base_url%'
+        openprofile_public_domain: '%app.public_domain%'
+        openprofile_support_email: '%app.support_email%'
+        openprofile_handle_policy: '@App\Service\HandlePolicy'
+
+when@test:
+    twig:
+        strict_variables: true

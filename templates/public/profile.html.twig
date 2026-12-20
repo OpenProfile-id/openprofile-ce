@@ -1,0 +1,146 @@
+{% extends 'public/base.html.twig' %}
+{% set activeExtension = 'profile' %}
+{% set pathSuffix = '' %}
+
+{% block card_content %}
+  {% if payload.bio|default('') %}<p class="card-bio" itemprop="description">{{ payload.bio }}</p>{% endif %}
+
+  {% set location = payload.location|default({}) %}
+  {% set emails = payload.emails is defined ? payload.emails : (payload.email|default('') ? [{address: payload.email, label: 'Work'}] : []) %}
+  {% set phones = payload.phones|default([]) %}
+  {% set links = payload.links|default([]) %}
+  {% set expertise = payload.expertise|default([]) %}
+  {% set interests = payload.profileType|default('person') == 'person' and payload.extensions.interests.enabled|default(false) is same as(true) ? payload.extensions.interests.items|default([]) : [] %}
+  {% set hasAddress = location.street|default('') or location.postalCode|default('') or location.city|default('') or location.region|default('') or location.country|default('') %}
+  {% set fullAddress = location.street|default('') or location.postalCode|default('') %}
+  {% set hasContact = emails|length or phones|length %}
+
+  {% if expertise|length or interests|length or hasAddress or hasContact or links|length or payload.pgp|default(null) %}
+  <div class="card-sections">
+    {% if expertise|length %}
+    <section class="card-section" aria-labelledby="card-expertise-heading">
+      <h2 class="card-section-title" id="card-expertise-heading">Expertise</h2>
+      <div class="card-expertise">
+        {% for topic in expertise %}<span class="card-expertise-item" itemprop="knowsAbout">{{ topic }}</span>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if interests|length %}
+    <section class="card-section" aria-labelledby="card-interests-heading">
+      <h2 class="card-section-title" id="card-interests-heading">Interests</h2>
+      <div class="card-expertise">
+        {% for interest in interests %}<span class="card-expertise-item">{{ interest.name }}</span>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if hasAddress %}
+    <section class="card-section" aria-labelledby="card-address-heading">
+      <h2 class="card-section-title" id="card-address-heading">Address</h2>
+      <p class="card-location" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+        <span>
+          {% if location.street|default('') %}<span itemprop="streetAddress">{{ location.street }}</span>{% if location.postalCode|default('') or location.city|default('') or location.region|default('') or location.country|default('') %}<br>{% endif %}{% endif %}
+          {% if location.postalCode|default('') or location.city|default('') %}<span>{% if location.postalCode|default('') %}<span itemprop="postalCode">{{ location.postalCode }}</span>{% endif %}{% if location.postalCode|default('') and location.city|default('') %} {% endif %}{% if location.city|default('') %}<span itemprop="addressLocality">{{ location.city }}</span>{% endif %}</span>{% if location.region|default('') or location.country|default('') %}{% if fullAddress %}<br>{% else %}, {% endif %}{% endif %}{% endif %}
+          {% if location.region|default('') %}<span itemprop="addressRegion">{{ location.region }}</span>{% if location.country|default('') %}{% if fullAddress %}<br>{% else %}, {% endif %}{% endif %}{% endif %}
+          {% if location.country|default('') %}<span itemprop="addressCountry">{{ location.country }}</span>{% endif %}
+        </span>
+      </p>
+    </section>
+    {% endif %}
+
+    {% if hasContact %}
+    <section class="card-section" aria-labelledby="card-contact-heading">
+      <h2 class="card-section-title" id="card-contact-heading">Contact</h2>
+      <div class="card-links">
+        {% for email in emails %}
+        <a class="card-link" href="mailto:{{ email.address|url_encode|replace({'%40': '@'}) }}" itemprop="email">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          <span>{{ email.address }}{% if email.label|default('') %} <small class="phone-link-label">{{ email.label == 'Home' ? 'Private' : email.label }}</small>{% endif %}</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+        </a>
+        {% endfor %}
+        {% for phone in phones %}
+        <a class="card-link" href="tel:{{ phone.number|replace({' ': '', '(': '', ')': '', '-': ''}) }}" itemprop="telephone">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg>
+          <span>{{ phone.number }}{% if phone.label|default('') %} <small class="phone-link-label">{{ phone.label }}</small>{% endif %}</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if links|length %}
+    <section class="card-section" aria-labelledby="card-links-heading">
+      <h2 class="card-section-title" id="card-links-heading">Links &amp; Social</h2>
+      <div class="card-links">
+        {% for link in links %}
+        {% set websiteProof = websiteLinkProofs[link.url]|default(null) %}
+        <a data-card-website-link class="card-link" href="{{ link.url }}" itemprop="sameAs" rel="me ugc nofollow noopener noreferrer" target="_blank">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg>
+          <span data-card-link-label>{{ link.label|default('Website') }}{% if websiteProof %}<span class="card-link-verified" data-website-proof data-proof-expires="{{ websiteProof.expiresAt }}" role="img" aria-label="Verified website link" title="A link from this page back to this OpenProfile was confirmed.">✓</span>{% endif %}</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if payload.pgp|default(null) %}
+    <section class="card-section card-pgp-section" aria-labelledby="card-pgp-heading">
+      <h2 class="card-section-title" id="card-pgp-heading">PGP key</h2>
+      <div>
+        <div class="card-pgp-label">Public key fingerprint</div>
+        <code class="pgp-fingerprint" data-pgp-fingerprint>{{ payload.pgp.fingerprint|default('') }}</code>
+        <div class="card-pgp-actions">
+          <a class="card-format-link" href="{{ path('public_profile_pgp', {handle: profile.handle}) }}" download="{{ profile.handle }}.asc">Download .asc</a>
+          <button class="card-format-link" data-copy-value="{{ payload.pgp.fingerprint|default('') }}" type="button">Copy fingerprint</button>
+        </div>
+        {% if payload.pgp.armored|default(payload.pgp.key|default('')) %}
+        <details class="card-pgp-details"><summary>View public key</summary><pre>{{ payload.pgp.armored|default(payload.pgp.key|default('')) }}</pre></details>
+        {% endif %}
+        <p class="card-pgp-scope">Self-published. Confirm the fingerprint with the owner before using this key.</p>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <nav aria-label="Save contact or download this profile in an open format" class="card-formats card-formats--actions" data-card-actions>
+    <div class="card-formats-row">
+      <a class="button card-save" href="{{ path('public_profile_format', {handle: profile.handle, format: 'vcf'}) }}" download="{{ profile.handle }}.vcf"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg> Save contact <span class="card-file-type">vCard</span></a>
+      <button type="button" class="card-formats-toggle" data-card-formats-toggle aria-label="More formats" aria-expanded="false" aria-controls="card-additional-formats" hidden><span aria-hidden="true">…</span></button>
+      <div class="card-formats-secondary" data-card-formats-panel id="card-additional-formats">
+        <a href="{{ path('public_profile_format', {handle: profile.handle, format: 'json'}) }}" title="Download JSON with the same public fields">.json</a>
+        <a href="{{ path('public_profile_format', {handle: profile.handle, format: 'jsonld'}) }}" title="Download JSON-LD with the same public fields">.jsonld</a>
+        <a href="{{ path('public_profile_format', {handle: profile.handle, format: 'md'}) }}" title="Download Markdown with the same public fields">.md</a>
+        <a href="{{ path('public_profile_jscontact', {handle: profile.handle}) }}" type="application/jscontact+json" title="Download a JSContact 2.0 card">JSContact</a>
+        <a href="{{ path('public_profile_qr', {handle: profile.handle}) }}" type="image/svg+xml" title="Open a QR code for this profile">.qr</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-footer">
+    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" transform="translate(0 2)"></path></svg>
+    <span>{{ payload.url|default(absolute_url(path('public_profile', {handle: profile.handle})))|replace({'https://': '', 'http://': ''}) }}</span>
+    <span aria-hidden="true" class="card-footer-separator">·</span>
+    <span class="card-profile-id"><span class="card-profile-id-label">ID</span> {{ profile.publicId }}</span>
+  </div>
+  {% if payload.legalNotice.text|default('') %}
+  <nav aria-label="Profile legal information" class="card-legal-nav"><a href="{{ path('public_profile_imprint', {handle: profile.handle}) }}">Legal notice / Impressum</a></nav>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ asset('assets/card-actions.js') }}"></script>
+<script nonce="{{ app.request.attributes.get('_csp_nonce') }}">
+for (const button of document.querySelectorAll('[data-copy-value]')) {
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(button.dataset.copyValue || ''); button.textContent = 'Copied'; }
+    catch (_) { button.textContent = 'Copy failed'; }
+  });
+}
+</script>
+{% endblock %}

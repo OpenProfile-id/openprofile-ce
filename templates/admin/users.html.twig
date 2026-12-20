@@ -1,0 +1,10 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<header class="admin-heading"><p class="admin-kicker">02 / Accounts</p><h1>Users.</h1><p>Find sign-in accounts, check their status and manage access.</p></header>
+<section class="admin-panel admin-table-panel">
+<form class="admin-filter" method="get" action="{{ path('admin_users') }}">
+<label>Search<input name="q" type="search" value="{{ q }}" maxlength="254" placeholder="Email, username or profile ID"></label><label>Status<select name="status">{% for key,label in {'all':'All accounts','active':'Active','verified':'Email confirmed','unverified':'Email unconfirmed','suspended':'Suspended'} %}<option value="{{ key }}"{% if status == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><button class="admin-button" type="submit">Search</button><a class="admin-button admin-secondary" href="{{ path('admin_users') }}">Clear</a></form>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Sign-in email</th><th>Status</th><th>Registered</th><th><span class="admin-sr-only">Action</span></th></tr></thead><tbody>{% for user in list.items %}<tr><td>#{{ user.id }}</td><td><a href="{{ path('admin_user', {'id':user.id}) }}">{{ user.email }}</a></td><td><div class="admin-status-group">{% include 'admin/_user_status.html.twig' %}</div></td><td>{{ user.createdAt|date('d M Y') }}</td><td><a class="admin-table-link" href="{{ path('admin_user', {'id':user.id}) }}">Manage →</a></td></tr>{% else %}<tr><td colspan="5" class="admin-empty">No matching users.</td></tr>{% endfor %}</tbody></table></div>
+{% include 'admin/_pagination.html.twig' with {'route':'admin_users','filters':{'q':q,'status':status}} %}</section>
+{% endblock %}
