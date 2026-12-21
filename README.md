@@ -8,10 +8,7 @@ OpenProfile runs on PHP, Symfony and MySQL. Each installation manages its own ac
 
 [Run locally](#run-locally) · [Self-hosting guide](docs/SELF-HOSTING.md) · [Read a profile](#read-a-profile) · [Contributing](CONTRIBUTING.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/profile-midnight.png" width="610">
-  <img src="docs/profile-original.png" alt="Nora Winter’s OpenProfile showing her job title, contact details and links">
-</picture>
+![Nora Winter’s OpenProfile showing her job title, contact details and links](docs/profile-original.png)
 
 ## Run locally
 
