@@ -55,7 +55,9 @@ final class SharingTest extends WebTestCase
         foreach (['per_share_person' => 'Nora Winter', 'org_share_company' => 'Studio Morgen'] as $id => $name) {
             $client->request('GET', '/id/'.$id.'/embed?theme=dark');
             self::assertResponseIsSuccessful();
-            self::assertSelectorTextSame('h1', $name);
+            self::assertSelectorTextSame('.embed-card.h-card h1.p-name', $name);
+            self::assertSelectorCount($id === 'org_share_company' ? 1 : 0, '.p-name.p-org');
+            self::assertSelectorNotExists('.u-photo, .u-email, .p-tel, .p-note');
             self::assertSelectorTextSame('.embed-card footer', 'View profile ↗');
             self::assertSelectorExists('.embed-card footer > a:only-child');
             self::assertSelectorExists('html[data-theme="dark"]');
@@ -131,7 +133,7 @@ final class SharingTest extends WebTestCase
         $profile->refreshPublishedAddress('https://profiles.example');
         $em->flush();
         $client->request('GET', '/id/per_share_person/embed');
-        self::assertSelectorExists('a[href="https://profiles.example/renamed-share"]');
+        self::assertSelectorExists('a.u-url.u-uid[href="https://profiles.example/renamed-share"]');
         $client->request('GET', '/id/per_share_person/embed.json', [], [], ['HTTP_ORIGIN' => 'https://other.example']);
         self::assertResponseIsSuccessful();
         self::assertSame('https://profiles.example/renamed-share', json_decode($client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR)['url']);
@@ -143,6 +145,7 @@ final class SharingTest extends WebTestCase
             $client->request('GET', '/id/'.$id.'/embed');
             self::assertResponseStatusCodeSame(404);
             self::assertSelectorTextContains('.embed-unavailable', 'Profile unavailable.');
+            self::assertSelectorNotExists('.h-card');
             self::assertStringNotContainsString('Nora Winter', $client->getResponse()->getContent());
             $client->request('GET', '/id/'.$id.'/embed/photo');
             self::assertResponseStatusCodeSame(404);
@@ -240,7 +243,7 @@ final class SharingTest extends WebTestCase
         self::assertTrue(json_decode($client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR)['photo']);
         self::assertStringNotContainsString('data:image', $client->getResponse()->getContent());
         $client->request('GET', '/id/per_share_person/embed');
-        self::assertSelectorExists('img.embed-avatar');
+        self::assertSelectorExists('.h-card img.embed-avatar.u-photo[src="/id/per_share_person/embed/photo"]');
         $client->request('GET', '/id/per_share_person/embed/photo', [], [], ['HTTP_ORIGIN' => 'https://external.example']);
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Content-Type', 'image/png');

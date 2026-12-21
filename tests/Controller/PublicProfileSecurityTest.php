@@ -184,6 +184,70 @@ final class PublicProfileSecurityTest extends WebTestCase
         self::assertSame($probe, json_decode($client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR)['description']);
     }
 
+    public function testHCardOnlyDescribesThePublishedIdentity(): void
+    {
+        $client = self::createClient([], ['HTTP_HOST' => 'profiles.example', 'HTTPS' => 'on']);
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        (new SchemaTool($em))->createSchema($em->getMetadataFactory()->getAllMetadata());
+        $factory = self::getContainer()->get(ProfileDraftFactory::class);
+        $sanitizer = self::getContainer()->get(ProfileStateSanitizer::class);
+        $person = new Profile('per_hcard', ProfileType::Person, 'nora');
+        $draft = $factory->create(ProfileType::Person, 'nora', 'Nora PRIVATE_LAST');
+        $draft['visibility']['lastName'] = false;
+        $draft['street'] = 'PRIVATE_STREET';
+        foreach (['nickname' => 'No', 'jobTitle' => 'Designer', 'organization' => 'A & B', 'bio' => 'Hi <Nora>'] as $field => $value) {
+            $draft[$field] = $value;
+            $draft['visibility'][$field] = true;
+        }
+        $draft['visibility']['location'] = true;
+        $draft['city'] = 'Köln';
+        $draft['country'] = 'Germany';
+        $draft['emails'] = [
+            ['address' => 'public@example.org', 'public' => true],
+            ['address' => 'private@example.org', 'public' => false],
+        ];
+        $draft['phones'] = [['number' => '+49 1234', 'label' => 'Mobile', 'public' => true]];
+        $person->setPublishedData($sanitizer->publishFromDraft($person, $draft));
+        $draft['firstName'] = 'PRIVATE_DRAFT';
+        $person->setDraftData($draft);
+        $em->persist($person);
+        $org = new Profile('org_hcard', ProfileType::Organization, 'studio');
+        $org->setPublishedData([
+            'profileType' => 'organization', 'displayName' => 'Studio A & B', 'expertise' => ['Design'],
+            'photo' => 'https://profiles.example/media/profiles/org_hcard/logo.png',
+        ]);
+        $em->persist($org);
+        $em->flush();
+
+        $client->request('GET', '/nora');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(1, '.h-card');
+        self::assertSelectorTextSame('.h-card[itemtype="https://schema.org/Person"] .p-name[itemprop="name"]', 'Nora');
+        self::assertSelectorTextSame('.p-name .p-given-name', 'Nora');
+        self::assertSelectorNotExists('.p-family-name, .p-street-address, .u-photo, .u-logo');
+        self::assertSelectorTextSame('.p-nickname', 'No');
+        self::assertSelectorTextSame('.p-job-title', 'Designer');
+        self::assertSelectorTextSame('.p-org', 'A & B');
+        self::assertSelectorTextSame('.p-note', 'Hi <Nora>');
+        self::assertSelectorTextSame('.p-locality', 'Köln');
+        self::assertSelectorTextSame('.p-country-name', 'Germany');
+        self::assertSelectorTextSame('.p-tel', '+49 1234');
+        self::assertSelectorCount(1, '.u-email');
+        self::assertSelectorExists('.u-email[href="mailto:public@example.org"]');
+        self::assertSelectorCount(1, 'script[type="application/ld+json"]');
+        self::assertStringNotContainsString('PRIVATE_', $client->getResponse()->getContent());
+        self::assertStringNotContainsString('private@example.org', $client->getResponse()->getContent());
+
+        $client->request('GET', '/studio');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(1, '.h-card');
+        self::assertSelectorTextSame('.h-card[itemtype="https://schema.org/Organization"] .p-name.p-org', 'Studio A & B');
+        self::assertSelectorExists('.u-url.u-uid[href="/studio"]');
+        self::assertSelectorExists('img.u-logo.u-photo[src="/id/org_hcard/embed/photo"]');
+        self::assertSelectorTextSame('.p-category', 'Design');
+        self::assertSelectorNotExists('.p-given-name, .p-family-name');
+    }
+
     public function testUserLinksKeepTheirDestinationsAndQualifyOnlyTheAuthoredAnchors(): void
     {
         $client = self::createClient([], ['HTTP_HOST' => 'profiles.example', 'HTTPS' => 'on']);
@@ -212,6 +276,10 @@ final class PublicProfileSecurityTest extends WebTestCase
         foreach (['', '/career', '/wallet', '/projects', '/publications'] as $suffix) {
             $client->request('GET', '/external-policy'.$suffix);
             self::assertResponseIsSuccessful();
+            self::assertSelectorCount(1, '.h-card .u-url.u-uid[href="/external-policy"]');
+            self::assertSelectorTextSame('.h-card .p-name', 'External Link Policy');
+            self::assertSelectorTextSame('.p-name .p-family-name', 'Link Policy');
+            self::assertSelectorCount($suffix === '' ? 1 : 0, '.h-card a.u-url[rel~="me"]');
             $destination = $suffix === '/wallet' ? 'https://paypal.me/link-policy' : $url;
             $anchors = $client->getCrawler()->filter('a[href="'.$destination.'"]');
             self::assertGreaterThan(0, $anchors->count(), $suffix);
@@ -317,7 +385,8 @@ final class PublicProfileSecurityTest extends WebTestCase
             self::assertResponseIsSuccessful();
             self::assertStringNotContainsString('PRIVATE_CANARY', $client->getResponse()->getContent(), $suffix);
             if ($suffix === '') {
-                self::assertSelectorTextSame('.card-name', 'name-fallback');
+                self::assertSelectorTextSame('.card-name.p-name', 'name-fallback');
+                self::assertSelectorNotExists('.p-given-name, .p-family-name');
                 self::assertSelectorTextContains('title', 'name-fallback');
                 self::assertSelectorCount(0, '[itemprop="givenName"], [itemprop="familyName"]');
                 $jsonld = json_decode($client->getCrawler()->filter('script[type="application/ld+json"]')->text('', false), true, 512, JSON_THROW_ON_ERROR);

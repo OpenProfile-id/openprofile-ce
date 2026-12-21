@@ -20,8 +20,8 @@
     if (typeof value === 'string') node.textContent = value;
     return node;
   };
-  function link(url, label) {
-    const node = element('a', '', label);
+  function link(url, label, classes = '') {
+    const node = element('a', classes, label);
     node.href = url;
     node.target = '_blank';
     node.rel = 'noopener noreferrer';
@@ -101,7 +101,7 @@
       }
     }
     _render(data, id) {
-      const card = element('article', 'embed-card');
+      const card = element('article', 'embed-card h-card');
       card.setAttribute('aria-label', 'Public OpenProfile card');
       card.append(brand(data.handle));
       const person = element('div', 'embed-person');
@@ -109,7 +109,7 @@
       initials.setAttribute('aria-hidden', 'true');
       person.append(initials);
       if (data.photo === true) {
-        const photo = element('img', 'embed-avatar' + (data.organization === true ? ' organization' : ''));
+        const photo = element('img', 'embed-avatar u-photo' + (data.organization === true ? ' organization u-logo' : ''));
         photo.alt = '';
         photo.width = 64;
         photo.height = 64;
@@ -121,16 +121,16 @@
         photo.src = endpoint(id, '/photo');
       }
       const details = element('div', 'embed-person-details');
-      details.append(element('h2', '', plain(data.name, 100)));
+      details.append(element('h2', data.organization === true ? 'p-name p-org' : 'p-name', plain(data.name, 100)));
       if (plain(data.descriptor)) details.append(element('p', 'embed-descriptor', plain(data.descriptor)));
-      if (plain(data.location)) details.append(element('p', 'embed-location', plain(data.location)));
+      if (plain(data.location)) details.append(element('p', 'embed-location p-adr', plain(data.location)));
       person.append(details);
       card.append(person);
-      if (plain(data.bio, 220)) card.append(element('p', 'embed-bio', plain(data.bio, 220)));
+      if (plain(data.bio, 220)) card.append(element('p', 'embed-bio p-note', plain(data.bio, 220)));
       const footer = element('footer');
       // The server provides the current handle after a rename. Construct the
       // link on the trusted instance instead of trusting an arbitrary URL.
-      footer.append(link(new URL(encodeURIComponent(data.handle), base).href, 'View profile ↗'));
+      footer.append(link(new URL(encodeURIComponent(data.handle), base).href, 'View profile ↗', 'u-url u-uid'));
       card.append(footer);
       this._content.replaceChildren(card);
     }

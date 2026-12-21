@@ -235,7 +235,7 @@ final class PublicProfileController extends AbstractController
     {
         // This fragment has no nonce, session data or team photos. Paths can vary by mount.
         $path = $this->generateUrl('public_profile', ['handle' => $profile->getHandle()]);
-        $html = $this->cache->remember('header-v2', [$profile->getPublicId(), $path, $tab, $payload],
+        $html = $this->cache->remember('header-v3', [$profile->getPublicId(), $path, $tab, $payload],
             fn () => $this->renderView('public/_profile_header.html.twig', [
                 'profile' => $profile, 'payload' => $payload, 'activeExtension' => $tab,
                 'pathSuffix' => $tab === 'profile' ? '' : '/'.$tab,

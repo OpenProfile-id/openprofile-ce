@@ -9,14 +9,14 @@
 </head>
 <body>
 {% if card %}
-<article class="embed-card" aria-label="Public OpenProfile card">
+<article class="embed-card h-card" aria-label="Public OpenProfile card">
     <header class="embed-brand"><img src="{{ asset('assets/favicon.svg') }}" alt="" width="20" height="20"/><span>OpenProfile</span><span class="embed-handle">/{{ card.handle }}</span></header>
     <div class="embed-person">
-        {% if card.photo %}<img class="embed-avatar{{ card.organization ? ' organization' : '' }}" src="{{ path('public_profile_embed_photo', {publicId: publicId}) }}" alt="" width="64" height="64"/>{% else %}<span class="embed-avatar embed-initials" aria-hidden="true">{{ card.initials }}</span>{% endif %}
-        <div class="embed-person-details"><h1>{{ card.name }}</h1>{% if card.descriptor %}<p class="embed-descriptor">{{ card.descriptor }}</p>{% endif %}{% if card.location %}<p class="embed-location">{{ card.location }}</p>{% endif %}</div>
+        {% if card.photo %}<img class="embed-avatar u-photo{{ card.organization ? ' organization u-logo' : '' }}" src="{{ path('public_profile_embed_photo', {publicId: publicId}) }}" alt="" width="64" height="64"/>{% else %}<span class="embed-avatar embed-initials" aria-hidden="true">{{ card.initials }}</span>{% endif %}
+        <div class="embed-person-details"><h1 class="p-name{{ card.organization ? ' p-org' : '' }}">{{ card.name }}</h1>{% if card.descriptor %}<p class="embed-descriptor">{{ card.descriptor }}</p>{% endif %}{% if card.location %}<p class="embed-location p-adr">{{ card.location }}</p>{% endif %}</div>
     </div>
-    {% if card.bio %}<p class="embed-bio">{{ card.bio }}</p>{% endif %}
-    <footer><a href="{{ card.url }}" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a></footer>
+    {% if card.bio %}<p class="embed-bio p-note">{{ card.bio }}</p>{% endif %}
+    <footer><a class="u-url u-uid" href="{{ card.url }}" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a></footer>
 </article>
 {% else %}
 <div class="embed-card embed-unavailable"><p>Profile unavailable.</p><span>This OpenProfile is not currently published.</span></div>

@@ -55,10 +55,18 @@ test('widget uses the stable ID and anonymous read-only fetch; the server handle
   assert.equal(footer.children.length,1);
   assert.equal(footer.children[0].textContent,'View profile ↗');
   assert.equal(footer.find(node=>node.tagName==='a').href,base+'renamed-nora');
+  const identity = card.shadowRoot.find(cls('h-card'));
+  assert.equal(identity.find(cls('u-uid')),footer.children[0]);
+  assert.equal(identity.find(cls('u-url')),footer.children[0]);
+  assert.equal(identity.find(cls('p-name')).textContent,'<img src=x onerror=alert(1)>');
+  assert.equal(identity.find(cls('p-note')).textContent,payload.bio);
+  assert.equal(identity.find(cls('p-adr')).textContent,payload.location);
   const image = r.nodes.find(node=>node.src===base+'id/per_demo/embed/photo');
   assert.equal(image.crossOrigin,'anonymous'); assert.equal(image.referrerPolicy,'no-referrer');
   assert.equal(card.shadowRoot.find(cls('embed-initials')).textContent,'NW'); image.fire('load');
   assert.equal(card.shadowRoot.find(cls('embed-avatar')),image);
+  assert.equal(identity.find(cls('u-photo')),image);
+  assert.equal(identity.find(cls('u-logo')),undefined);
   assert.equal(card.getAttribute('aria-busy'),null);
 });
 
@@ -68,6 +76,8 @@ test('several widgets coexist and reloading the same script does not redefine th
   r.reply(1,{...payload,name:'Studio Morgen',handle:'studio-morgen',organization:true,photo:false}); r.reply(0,{...payload,photo:false}); await tick();
   assert.equal(first.shadowRoot.find(n=>n.tagName==='h2').textContent,'Nora Winter'); assert.equal(second.shadowRoot.find(n=>n.tagName==='h2').textContent,'Studio Morgen');
   assert.ok(first.shadowRoot.find(cls('embed-initials'))); assert.ok(second.shadowRoot.find(cls('embed-initials')));
+  assert.equal(second.shadowRoot.find(cls('p-org')).textContent,'Studio Morgen');
+  assert.equal(second.shadowRoot.find(cls('u-photo')),undefined);
 });
 
 test('stale requests are canceled and unavailable profiles do not retain previously loaded identity', async () => {
@@ -77,6 +87,7 @@ test('stale requests are canceled and unavailable profiles do not retain previou
   assert.equal(card.shadowRoot.find(n=>n.tagName==='h2').textContent,'Nora Winter');
   card.setAttribute('profile-id','per_deleted'); assert.equal(card.shadowRoot.find(n=>n.tagName==='h2'),undefined);
   r.reply(2,{},404); await tick(); assert.ok(card.shadowRoot.find(cls('embed-unavailable'))); assert.equal(card.shadowRoot.find(cls('embed-avatar')),undefined);
+  assert.equal(card.shadowRoot.find(cls('h-card')),undefined);
   card.setAttribute('profile-id','../../account'); assert.equal(r.pending.length,3); assert.ok(card.shadowRoot.find(cls('embed-unavailable')));
 });
 

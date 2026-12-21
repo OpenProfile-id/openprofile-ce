@@ -29,7 +29,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <section class="full-card-view" data-profile-theme="{{ profile.publishedTheme }}">
   <div class="full-card-stage" id="main" tabindex="-1">
-    <article class="profile-card profile-card--public{% if activeExtension|default('profile') != 'profile' %} extension-public-card{% endif %}"
+    <article class="profile-card profile-card--public h-card{% if activeExtension|default('profile') != 'profile' %} extension-public-card{% endif %}"
       aria-label="OpenProfile for {{ displayName }}"
       itemscope itemtype="https://schema.org/{{ isOrganization ? 'Organization' : 'Person' }}"
       itemid="{{ payload.url|default(absolute_url(path('public_profile', {handle: profile.handle}))) }}#identity">

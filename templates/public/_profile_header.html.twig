@@ -5,12 +5,14 @@
 {% set initials = (nameParts[0]|default('O')|slice(0, 1) ~ (nameParts|length > 1 ? nameParts[nameParts|length - 1]|slice(0, 1) : ''))|upper %}
 {% set suffix = pathSuffix|default('') %}
 
-<link href="{{ path('public_profile', {handle: profile.handle}) }}" itemprop="url">
+<link class="u-url u-uid" href="{{ path('public_profile', {handle: profile.handle}) }}" itemprop="url">
 <meta content="{{ profile.publicId }}" itemprop="identifier">
 {% if isOrganization and payload.industry.isicV4|default(null) %}<meta content="{{ payload.industry.isicV4 }}" itemprop="isicV4">{% endif %}
 {% if not isOrganization %}
-  {% if payload.firstName|default('') %}<meta content="{{ payload.firstName }}" itemprop="givenName">{% endif %}
-  {% if payload.lastName|default('') %}<meta content="{{ payload.lastName }}" itemprop="familyName">{% endif %}
+  {% set givenName = payload.firstName|default('') %}
+  {% set familyName = payload.lastName|default('') %}
+  {% if givenName is not empty %}<meta content="{{ givenName }}" itemprop="givenName">{% endif %}
+  {% if familyName is not empty %}<meta content="{{ familyName }}" itemprop="familyName">{% endif %}
 {% endif %}
 
 <div class="card-header">
@@ -21,7 +23,7 @@
   {% if payload.photo|default('') %}
     {% set localPhoto = payload.photo starts with (openprofile_base_url|trim('/') ~ '/media/profiles/' ~ profile.publicId ~ '/') or payload.photo starts with 'data:image/' %}
     {% set avatar = localPhoto ? path('public_profile_embed_photo', {publicId: profile.publicId}) : payload.photo %}
-    <img class="avatar avatar-card" src="{{ avatar }}"{% if localPhoto %} srcset="{{ avatar }} 2x, {{ avatar }}?size=320 3x"{% endif %} width="70" height="70" alt="{{ displayName }}" itemprop="image">
+    <img class="avatar avatar-card u-photo{% if isOrganization %} u-logo{% endif %}" src="{{ avatar }}"{% if localPhoto %} srcset="{{ avatar }} 2x, {{ avatar }}?size=320 3x"{% endif %} width="70" height="70" alt="{{ displayName }}" itemprop="image">
   {% else %}
     <div class="avatar avatar-card" aria-hidden="true">{{ initials }}</div>
   {% endif %}
@@ -31,11 +33,18 @@
 
 <div class="card-heading-details">
 {% if isOrganization %}<p class="card-profile-type">Organization</p>{% endif %}
-<h1 class="card-name" itemprop="name">{{ displayName }}</h1>
-
+<h1 class="card-name p-name{% if isOrganization %} p-org{% endif %}" itemprop="name">
+  {%- if not isOrganization and displayName == (givenName ~ ' ' ~ familyName)|trim -%}
+    {%- if givenName is not empty %}<span class="p-given-name">{{ givenName }}</span>{% endif -%}
+    {%- if givenName is not empty and familyName is not empty %} {% endif -%}
+    {%- if familyName is not empty %}<span class="p-family-name">{{ familyName }}</span>{% endif -%}
+  {%- else -%}
+    {{ displayName }}
+  {%- endif -%}
+</h1>
 
 {% if not isOrganization and payload.nickname|default('') %}
-  <p class="card-nickname"><span class="nickname-label">aka </span><span itemprop="alternateName">{{ payload.nickname }}</span></p>
+  <p class="card-nickname"><span class="nickname-label">aka </span><span class="p-nickname" itemprop="alternateName">{{ payload.nickname }}</span></p>
 {% endif %}
 
 {% if isOrganization %}
@@ -56,9 +65,9 @@
   {% set organization = payload.organization|default('') %}
   {% if role or organization %}
     <p class="card-role-company">
-      {% if role %}<span class="card-role" itemprop="jobTitle">{{ role }}</span>{% endif %}
+      {% if role %}<span class="card-role p-job-title" itemprop="jobTitle">{{ role }}</span>{% endif %}
       {% if role and organization %}<span aria-hidden="true" class="card-role-company-separator">, </span>{% endif %}
-      {% if organization %}<span class="card-company-inline" itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">{{ organizations.name(organization, payload.organizationProfile|default(null), true) }}</span>{% endif %}
+      {% if organization %}<span class="card-company-inline p-org" itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">{{ organizations.name(organization, payload.organizationProfile|default(null), true) }}</span>{% endif %}
     </p>
   {% endif %}
 {% endif %}

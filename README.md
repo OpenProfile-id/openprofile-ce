@@ -37,13 +37,15 @@ If you publish a profile named `nora-winter`, the following paths are available 
 
 | Path | What you get |
 | --- | --- |
-| `/nora-winter` | Public profile |
+| `/nora-winter` | Public HTML profile with a [Microformats2 h-card](https://microformats.org/wiki/h-card) and Schema.org microdata |
 | `/nora-winter.vcf` | Contact file for address books |
 | `/nora-winter.json` | [Structured profile](public/examples/nora-winter.json) |
 | `/nora-winter.jsonld` | [Schema.org data](public/examples/nora-winter.jsonld) |
 | `/nora-winter.jscontact.json` | [JSContact data](public/examples/nora-winter.jscontact.json) |
 | `/nora-winter.md` | [Markdown](public/examples/nora-winter.md) |
 | `/nora-winter.qr` | QR code for the profile |
+
+To read a profile from HTML, pass the page and its final URL to a Microformats2 parser. The h-card identifies the person or organization by the current profile URL (`u-uid` and `u-url`). It contains only published details and works without JavaScript.
 
 For an integration, read the `id` in the first JSON response. Store the origin and ID together. On the next refresh, fetch `/id/{id}.json` on that origin. Check for an unavailable profile and let the user review changes before updating their address book. A downloaded vCard is a snapshot.
 
