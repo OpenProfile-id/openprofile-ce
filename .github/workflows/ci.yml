@@ -1,0 +1,85 @@
+name: Check OpenProfile
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Include the lock audit in the same PR run as the application tests.
+  audit:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/security.yml
+
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: openprofile_ci
+          MYSQL_USER: ci
+          MYSQL_PASSWORD: local_ci_only
+        ports:
+          - '3306'
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: dom, gd, intl, mbstring, pdo_mysql, pdo_sqlite, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Validate dependencies and PHP syntax
+        run: |
+          composer validate --strict
+          git ls-files -z '*.php' | xargs -0 php -l
+          php -l bin/console
+          python3 -B .github/scripts/test_security_updates.py
+      - name: Start with an empty MySQL database and verify the schema
+        env:
+          DB_PORT: ${{ job.services.mysql.ports['3306'] }}
+        run: |
+          export DATABASE_URL="mysql://ci:local_ci_only@127.0.0.1:$DB_PORT/openprofile_ci?serverVersion=8.4.0&charset=utf8mb4"
+          bash .ddev/commands/web/openprofile-init
+          php bin/console doctrine:migrations:up-to-date
+          php bin/console doctrine:schema:validate
+          php -r '
+            $db = new PDO("mysql:host=127.0.0.1;port=".getenv("DB_PORT").";dbname=openprofile_ci", "ci", "local_ci_only");
+            foreach (["app_user", "profile"] as $table) {
+                $count = (int) $db->query("SELECT COUNT(*) FROM ".$table)->fetchColumn();
+                echo $table." rows = ".$count.PHP_EOL;
+                if ($count !== 0) exit(1);
+            }'
+      - name: Validate Symfony services and templates
+        env:
+          APP_ENV: prod
+          APP_DEBUG: '0'
+        run: |
+          php bin/console lint:container
+          php bin/console lint:twig templates
+      - name: Run PHP and MCP tests
+        run: |
+          php vendor/bin/phpunit
+          php bin/test-mcp-protocol.php
+      - name: Run JavaScript tests
+        run: node --test tests/JavaScript/*.test.cjs
+      - name: Validate the public JSON schema and examples
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install 'jsonschema[format-nongpl]>=4.18,<5'
+          "$RUNNER_TEMP/schema/bin/python" tests/Specification/test_schema.py

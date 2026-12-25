@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: daily
+    # Security PRs have a separate limit. Do not propose routine upgrades.
+    open-pull-requests-limit: 0
+    groups:
+      composer-security:
+        applies-to: security-updates
+        patterns: ["*"]

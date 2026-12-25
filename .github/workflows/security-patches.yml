@@ -1,0 +1,111 @@
+name: Check security patches
+
+on:
+  workflow_run:
+    workflows: [Check OpenProfile]
+    types: [completed]
+    branches: ['dependabot/composer/**']
+
+permissions: {}
+
+jobs:
+  inspect:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.id == 49699333
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.policy.outputs.number }}
+      patch: ${{ steps.policy.outputs.patch }}
+    steps:
+      # For workflow_run, github.sha belongs to the default branch. Never
+      # check out the PR, restore its caches or download its build artifacts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: dom, gd, intl, mbstring, pdo_mysql, pdo_sqlite, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - name: Verify the bot commit and independently reproduce the patch
+        id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/security_updates.py inspect
+
+  merge:
+    needs: inspect
+    if: >-
+      vars.COMPOSER_SECURITY_AUTOMERGE == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      needs.inspect.outputs.patch == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # No checkout, dependencies or PR-controlled scripts in the write job.
+      - name: Merge only the tested revision if it is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.inspect.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/pulls/$PR"
+          gh api "$api" | jq -e --arg head "$HEAD_SHA" --arg base "$GITHUB_SHA" \
+            --arg repo "$GITHUB_REPOSITORY" '
+             .state == "open" and (.draft == false) and .user.id == 49699333 and
+             .head.repo.full_name == $repo and .head.sha == $head and
+             .base.sha == $base and .base.ref == "main" and
+             .mergeable == true and .mergeable_state == "clean"' >/dev/null
+          gh api --paginate "$api/reviews" --jq '.[].state' > "$RUNNER_TEMP/reviews"
+          if grep -qx CHANGES_REQUESTED "$RUNNER_TEMP/reviews"; then
+            echo "Changes requested. Leaving the PR for manual review."
+            exit 0
+          fi
+          gh api --method PUT "$api/merge" -f sha="$HEAD_SHA" -f merge_method=squash |
+            jq -e '.merged == true'
+
+  notify:
+    needs: [inspect, merge]
+    if: >-
+      always() && vars.COMPOSER_SECURITY_REVIEWER != '' &&
+      needs.inspect.outputs.number != '' &&
+      (github.event.workflow_run.conclusion == 'failure' ||
+       github.event.workflow_run.conclusion == 'timed_out' ||
+       needs.inspect.result == 'failure' || needs.merge.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Notify the maintainer once per failed revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.inspect.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REVIEWER: ${{ vars.COMPOSER_SECURITY_REVIEWER }}
+          CI_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWER" =~ ^[a-zA-Z0-9-]+$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY/issues/$PR/comments"
+          marker="<!-- security-check-$HEAD_SHA -->"
+          gh api --paginate "$endpoint" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > "$RUNNER_TEMP/comments"
+          if ! grep -Fq "$marker" "$RUNNER_TEMP/comments"; then
+            runs="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs"
+            gh api --method POST "$endpoint" --silent \
+              -f body="@$REVIEWER This security update needs attention. Please check the [tests]($runs/$CI_ID) and [merge checks]($runs/$GITHUB_RUN_ID). $marker"
+          fi

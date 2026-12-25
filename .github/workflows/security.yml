@@ -1,0 +1,51 @@
+name: Dependency security
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - composer.json
+      - composer.lock
+      - .github/workflows/security.yml
+      - .github/dependabot.yml
+      - .github/scripts/security_updates.py
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit locked PHP dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: dom, gd, intl, mbstring, pdo_mysql, pdo_sqlite, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - name: Check production and development packages for security advisories
+        id: audit
+        run: composer --no-plugins --no-scripts --no-interaction audit --locked
+      # Packagist can report a problem before GitHub has a matching alert.
+      # Keep the audit red and offer a verified patch for manual review.
+      - name: Prepare the smallest compatible security update
+        if: failure() && steps.audit.outcome == 'failure' && github.ref == 'refs/heads/main'
+        id: proposal
+        run: python3 .github/scripts/security_updates.py propose "$RUNNER_TEMP/composer-security.patch"
+      - name: Save patch for review
+        if: failure() && steps.proposal.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: composer-security-patch
+          path: ${{ runner.temp }}/composer-security.patch
+          if-no-files-found: error
+          retention-days: 7
